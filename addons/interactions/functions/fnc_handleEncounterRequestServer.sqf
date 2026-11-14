@@ -7,7 +7,7 @@
  * 0: Sender owner ID <NUMBER>
  * 1: Requesting officer <OBJECT>
  * 2: Target <OBJECT>
- * 3: Request type ("stop"|"release"|"wantedReaction") <STRING>
+ * 3: Request type ("stop"|"release"|"arrest") <STRING>
  *
  * Return Value:
  * None
@@ -30,6 +30,8 @@ if ((_observer distance _target) > _maxDistance) exitWith {};
 
 switch (_requestType) do {
     case "stop": {
+        if (_target getVariable [QGVAR(stoppedForPolice), false]) exitWith {};
+
         private _isPersonOnFoot = _target isKindOf "CAManBase"
             && {!(_target isKindOf "Animal")}
             && {vehicle _target isEqualTo _target};
@@ -39,32 +41,96 @@ switch (_requestType) do {
             && {(driver _target) isKindOf "CAManBase"}
             && {alive (driver _target)};
         if !(_isPersonOnFoot || _hasPersonDriver) exitWith {};
-        _target setVariable [QGVAR(stoppedForPolice), true, true];
-        [QGVAR(applyEncounterAction), ["stop", _target, _officer]] call CBA_fnc_globalEvent;
+
+        private _personUnit = if (_target isKindOf "CAManBase") then {
+            _target
+        } else {
+            driver _target
+        };
+        if (_personUnit getVariable [QGVAR(escapeActive), false]) exitWith {};
+
+        private _dangerous = 0;
+
+        if (!isPlayer _personUnit) then {
+            private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
+            _dangerous = _profile getOrDefault ["dangerous", 0];
+        };
+
+        private _action = if (isPlayer _personUnit) then {
+            "stop"
+        } else {
+            if (_dangerous <= 0) then {
+                "surrender"
+            } else {
+                if (_dangerous >= 10 && {random 2 < 1}) then {
+                    "attack"
+                } else {
+                    ["stop", "flee"] select (random 10 < _dangerous)
+                }
+            }
+        };
+
+        if (_action in ["flee", "attack"]) then {
+            _target setVariable [QGVAR(stoppedForPolice), false, true];
+        } else {
+            _target setVariable [QGVAR(stoppedForPolice), true, true];
+        };
+        if (_action == "stop") then {
+            [QGVAR(applyEncounterAction), ["stop", _target]] call CBA_fnc_globalEvent;
+        } else {
+            private _actionArgs = [_action, _personUnit, _dangerous];
+            if (_action in ["flee", "attack"]) then {
+                _actionArgs pushBack _officer;
+            };
+            [QGVAR(applyEncounterAction), _actionArgs] call CBA_fnc_globalEvent;
+        };
+    };
+    case "arrest": {
+        private _personUnit = if (_target isKindOf "CAManBase") then {
+            _target
+        } else {
+            driver _target
+        };
+        if (
+            isNull _personUnit
+            || {!(_personUnit isKindOf "CAManBase")}
+            || {_personUnit isKindOf "Animal"}
+            || {isPlayer _personUnit}
+            || {_personUnit getVariable [QGVAR(escapeActive), false]}
+            || {_personUnit getVariable [QGVAR(surrenderedForPolice), false]}
+        ) exitWith {};
+
+        private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
+        private _dangerous = _profile getOrDefault ["dangerous", 0];
+        private _action = if (_dangerous <= 0) then {
+            "surrender"
+        } else {
+            if (_dangerous >= 10 && {random 2 < 1}) then {
+                "attack"
+            } else {
+                ["surrender", "flee"] select (random 10 < _dangerous)
+            }
+        };
+        private _actionArgs = [_action, _personUnit, _dangerous];
+        if (_action in ["flee", "attack"]) then {
+            _actionArgs pushBack _officer;
+        };
+        [QGVAR(applyEncounterAction), _actionArgs] call CBA_fnc_globalEvent;
     };
     case "release": {
-        if !(_target getVariable [QGVAR(stoppedForPolice), false]) exitWith {};
-        _target setVariable [QGVAR(stoppedForPolice), false, true];
-        [QGVAR(applyEncounterAction), ["release", _target, _officer]] call CBA_fnc_globalEvent;
-    };
-    case "wantedReaction": {
-        if (_officer distance _target > 40) exitWith {};
-        if (!(_target isKindOf "CAManBase") || {isPlayer _target}) exitWith {};
-        private _personId = _target getVariable [QEGVAR(database,personId), ""];
-        private _person = createHashMap;
-        if (_personId isNotEqualTo "") then {
-            _person = ["persons", _personId] call EFUNC(database,getRecordServer);
+        private _personUnit = if (_target isKindOf "CAManBase") then {
+            _target
         } else {
-            private _personsTable = ["persons"] call EFUNC(database,getTableServer);
-            if (isNil "_personsTable") exitWith {};
-            {
-                if ((_y getOrDefault ["netId", ""]) isEqualTo (netId _target)) exitWith {
-                    _person = _y;
-                };
-            } forEach (_personsTable get "records");
+            driver _target
         };
-        if !(_person getOrDefault ["isWanted", false]) exitWith {};
-        private _reaction = selectRandom ["ignore", "flee", "hostile"];
-        [QGVAR(applyEncounterAction), [_reaction, _target, _officer]] call CBA_fnc_globalEvent;
+        if (!isNull _personUnit && {_personUnit getVariable [QGVAR(escapeActive), false]}) exitWith {};
+        if !(_target getVariable [QGVAR(stoppedForPolice), false]) exitWith {};
+
+        _target setVariable [QGVAR(stoppedForPolice), false, true];
+        if (!isNull _personUnit) then {
+            _personUnit setVariable [QGVAR(escapeActive), false, true];
+            _personUnit setVariable [QGVAR(surrenderedForPolice), false, true];
+        };
+        [QGVAR(applyEncounterAction), ["release", _target]] call CBA_fnc_globalEvent;
     };
 };

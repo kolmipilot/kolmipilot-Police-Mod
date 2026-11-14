@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Description: Presents identity, license, or purpose information and triggers a wanted-person reaction.
+ * Description: Presents identity, license, or purpose information for the interacted person.
  *
  * Arguments:
  * 0: Person <OBJECT>
@@ -23,18 +23,30 @@ if (isNull _target || {count _record == 0}) exitWith {
     [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_PersonLoadFailed)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
 };
 
-private _name = _record getOrDefault ["fullName", name _target];
-private _isWanted = _record getOrDefault ["isWanted", false];
-private _wantedText = if (_isWanted) then {
-    format ["<t color='#ff4040'>%1</t>", LLSTRING(Person_Wanted)]
-} else {
-    format ["<t color='#80d080'>%1</t>", LLSTRING(Person_NoWarrant)]
+private _firstName = _record getOrDefault ["firstName", ""];
+private _lastName = _record getOrDefault ["lastName", ""];
+private _name = ([_firstName, _lastName] select {_x isNotEqualTo ""}) joinString " ";
+if (_name isEqualTo "") then {
+    _name = _record getOrDefault ["fullName", ""];
+};
+if (_name isEqualTo "") then {
+    _name = name _target;
 };
 
 switch (_interaction) do {
     case "id": {
+        private _identityText = format [
+            "<t size='1.1' color='#7fc8ff'>%1</t><br/>%2: %3",
+            LLSTRING(Person_Identity),
+            LLSTRING(Person_Name),
+            _name
+        ];
+        private _recordId = _record getOrDefault ["id", ""];
+        if (_recordId isNotEqualTo "") then {
+            _identityText = _identityText + format ["<br/>%1: %2", LLSTRING(Person_Record), _recordId];
+        };
         [
-            format ["<t size='1.1' color='#7fc8ff'>%1</t><br/>%2: %3<br/>%4: %5<br/>%6: %7", LLSTRING(Person_Identity), LLSTRING(Person_Name), _name, LLSTRING(Person_Record), _record getOrDefault ["id", "Unknown"], LLSTRING(Vehicle_Status), _wantedText],
+            _identityText,
             3.3,
             player,
             12
@@ -55,16 +67,6 @@ switch (_interaction) do {
         ] call ace_common_fnc_displayTextStructured;
     };
     case "purpose": {
-        private _response = if (_isWanted) then {
-            format [LLSTRING(Person_WantedPurpose), _name]
-        } else {
-            format [LLSTRING(Person_InnocentPurpose), _name]
-        };
-        [_response, 3.3, player, 12] call ace_common_fnc_displayTextStructured;
-
-        [
-            QGVAR(encounterRequest),
-            [clientOwner, player, _target, "wantedReaction"]
-        ] call CBA_fnc_serverEvent;
+        [LLSTRING(Person_PurposeResponse), 3.3, player, 12] call ace_common_fnc_displayTextStructured;
     };
 };

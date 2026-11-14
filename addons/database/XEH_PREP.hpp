@@ -23,6 +23,7 @@ PREP(queryServer);
 PREP(registerConfiguredPerson);
 PREP(registerConfiguredPersonEden);
 PREP(setConfiguredPersonStatus);
+PREP(setConfiguredPersonDanger);
 PREP(setConfiguredPersonWantedReason);
 PREP(registerVehicleServer);
 PREP(registerUnit);

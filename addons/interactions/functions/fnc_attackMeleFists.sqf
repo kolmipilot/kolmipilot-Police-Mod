@@ -4,18 +4,22 @@
  * Function to make unit a mele unit attacking with fists.
  *
  * Arguments:
- * Unit (OBJECT) - Unit to make a mele unit attacking with fists.
+ * 0: Unit <OBJECT>
+ * 1: Target <OBJECT>
  *
  * Return Value:
  * None
  *
  * Example:
- * [civ1] call kolmip_interactions_fnc_attackMeleFists;
+ * [civ1, cop1] call kolmip_interactions_fnc_attackMeleFists;
  *
  * Public: No
  */
-params ["_unit"];
+params [
+    ["_unit", objNull, [objNull]],
+    ["_target", objNull, [objNull]]
+];
+if (isNull _unit || {!alive _unit} || {!local _unit} || {isNull _target} || {!alive _target}) exitWith {};
 
-private _newGroup = createGroup east;
-[_unit] joinSilent _newGroup;
-if (local _unit) then {_unit call FUNC(aiMeleFists)};
+_unit doTarget _target;
+_unit call FUNC(aiMeleFists);

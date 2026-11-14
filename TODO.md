@@ -105,7 +105,7 @@ This phase provides manual, mission-maker-assigned plates and vehicle records. A
 
 ## Phase 5 — Minimal Eden/Zeus Person Configuration
 
-Implemented only the requested innocent/wanted registration choice. Civilian behavior, suspected status, and encounter-driven registration are intentionally deferred.
+This phase added the innocent/wanted registration choice. The optional Eden danger-level attribute and its encounter behavior are tracked in Phase 8.
 
 - [x] Add Eden and Zeus options to leave a person unconfigured or explicitly register them as innocent or wanted.
 - [x] Apply configuration server-side to AI and player units and expose registered records to the tablet and vehicle-owner lookup.
@@ -153,10 +153,15 @@ Implemented only the requested innocent/wanted registration choice. Civilian beh
 
 - [ ] Wbk mele remoteExec and spawn to scheduler, if possible, mayaby some fucntions needs to be called scheduled
 - [ ] Wbk mele knife attack script
-- [ ] Move alredy ready basic interaction system from phase 6. Checking plates by ace interaction menu should stay in tablet.
-- [ ] Create function handling getting out.
-- [ ] Create function handling attacking cops
-- [ ]Create function handling  running away script, with random chance after some time unit will surender, or start fighting with function mentioned above.
+- [x] Move civilian encounter actions, person checks, release actions, and wanted-person reactions from the tablet addon to interactions; keep ACE vehicle plate checks and tablet UI in tablet.
+- [x] Route fleeing escalation through the existing pistol or melee attack functions, with a single shared hostile-group setup.
+- [x] Generate a server-side civilian danger profile on first stop, give wanted persons a higher danger distribution, and route the initial response to cooperation or the existing escape/surrender/attack flow.
+- [x] Add a 3DEN danger-level override (0-10) while retaining automatic wanted-based danger as the default.
+- [x] Make danger 0 always surrender; make danger 10 attack immediately or flee without surrendering, then attack after 10 completed waypoints.
+- [x] Add an ACE arrest interaction that uses the shared danger profile to trigger surrender or escape, including exiting a vehicle before surrender.
+- [x] Stop and clean up an active escape when ACE or another mod surrenders the civilian.
+- [x] Limit ID interaction output to first and last name with an optional record ID; keep wanted status for database checks.
+- [ ] Verify 3DEN danger-level settings, extreme danger behavior, arrest, vehicle dismount/surrender, escape, and ID display in single-player and dedicated multiplayer.
 
 ### Phase 2 - Implement DynamicInteractionSystem.md
 

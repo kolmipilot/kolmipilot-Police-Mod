@@ -14,11 +14,11 @@
 
 params [["_vehicle", objNull, [objNull]]];
 if (isNull _vehicle || {!alive _vehicle} || {_vehicle isKindOf "CAManBase"}) exitWith {};
-if !([player] call FUNC(canUsePoliceActions)) exitWith {};
+if (EGVAR(database,requirePoliceAuth) && {!([player] call EFUNC(common,isPolice))}) exitWith {};
 
 private _vehicleId = _vehicle getVariable [QEGVAR(database,vehicleId), ""];
 if (_vehicleId isEqualTo "") exitWith {
-    [_vehicle] call FUNC(registerEncounterVehicle);
+    [_vehicle] call EFUNC(interactions,registerEncounterVehicle);
 };
 
 [
@@ -30,7 +30,7 @@ if (_vehicleId isEqualTo "") exitWith {
         if (_found) exitWith {
             [_record] call FUNC(showEncounterVehicle);
         };
-        [_vehicle] call FUNC(registerEncounterVehicle);
+        [_vehicle] call EFUNC(interactions,registerEncounterVehicle);
     },
     [_vehicle]
 ] call EFUNC(database,getRecord);

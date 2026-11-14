@@ -42,6 +42,67 @@ class Cfg3DEN {
                         };
                     };
 
+                    class kolmip_dangerLevel {
+                        displayName = CSTRING(Eden_DangerLevel_DisplayName);
+                        tooltip = CSTRING(Eden_DangerLevel_Description);
+                        property = "kolmip_dangerLevel";
+                        control = "Combo";
+                        expression = QUOTE([ARR_2(_this,_value)] call EFUNC(database,setConfiguredPersonDanger));
+                        defaultValue = -1;
+                        condition = "objectBrain";
+                        typeName = "NUMBER";
+                        class Values {
+                            class Automatic {
+                                name = CSTRING(Eden_DangerLevel_Automatic);
+                                value = -1;
+                            };
+                            class Level0 {
+                                name = "0";
+                                value = 0;
+                            };
+                            class Level1 {
+                                name = "1";
+                                value = 1;
+                            };
+                            class Level2 {
+                                name = "2";
+                                value = 2;
+                            };
+                            class Level3 {
+                                name = "3";
+                                value = 3;
+                            };
+                            class Level4 {
+                                name = "4";
+                                value = 4;
+                            };
+                            class Level5 {
+                                name = "5";
+                                value = 5;
+                            };
+                            class Level6 {
+                                name = "6";
+                                value = 6;
+                            };
+                            class Level7 {
+                                name = "7";
+                                value = 7;
+                            };
+                            class Level8 {
+                                name = "8";
+                                value = 8;
+                            };
+                            class Level9 {
+                                name = "9";
+                                value = 9;
+                            };
+                            class Level10 {
+                                name = "10";
+                                value = 10;
+                            };
+                        };
+                    };
+
                     class kolmip_wantedReason {
                         displayName = CSTRING(Eden_WantedReason_DisplayName);
                         tooltip = CSTRING(Eden_WantedReason_Description);

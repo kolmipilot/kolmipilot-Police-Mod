@@ -6,6 +6,24 @@ PREP_RECOMPILE_START;
 #include "XEH_PREP.hpp"
 PREP_RECOMPILE_END;
 
+[
+    QGVAR(maxStopDistanceOnFoot),
+    "SLIDER",
+    [LLSTRING(Setting_MaxStopDistanceOnFoot), LLSTRING(Setting_MaxStopDistanceOnFoot_Tooltip)],
+    [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
+    [5, 100, 20, 0],
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(maxStopDistanceInVehicle),
+    "SLIDER",
+    [LLSTRING(Setting_MaxStopDistanceInVehicle), LLSTRING(Setting_MaxStopDistanceInVehicle_Tooltip)],
+    [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
+    [10, 300, 100, 0],
+    1
+] call CBA_fnc_addSetting;
+
 [QGVAR(playDeathSound), {
     params ["_unit", "_soundName", "_soundRadius", "_secondsToDelete"];
     if (!hasInterface || {isNull _unit}) exitWith {};

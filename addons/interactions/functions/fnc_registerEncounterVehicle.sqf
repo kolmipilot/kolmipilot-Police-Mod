@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Description: Saves a vehicle record only after an officer explicitly checks it, assigning the driver as owner.
+ * Description: Registers an encountered vehicle and assigns its driver as owner when available.
  *
  * Arguments:
  * 0: Vehicle <OBJECT>
@@ -18,7 +18,7 @@ params [
     ["_showResult", true, [true]]
 ];
 if (isNull _vehicle || {!alive _vehicle}) exitWith {};
-if !([player] call FUNC(canUsePoliceActions)) exitWith {};
+if (EGVAR(database,requirePoliceAuth) && {!([player] call EFUNC(common,isPolice))}) exitWith {};
 if (!EGVAR(database,enableEncounterRegistration)) exitWith {
     if (_showResult) then {
         [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_VehicleNotRegistered)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
@@ -51,7 +51,7 @@ private _saveVehicle = {
                 };
             };
             if (_showResult) then {
-                [_result select 1] call FUNC(showEncounterVehicle);
+                [QGVAR(showEncounterVehicleRecord), [_result select 1]] call CBA_fnc_localEvent;
             };
         },
         [_vehicle, _showResult]

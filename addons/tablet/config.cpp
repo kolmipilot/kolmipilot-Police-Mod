@@ -11,6 +11,7 @@ class CfgPatches {
             "kolmip_main",
             "kolmip_common",
             "kolmip_database",
+            "kolmip_interactions",
             "cba_xeh",
             "cba_keybinding",
             "cba_settings",

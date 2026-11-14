@@ -4,20 +4,23 @@
  * Function to make unit a pistol unit attacking with a pistol.
  *
  * Arguments:
- * Unit (OBJECT) - Unit to make a pistol unit attacking with a pistol.
+ * 0: Unit <OBJECT>
+ * 1: Target <OBJECT>
  *
  * Return Value:
  * None
  *
  * Example:
- * [civ1] call kolmip_interactions_fnc_attackPistol;
+ * [civ1, cop1] call kolmip_interactions_fnc_attackPistol;
  *
  * Public: No
  */
-params ["_unit"];
+params [
+    ["_unit", objNull, [objNull]],
+    ["_target", objNull, [objNull]]
+];
+if (isNull _unit || {!alive _unit} || {!local _unit} || {isNull _target} || {!alive _target}) exitWith {};
 
-private _newGroup = createGroup east;
-[_unit] joinSilent _newGroup;
 private _weaponsVan = [
     ["hgun_Pistol_01_F", "10Rnd_9x21_Mag"],
     ["hgun_Rook40_F", "16Rnd_9x21_Mag"],
@@ -52,5 +55,6 @@ _unit addMagazine (_randomWeapon select 1);
 _unit addMagazine (_randomWeapon select 1);
 _unit addMagazine (_randomWeapon select 1);
 _unit addWeapon (_randomWeapon select 0);
-private _nearestEnemy = (_unit nearEntities ["Man", 100])select 0;
-_unit doFire _nearestEnemy;
+_unit selectWeapon (_randomWeapon select 0);
+_unit doTarget _target;
+_unit doFire _target;
