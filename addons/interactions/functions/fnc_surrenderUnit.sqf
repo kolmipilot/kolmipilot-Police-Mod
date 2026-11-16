@@ -28,9 +28,10 @@ doStop _unit;
 _unit setSpeedMode "LIMITED";
 _unit setBehaviour "CARELESS";
 
-if (!isNil "ace_captives_fnc_setSurrendered") then {
-    ["ace_captives_setSurrendered", [_unit, true], _unit] call CBA_fnc_targetEvent;
+if (!isNil "CQB_Interactions_Fnc_ForceSurrender") then {
+    [_unit] call CQB_Interactions_Fnc_ForceSurrender;
 } else {
-    _unit disableAI "PATH";
-    _unit playMoveNow "AmovPercMstpSsurWnonDnon";
+    if (!isNil "ace_captives_fnc_setSurrendered") then {
+        ["ace_captives_setSurrendered", [_unit, true], _unit] call CBA_fnc_targetEvent;
+    };
 };

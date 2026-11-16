@@ -22,7 +22,7 @@ if (hasInterface) then {
         },
         {
             params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
+            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
         }
     ] call ace_interact_menu_fnc_createAction;
     ["CAManBase", 0, ["ACE_MainActions"], _personIdAction, true] call ace_interact_menu_fnc_addActionToClass;
@@ -37,7 +37,7 @@ if (hasInterface) then {
         },
         {
             params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
+            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
         }
     ] call ace_interact_menu_fnc_createAction;
     ["CAManBase", 0, ["ACE_MainActions"], _personLicenseAction, true] call ace_interact_menu_fnc_addActionToClass;
@@ -52,7 +52,7 @@ if (hasInterface) then {
         },
         {
             params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
+            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
         }
     ] call ace_interact_menu_fnc_createAction;
     ["CAManBase", 0, ["ACE_MainActions"], _personPurposeAction, true] call ace_interact_menu_fnc_addActionToClass;
@@ -82,9 +82,6 @@ if (hasInterface) then {
         }
     ] call ace_interact_menu_fnc_createAction;
     ["CAManBase", 0, ["ACE_MainActions"], _personArrestAction, true] call ace_interact_menu_fnc_addActionToClass;
-    {
-        [_x, 0, ["ACE_MainActions"], _personArrestAction, true] call ace_interact_menu_fnc_addActionToClass;
-    } forEach ["LandVehicle", "Air", "Ship"];
 
     private _personReleaseAction = [
         QGVAR(personReleaseAction),

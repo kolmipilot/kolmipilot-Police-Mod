@@ -19,7 +19,7 @@ params [
     ["_interaction", "", [""]],
     ["_showResult", true, [true]]
 ];
-if (isNull _target || {!alive _target} || {!(_target isKindOf "CAManBase")} || {_target isEqualTo player}) exitWith {};
+if (isNull _target || {!alive _target} || {!(_target isKindOf "CAManBase")} || {_target isEqualTo player} || {isPlayer _target}) exitWith {};
 if !([player] call FUNC(canUsePoliceActions)) exitWith {};
 
 private _showMissing = {

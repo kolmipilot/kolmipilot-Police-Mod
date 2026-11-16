@@ -19,7 +19,7 @@ params [
     ["_unit", objNull, [objNull]],
     ["_target", objNull, [objNull]]
 ];
-if (isNull _unit || {!alive _unit} || {!local _unit} || {isNull _target} || {!alive _target}) exitWith {};
+if (isNull _unit || {!alive _unit} || {!local _unit} || {isPlayer _unit} || {isNull _target} || {!alive _target}) exitWith {};
 
 private _weaponsVan = [
     ["hgun_Pistol_01_F", "10Rnd_9x21_Mag"],

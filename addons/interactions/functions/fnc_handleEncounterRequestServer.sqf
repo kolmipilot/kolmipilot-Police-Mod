@@ -47,26 +47,19 @@ switch (_requestType) do {
         } else {
             driver _target
         };
+        if (isNull _personUnit || {isPlayer _personUnit}) exitWith {};
         if (_personUnit getVariable [QGVAR(escapeActive), false]) exitWith {};
 
-        private _dangerous = 0;
+        private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
+        private _dangerous = _profile getOrDefault ["dangerous", 0];
 
-        if (!isPlayer _personUnit) then {
-            private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
-            _dangerous = _profile getOrDefault ["dangerous", 0];
-        };
-
-        private _action = if (isPlayer _personUnit) then {
-            "stop"
+        private _action = if (_dangerous <= 0) then {
+            "surrender"
         } else {
-            if (_dangerous <= 0) then {
-                "surrender"
+            if (_dangerous >= 10 && {random 2 < 1}) then {
+                "attack"
             } else {
-                if (_dangerous >= 10 && {random 2 < 1}) then {
-                    "attack"
-                } else {
-                    ["stop", "flee"] select (random 10 < _dangerous)
-                }
+                ["stop", "flee"] select (random 10 < _dangerous)
             }
         };
 

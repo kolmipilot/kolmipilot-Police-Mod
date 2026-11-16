@@ -26,8 +26,8 @@ params [
 
 TRACE_2("startEscape called",_unit,_dangerous);
 
-if (!alive _unit || {!local _unit}) exitWith {
-    TRACE_3("startEscape exit - unit dead or not local",_unit,alive _unit,local _unit);
+if (!alive _unit || {!local _unit} || {isPlayer _unit}) exitWith {
+    TRACE_3("startEscape exit - unit dead, not local, or is player",_unit,alive _unit,local _unit);
 };
 if (_unit getVariable [QGVAR(escapeActive), false]) exitWith {};
 

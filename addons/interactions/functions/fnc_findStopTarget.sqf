@@ -27,6 +27,7 @@ private _closestDistance = _maxDistance;
     private _candidate = _x;
     private _isPersonOnFoot = _candidate isKindOf "CAManBase"
         && {!(_candidate isKindOf "Animal")}
+        && {!isPlayer _candidate}
         && {alive _candidate}
         && {vehicle _candidate isEqualTo _candidate}
         && _candidate isNotEqualTo _officer;
@@ -35,6 +36,7 @@ private _closestDistance = _maxDistance;
         && {alive _candidate}
         && {!((driver _candidate) isKindOf "Animal")}
         && {(driver _candidate) isKindOf "CAManBase"}
+        && {!isPlayer (driver _candidate)}
         && {alive (driver _candidate)};
 
     if (_candidate isNotEqualTo _observer && {_isPersonOnFoot || _hasPersonDriver}) then {
