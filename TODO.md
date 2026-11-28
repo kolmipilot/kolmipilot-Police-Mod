@@ -171,6 +171,7 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [x] Limit ID interaction output to first and last name with an optional record ID; keep wanted status for database checks.
 - [x] Limit ACE vehicle plate-check output to the registration plate; officers can search the tablet manually for additional record details.
 - [x] Add a danger-level option to the Configure Person module, matching the per-unit Eden danger-level setting.
+- [x] Hide the person record while the add-charge or wanted modal is open to prevent overlap.
 - [ ] Verify per-unit and Configure Person module danger-level settings, extreme danger behavior, arrest, vehicle dismount/surrender, escape, and ID display in single-player and dedicated multiplayer.
 
 ### Phase 2 - Implement DynamicInteractionSystem.md

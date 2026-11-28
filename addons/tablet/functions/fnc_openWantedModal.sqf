@@ -38,5 +38,6 @@ if (_isWanted) then {
 private _ctrlReason = _display displayCtrl IDC_TABLET_MODAL_WANTED_REASON;
 _ctrlReason ctrlSetText _reason;
 
+(_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_BG) ctrlShow true;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_GROUP) ctrlShow true;
