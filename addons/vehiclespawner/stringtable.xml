@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="VehicleSpawner">
+        <Key ID="STR_KOLMIP_VehicleSpawner_Action_SpawnVehicle">
+            <English>Spawn %1</English>
+            <Polish>Stwórz pojazd: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_VehicleSpawner_Component_Name">
+            <English>Vehicle Spawner</English>
+            <Polish>Spawner pojazdów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_VehicleSpawner_Module_Description">
+            <English>Synchronize one or more Car vehicles as spawn templates and any other objects as scroll-menu terminals. Templates are hidden and disabled. Use a terminal's vanilla action to spawn a copy at this module; cargo and vehicle customization are copied. Spawned vehicles are registered as police vehicles to the officer who spawned them. This module has no parameters.</English>
+            <Polish>Zsynchronizuj jeden lub więcej pojazdów klasy Car jako wzorce oraz dowolne inne obiekty jako terminale z akcją w menu scroll. Wzorce zostaną ukryte i wyłączone. Akcja terminala tworzy kopię w miejscu modułu, kopiując ekwipunek i wygląd pojazdu. Zespawnowane pojazdy zostaną zarejestrowane w bazie jako policyjne i przypisane do policjanta, który je stworzył. Moduł nie ma parametrów.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_VehicleSpawner_Module_DisplayName">
+            <English>Vehicle Spawner</English>
+            <Polish>Spawner pojazdów</Polish>
+        </Key>
+    </Package>
+</Project>

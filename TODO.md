@@ -103,6 +103,14 @@ Implemented explicit, server-side vehicle registration on the existing database 
 
 This phase provides manual, mission-maker-assigned plates and vehicle records. Automatic plate generation and encounter-based vehicle registration belong to the dynamic interaction phase.
 
+### Mission Vehicle Spawner
+
+- [x] Add a parameterless Eden/Zeus module in the shared Police Mod category that treats synchronized `Car` vehicles as hidden spawn templates and all other synchronized objects as vanilla scroll-menu terminals.
+- [x] Spawn selected vehicle copies at the module position, copying vehicle cargo and appearance customization.
+- [x] Delete the last spawned vehicle before spawning another if it remains within 2 m of the module.
+- [x] Register spawned police vehicles in the database and link them to the police officer who spawned them.
+- [ ] Verify shared Eden category, high-priority terminal action grouping, template hiding, 2 m vehicle replacement without spawn collisions, database registration/ownership, spawned cargo/appearance, and multiplayer/dedicated-server JIP behavior in-game.
+
 ## Phase 5 — Minimal Eden/Zeus Person Configuration
 
 This phase added the innocent/wanted registration choice. The optional Eden danger-level attribute and its encounter behavior are tracked in Phase 8.
