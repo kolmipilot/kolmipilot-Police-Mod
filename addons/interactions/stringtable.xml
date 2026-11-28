@@ -25,12 +25,68 @@
             <English>Let vehicle go</English>
             <Polish>Pozwól pojazdowi odjechać</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowDocuments">
+            <English>Police Mod</English>
+            <Polish>Police Mod</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowDrivingLicense">
+            <English>Show driving license</English>
+            <Polish>Pokaż prawo jazdy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowEmsLicense">
+            <English>Show EMS license</English>
+            <Polish>Pokaż licencję EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowId">
+            <English>Show ID</English>
+            <Polish>Pokaż dokument tożsamości</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowPoliceBadge">
+            <English>Show police badge</English>
+            <Polish>Pokaż odznakę policyjną</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Action_ShowWeaponLicense">
+            <English>Show weapon license</English>
+            <Polish>Pokaż pozwolenie na broń</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Interactions_Action_Takedown">
             <English>Stop nearest person or occupied vehicle</English>
             <Polish>Zatrzymaj najbliższą osobę lub pojazd z kierowcą</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_DisplayName">
             <English>Interactions</English>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_DrivingLicense">
+            <English>Driving license</English>
+            <Polish>Prawo jazdy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_EmsLicense">
+            <English>EMS license</English>
+            <Polish>Licencja EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_Identity">
+            <English>Identity document</English>
+            <Polish>Dokument tożsamości</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_Name">
+            <English>Name</English>
+            <Polish>Imię i nazwisko</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_PoliceBadge">
+            <English>Police badge</English>
+            <Polish>Odznaka policyjna</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_Record">
+            <English>Record</English>
+            <Polish>Numer wpisu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_Valid">
+            <English>Valid</English>
+            <Polish>Ważne</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Document_WeaponLicense">
+            <English>Weapon license</English>
+            <Polish>Pozwolenie na broń</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Key_StopTarget">
             <English>Stop nearest person or vehicle</English>

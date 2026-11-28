@@ -5,6 +5,10 @@ if (isServer) then {
     [QGVAR(encounterRequest), {
         call FUNC(handleEncounterRequestServer);
     }] call CBA_fnc_addEventHandler;
+
+    [QGVAR(playerDocumentRequestServer), {
+        call FUNC(handlePlayerDocumentRequestServer);
+    }] call CBA_fnc_addEventHandler;
 };
 
 [QGVAR(applyEncounterAction), {
@@ -12,6 +16,12 @@ if (isServer) then {
 }] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
+    [QGVAR(displayPlayerDocument), {
+        call FUNC(displayPlayerDocument);
+    }] call CBA_fnc_addEventHandler;
+
+    call FUNC(registerPlayerDocumentActions);
+
     [QGVAR(purposeResponse), {
         params ["_target", ["_purpose", "unclear", [""]]];
         [_target, "purpose", createHashMap, _purpose] call FUNC(showEncounterPerson);

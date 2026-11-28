@@ -125,10 +125,8 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [x] Update 3DEN `is police` attribute to register player/unit as police officer in the tablet and automatically register their assigned or synchronized car as a police car.
 - [x] Add option in `moduleRegisterVehicle` and 3DEN vehicle attributes to register vehicles as police or EMS vehicles in the database.
 - [x] Restrict danger level, automatic escape, and police encounter interactions so they do not affect human players.
-- [ ] Future player identity presentation system:
-  - [ ] Allow police officer players to show ID and police badge to the nearest player(s).
-  - [ ] Allow civilian players to show their ID to the nearest player(s).
-  - [ ] Allow EMS players to show their ID and EMS badge or medical license to the nearest player(s).
+- [x] Add an ACE self-interaction category for player-controlled units to show identity, valid driving/weapon licenses, the EMS license, or police badge to nearby players; keep AI-targeted document checks unavailable for player-controlled units.
+- [ ] Verify player document actions, role/license gating, and nearby-player presentation in single-player and dedicated multiplayer.
 - [x] Verify module placement/configuration in Eden and runtime behavior through Zeus in multiplayer.
 - [ ] Fix overlaping windows, change warranty, add wyrok
 
