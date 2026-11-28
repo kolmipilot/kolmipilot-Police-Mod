@@ -42,6 +42,8 @@ createHashMapFromArray [
     ["face", ""],
     ["speaker", ""],
     ["isPolice", false],
+    ["isEMS", false],
+    ["personRole", "civilian"],
     ["isWanted", false],
     ["wantedReason", ""],
     ["drivingLicense", true],

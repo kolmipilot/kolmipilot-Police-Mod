@@ -46,8 +46,8 @@ if (count _criteria == 0) then {
         // Text search across relevant identity and registration fields.
         if (_searchStr isNotEqualTo "") then {
             private _searchFields = switch (_tableName) do {
-                case "persons": { ["fullName", "firstName", "lastName", "uid"] };
-                case "vehicles": { ["plate", "ownerId", "ownerName", "className", "displayName", "vehicleId"] };
+                case "persons": { ["fullName", "firstName", "lastName", "uid", "personRole"] };
+                case "vehicles": { ["plate", "ownerId", "ownerName", "className", "displayName", "vehicleId", "vehicleType"] };
                 default { ["id", "name"] };
             };
             private _fieldMatches = false;

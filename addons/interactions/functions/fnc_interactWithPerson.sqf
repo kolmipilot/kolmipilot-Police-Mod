@@ -22,6 +22,12 @@ params [
 if (isNull _target || {!alive _target} || {!(_target isKindOf "CAManBase")} || {_target isEqualTo player} || {isPlayer _target}) exitWith {};
 if !([player] call FUNC(canUsePoliceActions)) exitWith {};
 
+private _requestPurpose = {
+    params ["_target", "_showResult"];
+    if (_showResult) then {
+        [QGVAR(encounterRequest), [clientOwner, player, _target, "purpose"]] call CBA_fnc_serverEvent;
+    };
+};
 private _showMissing = {
     params ["_showResult"];
     if (_showResult) then {
@@ -30,15 +36,22 @@ private _showMissing = {
 };
 private _showRecord = {
     params ["_record", "_args"];
-    _args params ["_target", "_interaction", "_showResult"];
+    _args params ["_target", "_interaction", "_showResult", "_requestPurpose"];
+    if (_interaction isEqualTo "purpose") exitWith {
+        [_target, _showResult] call _requestPurpose;
+    };
     if (_showResult) then {
         [_target, _interaction, _record] call FUNC(showEncounterPerson);
     };
 };
 private _registerPerson = {
-    params ["_target", "_interaction", "_showResult", "_missingCallback"];
+    params ["_target", "_interaction", "_showResult", "_missingCallback", "_requestPurpose"];
     if (!EGVAR(database,enableEncounterRegistration)) exitWith {
-        [_showResult] call _missingCallback;
+        if (_interaction isEqualTo "purpose") then {
+            [_target, _showResult] call _requestPurpose;
+        } else {
+            [_showResult] call _missingCallback;
+        };
     };
 
     [
@@ -46,15 +59,18 @@ private _registerPerson = {
         createHashMap,
         {
             params ["_result", "_args", "_success"];
-            _args params ["_target", "_interaction", "_showResult", "_missingCallback"];
+            _args params ["_target", "_interaction", "_showResult", "_missingCallback", "_requestPurpose"];
             if (!_success || {count _result < 2}) exitWith {
                 [_showResult] call _missingCallback;
+            };
+            if (_interaction isEqualTo "purpose") exitWith {
+                [_target, _showResult] call _requestPurpose;
             };
             if (_showResult) then {
                 [_target, _interaction, _result select 1] call FUNC(showEncounterPerson);
             };
         },
-        [_target, _interaction, _showResult, _missingCallback]
+        [_target, _interaction, _showResult, _missingCallback, _requestPurpose]
     ] call EFUNC(database,registerUnit);
 };
 
@@ -62,11 +78,11 @@ private _registerPerson = {
     _target,
     {
         params ["_record", "_args", "_found"];
-        _args params ["_target", "_interaction", "_showResult", "_registerPerson", "_showRecord", "_showMissing"];
+        _args params ["_target", "_interaction", "_showResult", "_registerPerson", "_showRecord", "_showMissing", "_requestPurpose"];
         if (_found) exitWith {
-            [_record, [_target, _interaction, _showResult]] call _showRecord;
+            [_record, [_target, _interaction, _showResult, _requestPurpose]] call _showRecord;
         };
-        [_target, _interaction, _showResult, _showMissing] call _registerPerson;
+        [_target, _interaction, _showResult, _showMissing, _requestPurpose] call _registerPerson;
     },
-    [_target, _interaction, _showResult, _registerPerson, _showRecord, _showMissing]
+    [_target, _interaction, _showResult, _registerPerson, _showRecord, _showMissing, _requestPurpose]
 ] call EFUNC(database,getPersonByUnit);

@@ -45,6 +45,29 @@ GVAR(tables) = createHashMap;
     [_requestId, _senderOwner, _clientUnit, _tableName, _recordId] call FUNC(handleDeleteRecordServer);
 }] call CBA_fnc_addEventHandler;
 
+[QGVAR(syncPlayerServer), {
+    params [["_player", objNull, [objNull]], ["_uid", "", [""]], ["_name", "", [""]]];
+    if (isNull _player || {_uid isEqualTo ""}) exitWith {};
+
+    private _personId = _player getVariable [QGVAR(personId), ""];
+    if (_personId isNotEqualTo "") then {
+        private _person = ["persons", _personId] call FUNC(getRecordServer);
+        if (count _person > 0) then {
+            _person set ["isPlayer", true];
+            _person set ["uid", _uid];
+            _person set ["fullName", _name];
+            private _parts = _name splitString " ";
+            private _firstName = if (_parts isNotEqualTo []) then { _parts select 0 } else { _name };
+            private _lastName = if (count _parts > 1) then { (_parts select [1, count _parts]) joinString " " } else { "" };
+            _person set ["firstName", _firstName];
+            _person set ["lastName", _lastName];
+            _person set ["netId", netId _player];
+            ["persons", _person] call FUNC(setRecordServer);
+            [QGVAR(recordChanged), ["persons", _personId, "save"]] call CBA_fnc_globalEvent;
+        };
+    };
+}] call CBA_fnc_addEventHandler;
+
 private _pendingPersons = missionNamespace getVariable [QGVAR(pendingPersonRegistrations), []];
 missionNamespace setVariable [QGVAR(pendingPersonRegistrations), []];
 {

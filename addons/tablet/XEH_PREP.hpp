@@ -6,6 +6,7 @@ PREP(onDialogUnload);
 PREP(setStatus);
 PREP(setTab);
 PREP(searchPersons);
+PREP(startSearch);
 PREP(toggleWantedFilter);
 PREP(onPersonsListSelect);
 PREP(onVehicleListSelect);

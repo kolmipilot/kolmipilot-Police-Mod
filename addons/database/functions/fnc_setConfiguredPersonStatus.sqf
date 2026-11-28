@@ -5,7 +5,7 @@
  *
  * Arguments:
  * 0: Unit <OBJECT>
- * 1: Status (0: not configured, 1: innocent, 2: wanted) <NUMBER>
+ * 1: Status (0: not configured, 1: innocent, 2: wanted, 3: police, 4: ems) <NUMBER>
  *
  * Return Value:
  * Applied <BOOL>
@@ -17,7 +17,7 @@ params [
     ["_unit", objNull, [objNull]],
     ["_status", 0, [0]]
 ];
-if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {!(_status in [0, 1, 2])}) exitWith { false };
+if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {!(_status in [0, 1, 2, 3, 4])}) exitWith { false };
 
 _unit setVariable [QGVAR(personStatusValue), _status, true];
 if (_status == 0) exitWith { true };

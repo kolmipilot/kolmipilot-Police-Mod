@@ -65,7 +65,4 @@ if (isServer && hasInterface) exitWith {
     "LOCAL_SYNC"
 };
 
-private _requestId = [_callback, _customArgs] call FUNC(sendRequest);
-[QGVAR(deleteRecordServer), [_requestId, clientOwner, player, _tableName, _recordId]] call CBA_fnc_serverEvent;
-
-_requestId
+[QGVAR(deleteRecordServer), [clientOwner, player, _tableName, _recordId], _callback, _customArgs] call FUNC(requestServer)

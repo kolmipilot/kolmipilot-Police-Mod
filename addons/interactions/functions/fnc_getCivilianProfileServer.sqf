@@ -53,9 +53,22 @@ private _dangerous = if (_configuredDanger isEqualType 0 && {_configuredDanger >
     }
 };
 
+private _knowsWantedStatus = if (_isWanted) then {
+    random 1 < 0.75
+} else {
+    false
+};
+private _purpose = if (_knowsWantedStatus) then {
+    "unclear"
+} else {
+    selectRandom ["home", "work"]
+};
+
 _profile = createHashMapFromArray [
     ["isWanted", _isWanted],
+    ["knowsWantedStatus", _knowsWantedStatus],
     ["dangerous", _dangerous],
+    ["purpose", _purpose],
     ["profileCreated", true]
 ];
 _unit setVariable [QGVAR(civilianProfile), _profile];

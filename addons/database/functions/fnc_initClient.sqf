@@ -39,3 +39,9 @@ GVAR(requestCounter) = 0;
     params ["_requestId", "_success", "_recordId"];
     [_requestId, _success, _recordId] call FUNC(handleResponse);
 }] call CBA_fnc_addEventHandler;
+
+[{
+    !isNull player && {alive player}
+}, {
+    [QGVAR(syncPlayerServer), [player, getPlayerUID player, profileName]] call CBA_fnc_serverEvent;
+}] call CBA_fnc_waitUntilAndExecute;

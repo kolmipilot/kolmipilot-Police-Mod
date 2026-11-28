@@ -11,7 +11,7 @@ class Cfg3DEN {
                         tooltip = CSTRING(Eden_IsPolice_Description);
                         property = "kolmip_isPolice";
                         control = "Checkbox";
-                        expression = QUOTE(if (isServer) then {[ARR_2(_this,_value)] call EFUNC(common,setPolice)});
+                        expression = QUOTE(if (isServer) then {[ARR_2(_this,_value)] call EFUNC(database,setConfiguredPolice)});
                         defaultValue = "(false)";
                         condition = "objectBrain";
                         typeName = "BOOL";
@@ -38,6 +38,14 @@ class Cfg3DEN {
                             class Wanted {
                                 name = CSTRING(Eden_PersonStatus_Wanted);
                                 value = 2;
+                            };
+                            class Police {
+                                name = CSTRING(Eden_PersonStatus_Police);
+                                value = 3;
+                            };
+                            class EMS {
+                                name = CSTRING(Eden_PersonStatus_EMS);
+                                value = 4;
                             };
                         };
                     };
@@ -112,6 +120,31 @@ class Cfg3DEN {
                         defaultValue = "";
                         condition = "objectBrain";
                         typeName = "STRING";
+                    };
+
+                    class kolmip_vehicleType {
+                        displayName = CSTRING(Eden_VehicleType_DisplayName);
+                        tooltip = CSTRING(Eden_VehicleType_Description);
+                        property = "kolmip_vehicleType";
+                        control = "Combo";
+                        expression = QUOTE(if (isServer) then {[ARR_2(_this,_value)] call EFUNC(database,setConfiguredVehicleType)});
+                        defaultValue = "0";
+                        condition = "objectVehicle";
+                        typeName = "NUMBER";
+                        class Values {
+                            class Civilian {
+                                name = CSTRING(VehicleType_Civilian);
+                                value = 0;
+                            };
+                            class Police {
+                                name = CSTRING(VehicleType_Police);
+                                value = 1;
+                            };
+                            class EMS {
+                                name = CSTRING(VehicleType_EMS);
+                                value = 2;
+                            };
+                        };
                     };
                 };
             };

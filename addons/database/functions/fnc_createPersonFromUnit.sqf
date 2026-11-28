@@ -44,12 +44,24 @@ private _id = if (_existingId isNotEqualTo "") then {
 
 private _person = [_id, _firstName, _lastName] call FUNC(createPersonData);
 
+private _isPolice = [_unit] call EFUNC(common,isPolice);
+private _isEMS = [_unit] call EFUNC(common,isEMS);
+private _isWanted = _unit getVariable [QGVAR(isWanted), false];
+private _role = switch (true) do {
+    case _isPolice: { "police" };
+    case _isEMS: { "ems" };
+    case _isWanted: { "wanted" };
+    default { _unit getVariable [QGVAR(personRole), "civilian"] };
+};
+
 _person set ["isPlayer", _isPlayer];
 _person set ["uid", _uid];
 _person set ["face", face _unit];
 _person set ["speaker", speaker _unit];
-_person set ["isPolice", _unit getVariable [QEGVAR(common,isPolice), false]];
-_person set ["isWanted", _unit getVariable [QGVAR(isWanted), false]];
+_person set ["isPolice", _isPolice];
+_person set ["isEMS", _isEMS];
+_person set ["personRole", _role];
+_person set ["isWanted", _isWanted];
 _person set ["wantedReason", _unit getVariable [QGVAR(wantedReason), ""]];
 _person set ["drivingLicense", _unit getVariable [QGVAR(drivingLicense), true]];
 _person set ["gunLicense", _unit getVariable [QGVAR(gunLicense), false]];

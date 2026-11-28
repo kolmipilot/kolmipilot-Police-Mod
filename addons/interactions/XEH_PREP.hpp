@@ -12,6 +12,8 @@ PREP(stopClosestTarget);
 PREP(handleEncounterRequestServer);
 PREP(applyEncounterAction);
 PREP(interactWithPerson);
+PREP(registerPersonAction);
+PREP(getEncounterPerson);
 PREP(showEncounterPerson);
 PREP(registerEncounterVehicle);
 PREP(getVehiclePlate);

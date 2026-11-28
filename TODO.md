@@ -113,6 +113,14 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [x] Keep unconfigured units out of the database; no civilian behavior effects or automatic registration are implemented.
 - [x] Fix the wanted-status modal layout so the toggle, reason field, and action buttons do not overlap.
 - [x] Add an optional warrant-reason field to the Eden person attribute and Zeus person module.
+- [x] Add 3DEN module `moduleRegisterPerson` and extend `moduleConfigurePerson` to register players and units as police, EMS, wanted criminals, or innocent civilians in the database.
+- [x] Update 3DEN `is police` attribute to register player/unit as police officer in the tablet and automatically register their assigned or synchronized car as a police car.
+- [x] Add option in `moduleRegisterVehicle` and 3DEN vehicle attributes to register vehicles as police or EMS vehicles in the database.
+- [x] Restrict danger level, automatic escape, and police encounter interactions so they do not affect human players.
+- [ ] Future player identity presentation system:
+  - [ ] Allow police officer players to show ID and police badge to the nearest player(s).
+  - [ ] Allow civilian players to show their ID to the nearest player(s).
+  - [ ] Allow EMS players to show their ID and EMS badge or medical license to the nearest player(s).
 - [x] Verify module placement/configuration in Eden and runtime behavior through Zeus in multiplayer.
 - [ ] Fix overlaping windows, change warranty, add wyrok
 
@@ -161,7 +169,9 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [x] Add an ACE arrest interaction that uses the shared danger profile to trigger surrender or escape, including exiting a vehicle before surrender.
 - [x] Stop and clean up an active escape when ACE or another mod surrenders the civilian.
 - [x] Limit ID interaction output to first and last name with an optional record ID; keep wanted status for database checks.
-- [ ] Verify 3DEN danger-level settings, extreme danger behavior, arrest, vehicle dismount/surrender, escape, and ID display in single-player and dedicated multiplayer.
+- [x] Limit ACE vehicle plate-check output to the registration plate; officers can search the tablet manually for additional record details.
+- [x] Add a danger-level option to the Configure Person module, matching the per-unit Eden danger-level setting.
+- [ ] Verify per-unit and Configure Person module danger-level settings, extreme danger behavior, arrest, vehicle dismount/surrender, escape, and ID display in single-player and dedicated multiplayer.
 
 ### Phase 2 - Implement DynamicInteractionSystem.md
 
@@ -176,3 +186,32 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 ## Phase 12 - Create MAP
 
 TODO phases 3, 4, and 6 split the database/tablet, vehicle-registration, and interaction work described in Specification Phase 3. TODO phase 5 covers the Eden/Zeus configuration described in Specification Phase 4; the vehicle-specific registration module is planned in phase 4 so manual registration can precede dynamic encounters.
+
+## Architecture Review: Tablet, Database, and Interactions
+
+Static code review only. This does not confirm in-game behavior, multiplayer operation, or network request security.
+
+### Responsibility Split
+
+- `database`: server-side person and vehicle tables, read/write/delete/search API, CBA transport, and record registration. Data is held in server memory for the duration of the mission and is not persisted between missions.
+- `tablet`: the item and interface, search, record display and editing, and Eden/Zeus modules. As specified in Phase 8, ACE vehicle checks and their result display remain in the tablet.
+- `interactions`: AI encounters, person checks, stopping/releasing, AI reactions, civilian profiles, and registration of encountered vehicles.
+- `main`: shared macros and base configuration; no domain logic for the tablet, database, or encounters.
+
+The main boundaries are sensible, and there is no reason to merge these addons. The point of overlap is vehicle checking: the action and result are in `tablet`, while encounter registration is in `interactions`. Keep the current split defined in Phase 8; do not duplicate registration logic in the tablet.
+
+### Simplifications to Consider
+
+- [x] Extract shared search-state and asynchronous callback handling for tablet person and vehicle searches; keep record mapping and renderers separate.
+- [x] Extract a private client request transport helper for database query, get, save, and delete operations; keep local execution paths, server handlers, validation, and side effects separate.
+- [x] Add helpers for registering similar person ACE actions and resolving a person from a unit or vehicle driver in arrest, release, and purpose handling; keep action-specific validation.
+- [x] Keep the thin domain aliases for person and vehicle lookups; they do not duplicate the generic record and query implementations.
+- [x] Keep registerConfiguredPersonEden as an event adapter; no behavior-preserving simplification of status/reason passing was needed.
+
+No files were identified as clear duplicates that can safely be removed. Some patterns repeat, but the operations and adapters have distinct contracts.
+
+### Verification and Security
+
+- [ ] Complete secure server-side verification of database request senders; permission checks in the UI/client are for convenience only.
+- [ ] Verify tablet authorization, search, and updates, as well as encounter registration, in single-player and on a dedicated server, including players joining mid-mission.
+- [ ] During any future refactor, preserve parameter validation, person/vehicle ownership consistency, and existing network restrictions; a static simplification must not be treated as a functional test.

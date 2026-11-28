@@ -7,7 +7,7 @@
  * 0: Sender owner ID <NUMBER>
  * 1: Requesting officer <OBJECT>
  * 2: Target <OBJECT>
- * 3: Request type ("stop"|"release"|"arrest") <STRING>
+ * 3: Request type ("stop"|"release"|"arrest"|"purpose") <STRING>
  *
  * Return Value:
  * None
@@ -42,11 +42,7 @@ switch (_requestType) do {
             && {alive (driver _target)};
         if !(_isPersonOnFoot || _hasPersonDriver) exitWith {};
 
-        private _personUnit = if (_target isKindOf "CAManBase") then {
-            _target
-        } else {
-            driver _target
-        };
+        private _personUnit = [_target] call FUNC(getEncounterPerson);
         if (isNull _personUnit || {isPlayer _personUnit}) exitWith {};
         if (_personUnit getVariable [QGVAR(escapeActive), false]) exitWith {};
 
@@ -79,11 +75,7 @@ switch (_requestType) do {
         };
     };
     case "arrest": {
-        private _personUnit = if (_target isKindOf "CAManBase") then {
-            _target
-        } else {
-            driver _target
-        };
+        private _personUnit = [_target] call FUNC(getEncounterPerson);
         if (
             isNull _personUnit
             || {!(_personUnit isKindOf "CAManBase")}
@@ -111,11 +103,7 @@ switch (_requestType) do {
         [QGVAR(applyEncounterAction), _actionArgs] call CBA_fnc_globalEvent;
     };
     case "release": {
-        private _personUnit = if (_target isKindOf "CAManBase") then {
-            _target
-        } else {
-            driver _target
-        };
+        private _personUnit = [_target] call FUNC(getEncounterPerson);
         if (!isNull _personUnit && {_personUnit getVariable [QGVAR(escapeActive), false]}) exitWith {};
         if !(_target getVariable [QGVAR(stoppedForPolice), false]) exitWith {};
 
@@ -125,5 +113,18 @@ switch (_requestType) do {
             _personUnit setVariable [QGVAR(surrenderedForPolice), false, true];
         };
         [QGVAR(applyEncounterAction), ["release", _target]] call CBA_fnc_globalEvent;
+    };
+    case "purpose": {
+        private _personUnit = [_target] call FUNC(getEncounterPerson);
+        if (
+            isNull _personUnit
+            || {!(_personUnit isKindOf "CAManBase")}
+            || {_personUnit isKindOf "Animal"}
+            || {isPlayer _personUnit}
+        ) exitWith {};
+
+        private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
+        private _purpose = _profile getOrDefault ["purpose", "unclear"];
+        [QGVAR(purposeResponse), [_personUnit, _purpose], _officer] call CBA_fnc_targetEvent;
     };
 };

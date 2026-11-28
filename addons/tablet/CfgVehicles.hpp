@@ -50,6 +50,26 @@ class CfgVehicles {
                 typeName = "STRING";
                 defaultValue = "";
             };
+            class VehicleType {
+                displayName = CSTRING(Module_VehicleType);
+                description = CSTRING(Module_VehicleType_Description);
+                typeName = "NUMBER";
+                defaultValue = 0;
+                class values {
+                    class Civilian {
+                        name = CSTRING(VehicleType_Civilian);
+                        value = 0;
+                    };
+                    class Police {
+                        name = CSTRING(VehicleType_Police);
+                        value = 1;
+                    };
+                    class EMS {
+                        name = CSTRING(VehicleType_EMS);
+                        value = 2;
+                    };
+                };
+            };
             class IsWanted {
                 displayName = CSTRING(Module_VehicleWanted);
                 description = CSTRING(Module_VehicleWanted_Description);
@@ -99,6 +119,70 @@ class CfgVehicles {
                         name = CSTRING(Eden_PersonStatus_Wanted);
                         value = 2;
                     };
+                    class Police {
+                        name = CSTRING(Eden_PersonStatus_Police);
+                        value = 3;
+                    };
+                    class EMS {
+                        name = CSTRING(Eden_PersonStatus_EMS);
+                        value = 4;
+                    };
+                };
+            };
+            class DangerLevel {
+                displayName = CSTRING(Eden_DangerLevel_DisplayName);
+                description = CSTRING(Eden_DangerLevel_Description);
+                typeName = "NUMBER";
+                defaultValue = -1;
+                class values {
+                    class Automatic {
+                        name = CSTRING(Eden_DangerLevel_Automatic);
+                        value = -1;
+                    };
+                    class Level0 {
+                        name = "0";
+                        value = 0;
+                    };
+                    class Level1 {
+                        name = "1";
+                        value = 1;
+                    };
+                    class Level2 {
+                        name = "2";
+                        value = 2;
+                    };
+                    class Level3 {
+                        name = "3";
+                        value = 3;
+                    };
+                    class Level4 {
+                        name = "4";
+                        value = 4;
+                    };
+                    class Level5 {
+                        name = "5";
+                        value = 5;
+                    };
+                    class Level6 {
+                        name = "6";
+                        value = 6;
+                    };
+                    class Level7 {
+                        name = "7";
+                        value = 7;
+                    };
+                    class Level8 {
+                        name = "8";
+                        value = 8;
+                    };
+                    class Level9 {
+                        name = "9";
+                        value = 9;
+                    };
+                    class Level10 {
+                        name = "10";
+                        value = 10;
+                    };
                 };
             };
             class WantedReason {
@@ -107,10 +191,16 @@ class CfgVehicles {
                 typeName = "STRING";
                 defaultValue = "";
             };
+            class RegisterVehicle {
+                displayName = CSTRING(Module_RegisterVehicle_Option);
+                description = CSTRING(Module_RegisterVehicle_Option_Description);
+                typeName = "BOOL";
+                defaultValue = 1;
+            };
         };
         class ModuleDescription: ModuleDescription {
             description = CSTRING(Module_ConfigurePerson_Description);
-            sync[] = {"AnyPerson"};
+            sync[] = {"AnyPerson", "AnyVehicle"};
         };
     };
 };

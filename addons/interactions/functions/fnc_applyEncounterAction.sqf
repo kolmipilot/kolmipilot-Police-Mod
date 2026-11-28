@@ -22,11 +22,7 @@ params [
 ];
 if (isNull _target || {!local _target} || {!alive _target}) exitWith {};
 
-private _personUnit = if (_target isKindOf "CAManBase") then {
-    _target
-} else {
-    driver _target
-};
+private _personUnit = [_target] call FUNC(getEncounterPerson);
 if (
     _action in ["stop", "release", "surrender"]
     && {!isNull _personUnit}

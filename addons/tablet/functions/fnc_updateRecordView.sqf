@@ -43,9 +43,17 @@ private _crimes = _record getOrDefault ["criminalRecord", []];
 (_group controlsGroupCtrl IDC_TABLET_RECORD_NAME) ctrlSetText _fullName;
 
 // Subtitle
-private _typeStr = if (_isPlayer) then { format ["Player (UID: %1)", _uid] } else { "Civilian AI" };
+private _isPolice = _record getOrDefault ["isPolice", false];
+private _isEMS = _record getOrDefault ["isEMS", false];
+private _roleStr = switch (true) do {
+    case _isPolice: { "Police Officer" };
+    case _isEMS: { "EMS Paramedic" };
+    case _isWanted: { "Wanted Suspect" };
+    default { "Civilian" };
+};
+private _entityStr = if (_isPlayer) then { format ["Player (UID: %1)", _uid] } else { "AI" };
 private _netIdStr = if (_netId isNotEqualTo "") then { format [" | NetID: %1", _netId] } else { "" };
-(_group controlsGroupCtrl IDC_TABLET_RECORD_SUBTITLE) ctrlSetText (format ["ID: %1 | %2%3", _id, _typeStr, _netIdStr]);
+(_group controlsGroupCtrl IDC_TABLET_RECORD_SUBTITLE) ctrlSetText (format ["ID: %1 | %2 (%3)%4", _id, _roleStr, _entityStr, _netIdStr]);
 
 // Wanted Status Banner
 private _ctrlBadge = _group controlsGroupCtrl IDC_TABLET_RECORD_WANTED_BADGE;
@@ -56,7 +64,21 @@ if (_isWanted) then {
         _reasonText
     ]);
 } else {
-    _ctrlBadge ctrlSetStructuredText parseText "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1e6b2c'> [OK] NO ACTIVE WARRANTS </t></t><br/><t size='0.85' color='#99e6aa'>Subject has no outstanding warrants on file.</t>";
+    if (_isPolice) then {
+        _ctrlBadge ctrlSetStructuredText parseText (format [
+            "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1a5276'> [POLICE] AUTHORIZED LAW ENFORCEMENT OFFICER </t></t><br/><t size='0.85' color='#a9cce3'>Department Officer ID: %1</t>",
+            _id
+        ]);
+    } else {
+        if (_isEMS) then {
+            _ctrlBadge ctrlSetStructuredText parseText (format [
+                "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#b9770e'> [EMS] AUTHORIZED EMERGENCY MEDICAL SERVICES </t></t><br/><t size='0.85' color='#f9e79f'>Certified Medical Responder | ID: %1</t>",
+                _id
+            ]);
+        } else {
+            _ctrlBadge ctrlSetStructuredText parseText "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1e6b2c'> [OK] NO ACTIVE WARRANTS </t></t><br/><t size='0.85' color='#99e6aa'>Subject has no outstanding warrants on file.</t>";
+        };
+    };
 };
 
 // Driving License

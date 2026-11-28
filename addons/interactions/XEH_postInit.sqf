@@ -12,50 +12,14 @@ if (isServer) then {
 }] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
-    private _personIdAction = [
-        QGVAR(personIdAction),
-        LLSTRING(Action_CheckId),
-        "",
-        {
-            params ["_target"];
-            [_target, "id"] call FUNC(interactWithPerson);
-        },
-        {
-            params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
-        }
-    ] call ace_interact_menu_fnc_createAction;
-    ["CAManBase", 0, ["ACE_MainActions"], _personIdAction, true] call ace_interact_menu_fnc_addActionToClass;
+    [QGVAR(purposeResponse), {
+        params ["_target", ["_purpose", "unclear", [""]]];
+        [_target, "purpose", createHashMap, _purpose] call FUNC(showEncounterPerson);
+    }] call CBA_fnc_addEventHandler;
 
-    private _personLicenseAction = [
-        QGVAR(personLicenseAction),
-        LLSTRING(Action_CheckLicense),
-        "",
-        {
-            params ["_target"];
-            [_target, "license"] call FUNC(interactWithPerson);
-        },
-        {
-            params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
-        }
-    ] call ace_interact_menu_fnc_createAction;
-    ["CAManBase", 0, ["ACE_MainActions"], _personLicenseAction, true] call ace_interact_menu_fnc_addActionToClass;
-
-    private _personPurposeAction = [
-        QGVAR(personPurposeAction),
-        LLSTRING(Action_AskPurpose),
-        "",
-        {
-            params ["_target"];
-            [_target, "purpose"] call FUNC(interactWithPerson);
-        },
-        {
-            params ["_target", "_player"];
-            (_target isKindOf "CAManBase") && {!isPlayer _target} && _target isNotEqualTo _player && {[_player] call FUNC(canUsePoliceActions)}
-        }
-    ] call ace_interact_menu_fnc_createAction;
-    ["CAManBase", 0, ["ACE_MainActions"], _personPurposeAction, true] call ace_interact_menu_fnc_addActionToClass;
+    [QGVAR(personIdAction), LLSTRING(Action_CheckId), "id"] call FUNC(registerPersonAction);
+    [QGVAR(personLicenseAction), LLSTRING(Action_CheckLicense), "license"] call FUNC(registerPersonAction);
+    [QGVAR(personPurposeAction), LLSTRING(Action_AskPurpose), "purpose"] call FUNC(registerPersonAction);
 
     private _personArrestAction = [
         QGVAR(personArrestAction),
@@ -67,11 +31,7 @@ if (hasInterface) then {
         },
         {
             params ["_target", "_player"];
-            private _person = if (_target isKindOf "CAManBase") then {
-                _target
-            } else {
-                driver _target
-            };
+            private _person = [_target] call FUNC(getEncounterPerson);
             !isNull _person
                 && {_person isKindOf "CAManBase"}
                 && {!(_person isKindOf "Animal")}

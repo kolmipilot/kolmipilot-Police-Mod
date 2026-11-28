@@ -10,9 +10,6 @@
  * Return Value:
  * None
  *
- * Example:
- * call kolmip_tablet_fnc_searchPersons;
- *
  * Public: No
  */
 
@@ -23,94 +20,78 @@ if (GVAR(currentTab) == 2) exitWith {
     call FUNC(searchVehicles);
 };
 
-if (GVAR(isSearching)) exitWith {};
-GVAR(isSearching) = true;
-private _searchTab = GVAR(currentTab);
-
-private _ctrlInput = _display displayCtrl IDC_TABLET_SEARCH_INPUT;
-private _queryText = ctrlText _ctrlInput;
-
 private _criteria = createHashMap;
-
+private _queryText = ctrlText (_display displayCtrl IDC_TABLET_SEARCH_INPUT);
 if (_queryText isNotEqualTo "") then {
     _criteria set ["search", _queryText];
 };
-
-if (GVAR(filterWantedOnly) || GVAR(currentTab) == 1) then {
+if (GVAR(filterWantedOnly) || {GVAR(currentTab) == 1}) then {
     _criteria set ["isWanted", true];
 };
 
-[LLSTRING(Status_Searching), "loading"] call FUNC(setStatus);
-
-private _btnSearch = _display displayCtrl IDC_TABLET_BTN_SEARCH;
-_btnSearch ctrlEnable false;
-
-[_criteria, {
-    params ["_results", "_args", "_success"];
-    _args params ["_prevId", "_requestTab"];
-
-    GVAR(isSearching) = false;
-
-    private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-    if (isNull _display) exitWith {};
-    if (_requestTab != GVAR(currentTab)) exitWith {
-        call FUNC(searchPersons);
-    };
-
-    private _btnSearch = _display displayCtrl IDC_TABLET_BTN_SEARCH;
-    _btnSearch ctrlEnable true;
-
-    if (!_success) exitWith {
-        [LLSTRING(Status_Error), "error"] call FUNC(setStatus);
-        private _ctrlCount = _display displayCtrl IDC_TABLET_RESULTS_COUNT;
-        _ctrlCount ctrlSetText "Search failed";
-        _ctrlCount ctrlSetTextColor [1, 0.3, 0.3, 1];
-    };
-
-    private _ctrlList = _display displayCtrl IDC_TABLET_LIST_PERSONS;
-    lbClear _ctrlList;
-
-    private _selectedIndex = -1;
-
+[
+    _criteria,
+    GVAR(currentRecordId),
+    GVAR(currentTab),
+    false,
     {
-        private _rec = _x;
-        private _id = _rec getOrDefault ["id", ""];
-        private _fullName = _rec getOrDefault ["fullName", "Unknown"];
-        private _isWanted = _rec getOrDefault ["isWanted", false];
+        params ["_results", "_previousId", "_success"];
+        private _display = uiNamespace getVariable [QGVAR(display), displayNull];
+        if (isNull _display) exitWith {};
 
-        private _entryText = if (_isWanted) then {
-            format ["[!] %1 (%2)", _fullName, _id]
+        (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
+        if (!_success) exitWith {
+            [LLSTRING(Status_Error), "error"] call FUNC(setStatus);
+            private _ctrlCount = _display displayCtrl IDC_TABLET_RESULTS_COUNT;
+            _ctrlCount ctrlSetText "Search failed";
+            _ctrlCount ctrlSetTextColor [1, 0.3, 0.3, 1];
+        };
+
+        private _ctrlList = _display displayCtrl IDC_TABLET_LIST_PERSONS;
+        lbClear _ctrlList;
+        private _selectedIndex = -1;
+
+        {
+            private _rec = _x;
+            private _id = _rec getOrDefault ["id", ""];
+            private _fullName = _rec getOrDefault ["fullName", "Unknown"];
+            private _isWanted = _rec getOrDefault ["isWanted", false];
+            private _isPolice = _rec getOrDefault ["isPolice", false];
+            private _isEMS = _rec getOrDefault ["isEMS", false];
+
+            private _tag = switch (true) do {
+                case _isWanted: { "[!] " };
+                case _isPolice: { "[POLICE] " };
+                case _isEMS: { "[EMS] " };
+                default { "" };
+            };
+            private _index = _ctrlList lbAdd format ["%1%2 (%3)", _tag, _fullName, _id];
+            _ctrlList lbSetData [_index, _id];
+
+            private _color = switch (true) do {
+                case _isWanted: { [1.0, 0.35, 0.35, 1] };
+                case _isPolice: { [0.45, 0.75, 1.0, 1] };
+                case _isEMS: { [1.0, 0.75, 0.3, 1] };
+                default { [0.90, 0.90, 0.90, 1] };
+            };
+            _ctrlList lbSetColor [_index, _color];
+            if (_id isEqualTo _previousId) then {
+                _selectedIndex = _index;
+            };
+        } forEach _results;
+
+        private _count = count _results;
+        private _ctrlCount = _display displayCtrl IDC_TABLET_RESULTS_COUNT;
+        _ctrlCount ctrlSetTextColor [0.7, 0.8, 0.9, 1];
+        if (_count == 0) then {
+            _ctrlCount ctrlSetText "0 records found";
+            [LLSTRING(Status_Empty), "warning"] call FUNC(setStatus);
         } else {
-            format ["%1 (%2)", _fullName, _id]
+            _ctrlCount ctrlSetText format ["%1 records found", _count];
+            [format ["Query returned %1 records", _count], "success"] call FUNC(setStatus);
         };
-
-        private _idx = _ctrlList lbAdd _entryText;
-        _ctrlList lbSetData [_idx, _id];
-
-        if (_isWanted) then {
-            _ctrlList lbSetColor [_idx, [1.0, 0.35, 0.35, 1]];
-        } else {
-            _ctrlList lbSetColor [_idx, [0.90, 0.90, 0.90, 1]];
+        if (_selectedIndex != -1) then {
+            _ctrlList lbSetCurSel _selectedIndex;
         };
-
-        if (_id isEqualTo _prevId) then {
-            _selectedIndex = _idx;
-        };
-    } forEach _results;
-
-    private _count = count _results;
-    private _ctrlCount = _display displayCtrl IDC_TABLET_RESULTS_COUNT;
-    _ctrlCount ctrlSetTextColor [0.7, 0.8, 0.9, 1];
-
-    if (_count == 0) then {
-        _ctrlCount ctrlSetText "0 records found";
-        [LLSTRING(Status_Empty), "warning"] call FUNC(setStatus);
-    } else {
-        _ctrlCount ctrlSetText (format ["%1 records found", _count]);
-        [format ["Query returned %1 records", _count], "success"] call FUNC(setStatus);
-    };
-
-    if (_selectedIndex != -1) then {
-        _ctrlList lbSetCurSel _selectedIndex;
-    };
-}, [GVAR(currentRecordId), _searchTab]] call EFUNC(database,searchPersons);
+    }
+] call FUNC(startSearch);

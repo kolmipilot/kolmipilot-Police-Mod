@@ -21,3 +21,14 @@ class CfgPatches {
 #include "CfgEventHandlers.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
+
+class CfgFunctions {
+    class d3s {
+        tag = "d3s";
+        class vehicle {
+            class setLicense {
+                file = "\z\kolmip\addons\emcompat\functions\fnc_setLicense.sqf";
+            };
+        };
+    };
+};

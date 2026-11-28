@@ -25,13 +25,33 @@ if (_ownerName isEqualTo "") then {
     _ownerName = LLSTRING(Vehicle_NoOwner);
 };
 (_display displayCtrl IDC_TABLET_VEHICLE_OWNER) ctrlSetText format ["%1: %2", LLSTRING(Vehicle_Owner), _ownerName];
-(_display displayCtrl IDC_TABLET_VEHICLE_CLASS) ctrlSetText format ["%1: %2", LLSTRING(Vehicle_Class), _record getOrDefault ["className", ""]];
+private _vType = _record getOrDefault ["vehicleType", "civilian"];
+private _typeBadge = switch (_vType) do {
+    case "police": { " [POLICE]" };
+    case "ems": { " [EMS]" };
+    default { "" };
+};
+(_display displayCtrl IDC_TABLET_VEHICLE_CLASS) ctrlSetText format ["%1: %2%3", LLSTRING(Vehicle_Class), _record getOrDefault ["className", ""], _typeBadge];
 
 private _isWanted = _record getOrDefault ["isWanted", false];
-private _status = if (_isWanted) then { LLSTRING(Vehicle_Wanted) } else { LLSTRING(Vehicle_Registered) };
+private _isPolice = _record getOrDefault ["isPolice", _vType isEqualTo "police"];
+private _isEMS = _record getOrDefault ["isEMS", _vType isEqualTo "ems"];
+
+private _status = switch (true) do {
+    case _isWanted: { LLSTRING(Vehicle_Wanted) };
+    case _isPolice: { "POLICE VEHICLE" };
+    case _isEMS: { "EMS EMERGENCY VEHICLE" };
+    default { LLSTRING(Vehicle_Registered) };
+};
 private _statusControl = _display displayCtrl IDC_TABLET_VEHICLE_STATUS;
 _statusControl ctrlSetText format ["%1: %2", LLSTRING(Vehicle_Status), _status];
-_statusControl ctrlSetTextColor (if (_isWanted) then {[1, 0.35, 0.35, 1]} else {[0.45, 0.85, 0.55, 1]});
+private _statusColor = switch (true) do {
+    case _isWanted: { [1, 0.35, 0.35, 1] };
+    case _isPolice: { [0.35, 0.65, 1.0, 1] };
+    case _isEMS: { [1.0, 0.75, 0.3, 1] };
+    default { [0.45, 0.85, 0.55, 1] };
+};
+_statusControl ctrlSetTextColor _statusColor;
 
 private _reason = _record getOrDefault ["wantedReason", ""];
 (_display displayCtrl IDC_TABLET_VEHICLE_WANTED_REASON) ctrlSetStructuredText parseText (

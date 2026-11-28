@@ -80,9 +80,17 @@
             <English>Not valid</English>
             <Polish>Nieważne</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Interactions_Person_PurposeHome">
+            <English>They say they are going home.</English>
+            <Polish>Mówi, że wraca do domu.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Interactions_Person_PurposeResponse">
             <English>They give no clear answer.</English>
             <Polish>Nie udziela jasnej odpowiedzi.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Person_PurposeWork">
+            <English>They say they are going to work.</English>
+            <Polish>Mówi, że zmierza do pracy.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Person_Record">
             <English>Record</English>

@@ -85,6 +85,10 @@
             <English>Person database status</English>
             <Polish>Status osoby w bazie</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_PersonStatus_EMS">
+            <English>EMS / Paramedic (register)</English>
+            <Polish>Ratownik medyczny EMS (zarejestruj)</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Eden_PersonStatus_Innocent">
             <English>Innocent (register)</English>
             <Polish>Niewinny (zarejestruj)</Polish>
@@ -93,9 +97,21 @@
             <English>Not configured</English>
             <Polish>Nieskonfigurowany</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_PersonStatus_Police">
+            <English>Police Officer (register)</English>
+            <Polish>Funkcjonariusz policji (zarejestruj)</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Eden_PersonStatus_Wanted">
             <English>Wanted (register)</English>
             <Polish>Poszukiwany (zarejestruj)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_VehicleType_Description">
+            <English>Designates whether this vehicle is registered as a civilian car, police patrol car, or EMS emergency vehicle.</English>
+            <Polish>Określa, czy pojazd jest zarejestrowany jako cywilny, radiowóz policyjny, czy pojazd pogotowia EMS.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_VehicleType_DisplayName">
+            <English>Vehicle service type</English>
+            <Polish>Typ pojazdu służbowego</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Eden_WantedReason_Description">
             <English>Optional warrant reason for this unit. Used when its database status is wanted.</English>
@@ -162,8 +178,16 @@
             <Polish>Ustaw status osoby</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_ConfigurePerson_Description">
-            <English>Synchronize with one or more units of any side to explicitly register them as innocent or wanted. Optionally enter a warrant reason. No unit behavior is changed.</English>
-            <Polish>Połącz z jedną lub wieloma jednostkami dowolnej strony, aby jawnie zarejestrować je jako niewinne lub poszukiwane. Opcjonalnie wpisz powód poszukiwania. Zachowanie jednostek się nie zmienia.</Polish>
+            <English>Synchronize with one or more units of any side to explicitly register them as innocent, wanted, police, or EMS. Optionally enter a warrant reason.</English>
+            <Polish>Połącz z jedną lub wieloma jednostkami dowolnej strony, aby jawnie zarejestrować je jako niewinne, poszukiwane, policję lub EMS. Opcjonalnie wpisz powód poszukiwania.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_RegisterPerson">
+            <English>Register Person / Player</English>
+            <Polish>Zarejestruj osobę / gracza</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_RegisterPerson_Description">
+            <English>Synchronize with one or more units (players or AI) to explicitly register them as police, EMS, wanted criminals, or innocent civilians in the database, with optional vehicle registration.</English>
+            <Polish>Połącz z jedną lub wieloma jednostkami (graczami lub AI), aby zarejestrować ich jako policję, ratowników EMS, poszukiwanych przestępców lub niewinnych cywilów w bazie danych, z opcjonalną rejestracją pojazdu.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_RegisterVehicle">
             <English>Register Vehicle</English>
@@ -172,6 +196,14 @@
         <Key ID="STR_KOLMIP_Tablet_Module_RegisterVehicle_Description">
             <English>Synchronize with one or more vehicles and optionally a person to register the plate and owner. Synchronizing a person is easiest for AI owners; manual owner ID or player UID also works. Plates must be unique and 3-10 letters, digits or hyphens.</English>
             <Polish>Połącz z pojazdami i opcjonalnie osobą, aby zarejestrować tablicę i właściciela. Dla właściciela AI najłatwiej połączyć moduł z osobą; można też podać ID osoby lub UID gracza. Tablica musi być unikalna i zawierać 3–10 liter, cyfr lub łączników.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_RegisterVehicle_Option">
+            <English>Register assigned / synchronized vehicle</English>
+            <Polish>Zarejestruj przypisany / połączony pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_RegisterVehicle_Option_Description">
+            <English>Automatically registers any assigned vehicle or vehicle synchronized to the module with the selected role (police car, EMS vehicle, or civilian car).</English>
+            <Polish>Automatycznie rejestruje przypisany pojazd lub pojazd połączony z modułem z wybraną rolą (radiowóz, pojazd EMS lub cywilny).</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_VehicleNotes">
             <English>Registration notes (optional)</English>
@@ -192,6 +224,14 @@
         <Key ID="STR_KOLMIP_Tablet_Module_VehiclePlate_Description">
             <English>Unique plate, 3-10 letters, digits or hyphens.</English>
             <Polish>Unikalna tablica: 3–10 liter, cyfr lub łączników.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_VehicleType">
+            <English>Vehicle service type</English>
+            <Polish>Typ pojazdu służbowego</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_VehicleType_Description">
+            <English>Designates the vehicle as civilian, police patrol, or EMS emergency vehicle.</English>
+            <Polish>Określa pojazd jako cywilny, radiowóz policji lub pojazd ratownictwa medycznego EMS.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_VehicleWanted">
             <English>Vehicle is wanted</English>
@@ -284,6 +324,18 @@
         <Key ID="STR_KOLMIP_Tablet_Tab_Wanted">
             <English>WANTED LIST</English>
             <Polish>POSZUKIWANI</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_VehicleType_Civilian">
+            <English>Civilian</English>
+            <Polish>Cywilny</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_VehicleType_EMS">
+            <English>EMS / Emergency</English>
+            <Polish>Pogotowie / EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_VehicleType_Police">
+            <English>Police</English>
+            <Polish>Policja</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Vehicle_Check">
             <English>Vehicle check</English>

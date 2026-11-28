@@ -64,7 +64,4 @@ if (isServer && hasInterface) exitWith {
     "LOCAL_SYNC"
 };
 
-private _requestId = [_callback, _customArgs] call FUNC(sendRequest);
-[QGVAR(queryServer), [_requestId, clientOwner, player, _tableName, _criteria, _maxResults]] call CBA_fnc_serverEvent;
-
-_requestId
+[QGVAR(queryServer), [clientOwner, player, _tableName, _criteria, _maxResults], _callback, _customArgs] call FUNC(requestServer)

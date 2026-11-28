@@ -7,6 +7,7 @@
  * 0: Person <OBJECT>
  * 1: Interaction type <STRING>
  * 2: Person record <HASHMAP>
+ * 3: Purpose response key ("unclear"|"home"|"work") <STRING> (Default: "unclear")
  *
  * Return Value:
  * None
@@ -17,9 +18,23 @@
 params [
     ["_target", objNull, [objNull]],
     ["_interaction", "", [""]],
-    ["_record", createHashMap, [createHashMap]]
+    ["_record", createHashMap, [createHashMap]],
+    ["_purpose", "unclear", [""]]
 ];
-if (isNull _target || {count _record == 0}) exitWith {
+if (isNull _target) exitWith {
+    [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_PersonLoadFailed)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
+};
+
+if (_interaction isEqualTo "purpose") exitWith {
+    private _purposeText = switch (_purpose) do {
+        case "home": { LLSTRING(Person_PurposeHome) };
+        case "work": { LLSTRING(Person_PurposeWork) };
+        default { LLSTRING(Person_PurposeResponse) };
+    };
+    [_purposeText, 3.3, player, 12] call ace_common_fnc_displayTextStructured;
+};
+
+if (count _record == 0) exitWith {
     [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_PersonLoadFailed)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
 };
 
@@ -65,8 +80,5 @@ switch (_interaction) do {
             player,
             12
         ] call ace_common_fnc_displayTextStructured;
-    };
-    case "purpose": {
-        [LLSTRING(Person_PurposeResponse), 3.3, player, 12] call ace_common_fnc_displayTextStructured;
     };
 };

@@ -123,6 +123,13 @@ _record set ["wantedReason", _wantedReason];
 _record set ["notes", _notes];
 _record set ["netId", _netId];
 
+private _vehicleType = _record getOrDefault ["vehicleType", "civilian"];
+private _isPolice = _record getOrDefault ["isPolice", _vehicleType isEqualTo "police"];
+private _isEMS = _record getOrDefault ["isEMS", _vehicleType isEqualTo "ems"];
+_record set ["vehicleType", _vehicleType];
+_record set ["isPolice", _isPolice];
+_record set ["isEMS", _isEMS];
+
 private _oldOwnerId = _previousRecord getOrDefault ["ownerId", ""];
 private _oldPlate = _previousRecord getOrDefault ["plate", ""];
 if (_oldOwnerId isNotEqualTo "" && {_oldOwnerId isNotEqualTo _ownerId || _oldPlate isNotEqualTo _plate}) then {
@@ -157,6 +164,9 @@ if (!isNull _vehicle) then {
     _vehicle setVariable [QGVAR(vehicleId), _vehicleId, true];
     _vehicle setVariable [QGVAR(plate), _plate, true];
     _vehicle setVariable [QGVAR(isWanted), _record get "isWanted", true];
+    _vehicle setVariable [QGVAR(vehicleType), _vehicleType, true];
+    _vehicle setVariable [QGVAR(isPolice), _isPolice, true];
+    _vehicle setVariable [QGVAR(isEMS), _isEMS, true];
 };
 
 [true, _vehicleId]
