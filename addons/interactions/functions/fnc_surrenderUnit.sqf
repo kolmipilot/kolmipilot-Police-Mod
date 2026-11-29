@@ -29,7 +29,7 @@ _unit setSpeedMode "LIMITED";
 _unit setBehaviour "CARELESS";
 
 if (!isNil "CQB_Interactions_Fnc_ForceSurrender") then {
-    [_unit] call CQB_Interactions_Fnc_ForceSurrender;
+    [_unit] spawn CQB_Interactions_Fnc_ForceSurrender;
 } else {
     if (!isNil "ace_captives_fnc_setSurrendered") then {
         ["ace_captives_setSurrendered", [_unit, true], _unit] call CBA_fnc_targetEvent;

@@ -48,30 +48,20 @@ switch (_requestType) do {
 
         private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
         private _dangerous = _profile getOrDefault ["dangerous", 0];
-
-        private _action = if (_dangerous <= 0) then {
-            "surrender"
+        private _isWantedAndAware = (_profile getOrDefault ["isWanted", false])
+            && {_profile getOrDefault ["knowsWantedStatus", false]};
+        private _action = if (_isWantedAndAware && {_dangerous >= 7}) then {
+            ["flee", "attack"] select (_dangerous >= 10 && {random 2 < 1})
         } else {
-            if (_dangerous >= 10 && {random 2 < 1}) then {
-                "attack"
-            } else {
-                ["stop", "flee"] select (random 10 < _dangerous)
-            }
+            "stop"
         };
 
         if (_action in ["flee", "attack"]) then {
             _target setVariable [QGVAR(stoppedForPolice), false, true];
+            [QGVAR(applyEncounterAction), [_action, _personUnit, _dangerous, _officer]] call CBA_fnc_globalEvent;
         } else {
             _target setVariable [QGVAR(stoppedForPolice), true, true];
-        };
-        if (_action == "stop") then {
             [QGVAR(applyEncounterAction), ["stop", _target]] call CBA_fnc_globalEvent;
-        } else {
-            private _actionArgs = [_action, _personUnit, _dangerous];
-            if (_action in ["flee", "attack"]) then {
-                _actionArgs pushBack _officer;
-            };
-            [QGVAR(applyEncounterAction), _actionArgs] call CBA_fnc_globalEvent;
         };
     };
     case "arrest": {

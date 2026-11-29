@@ -161,6 +161,18 @@ class GVAR(dialog) {
             onButtonClick = QUOTE([2] call FUNC(setTab));
         };
 
+        class TabDispatch: GVAR(RscButton) {
+            idc = IDC_TABLET_TAB_DISPATCH;
+            x = QUOTE(safezoneX + (safezoneW - 0.84 * safezoneW) / 2 + 0.008 * safezoneW + 0.375 * safezoneW);
+            y = QUOTE(safezoneY + (safezoneH - 0.84 * safezoneH) / 2 + 0.008 * safezoneH + 0.052 * safezoneH);
+            w = QUOTE(0.12 * safezoneW);
+            h = QUOTE(0.036 * safezoneH);
+            text = CSTRING(Tab_Dispatch);
+            font = "RobotoCondensedBold";
+            colorBackground[] = {0.10, 0.18, 0.28, 1};
+            onButtonClick = QUOTE([3] call FUNC(setTab));
+        };
+
         // --- Left Pane Controls (Search & List) ---
         class SearchInput: GVAR(RscEdit) {
             idc = IDC_TABLET_SEARCH_INPUT;
@@ -212,7 +224,7 @@ class GVAR(dialog) {
             y = QUOTE(safezoneY + (safezoneH - 0.84 * safezoneH) / 2 + 0.174 * safezoneH);
             w = QUOTE(0.824 * safezoneW * 0.36 - 0.010 * safezoneW);
             h = QUOTE(0.824 * safezoneH - 0.332 * safezoneH);
-            onLBSelChanged = QUOTE(if (GVAR(currentTab) == 2) then {call FUNC(onVehicleListSelect)} else {call FUNC(onPersonsListSelect)});
+            onLBSelChanged = QUOTE(switch (GVAR(currentTab)) do {case 2: {call FUNC(onVehicleListSelect)}; case 3: {call FUNC(selectDispatchIncident)}; default {call FUNC(onPersonsListSelect)}});
         };
 
         class ResultsCount: GVAR(RscText) {
@@ -542,6 +554,225 @@ class GVAR(dialog) {
             colorText[] = {1, 0.8, 0.2, 1};
         };
 
+        class DispatchGroup: GVAR(RscControlsGroup) {
+            idc = IDC_TABLET_DISPATCH_GROUP;
+            x = RIGHT_X;
+            y = QUOTE(safezoneY + (safezoneH - 0.84 * safezoneH) / 2 + 0.008 * safezoneH + 0.092 * safezoneH);
+            w = RIGHT_W;
+            h = QUOTE(0.824 * safezoneH - 0.13 * safezoneH);
+
+            class Controls {
+                class DispatchTitle: GVAR(RscText) {
+                    idc = IDC_TABLET_DISPATCH_TITLE;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.008 * safezoneH);
+                    w = QUOTE(0.55 * safezoneW);
+                    h = QUOTE(0.040 * safezoneH);
+                    text = "";
+                    font = "RobotoCondensedBold";
+                    SizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1.2)";
+                };
+                class DispatchDescription: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_DISPATCH_DESCRIPTION;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.052 * safezoneH);
+                    w = QUOTE(0.55 * safezoneW);
+                    h = QUOTE(0.070 * safezoneH);
+                    canModify = 0;
+                    colorBackground[] = {0.08, 0.10, 0.14, 0.9};
+                };
+                class DispatchStatus: GVAR(RscText) {
+                    idc = IDC_TABLET_DISPATCH_STATUS;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.128 * safezoneH);
+                    w = QUOTE(0.55 * safezoneW);
+                    h = QUOTE(0.025 * safezoneH);
+                    text = "";
+                };
+                class DispatchLocation: GVAR(RscText) {
+                    idc = IDC_TABLET_DISPATCH_LOCATION;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.158 * safezoneH);
+                    w = QUOTE(0.55 * safezoneW);
+                    h = QUOTE(0.025 * safezoneH);
+                    text = "";
+                };
+                class DispatchAssigned: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_DISPATCH_ASSIGNED;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.190 * safezoneH);
+                    w = QUOTE(0.265 * safezoneW);
+                    h = QUOTE(0.068 * safezoneH);
+                    canModify = 0;
+                    colorBackground[] = {0.08, 0.10, 0.14, 0.9};
+                };
+                class DispatchResponders: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_DISPATCH_RESPONDERS;
+                    x = QUOTE(0.295 * safezoneW);
+                    y = QUOTE(0.190 * safezoneH);
+                    w = QUOTE(0.270 * safezoneW);
+                    h = QUOTE(0.068 * safezoneH);
+                    canModify = 0;
+                    colorBackground[] = {0.08, 0.10, 0.14, 0.9};
+                };
+                class DispatchRoster: GVAR(RscCombo) {
+                    idc = IDC_TABLET_DISPATCH_ROSTER;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.265 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                };
+                class DispatchAssign: GVAR(RscButton) {
+                    idc = IDC_TABLET_DISPATCH_ASSIGN;
+                    x = QUOTE(0.415 * safezoneW);
+                    y = QUOTE(0.265 * safezoneH);
+                    w = QUOTE(0.150 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Dispatch_Assign);
+                    onButtonClick = QUOTE(call FUNC(assignDispatchUnits));
+                };
+                class DispatchJoin: GVAR(RscButton) {
+                    idc = IDC_TABLET_DISPATCH_JOIN;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.305 * safezoneH);
+                    w = QUOTE(0.180 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Dispatch_Join);
+                    onButtonClick = QUOTE(call FUNC(joinDispatchIncident));
+                };
+                class DispatchRequestEMS: GVAR(RscButton) {
+                    idc = IDC_TABLET_DISPATCH_REQUEST_EMS;
+                    x = QUOTE(0.205 * safezoneW);
+                    y = QUOTE(0.305 * safezoneH);
+                    w = QUOTE(0.180 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Dispatch_RequestEMS);
+                    onButtonClick = QUOTE(call FUNC(requestDispatchEMS));
+                };
+                class DispatchCompleteEMS: GVAR(RscButton) {
+                    idc = IDC_TABLET_DISPATCH_COMPLETE_EMS;
+                    x = QUOTE(0.395 * safezoneW);
+                    y = QUOTE(0.305 * safezoneH);
+                    w = QUOTE(0.170 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Dispatch_CompleteEMS);
+                    colorBackground[] = {0.18, 0.42, 0.35, 1};
+                    onButtonClick = QUOTE(call FUNC(completeDispatchEMS));
+                };
+                class DispatchReasonLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.345 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.020 * safezoneH);
+                    text = CSTRING(Dispatch_ClosingReason);
+                };
+                class DispatchReason: GVAR(RscEdit) {
+                    idc = IDC_TABLET_DISPATCH_REASON;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.367 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    tooltip = CSTRING(Dispatch_ClosingReason);
+                };
+                class DispatchNoteLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.405 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.020 * safezoneH);
+                    text = CSTRING(Dispatch_ClosingNote);
+                };
+                class DispatchNote: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_DISPATCH_NOTE;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.427 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.050 * safezoneH);
+                    tooltip = CSTRING(Dispatch_ClosingNote);
+                };
+                class DispatchLinkTypeLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.480 * safezoneH);
+                    w = QUOTE(0.220 * safezoneW);
+                    h = QUOTE(0.018 * safezoneH);
+                    text = CSTRING(Dispatch_LinkRecordType);
+                };
+                class DispatchLinkIdLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.245 * safezoneW);
+                    y = QUOTE(0.480 * safezoneH);
+                    w = QUOTE(0.320 * safezoneW);
+                    h = QUOTE(0.018 * safezoneH);
+                    text = CSTRING(Dispatch_LinkRecordId);
+                };
+                class DispatchLinkType: GVAR(RscCombo) {
+                    idc = IDC_TABLET_DISPATCH_LINK_TYPE;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.500 * safezoneH);
+                    w = QUOTE(0.220 * safezoneW);
+                    h = QUOTE(0.032 * safezoneH);
+                    tooltip = CSTRING(Dispatch_LinkRecordType);
+                };
+                class DispatchLinkId: GVAR(RscEdit) {
+                    idc = IDC_TABLET_DISPATCH_LINK_ID;
+                    x = QUOTE(0.245 * safezoneW);
+                    y = QUOTE(0.500 * safezoneH);
+                    w = QUOTE(0.320 * safezoneW);
+                    h = QUOTE(0.032 * safezoneH);
+                    tooltip = CSTRING(Dispatch_LinkRecordId);
+                };
+                class DispatchComplete: GVAR(RscButton) {
+                    idc = IDC_TABLET_DISPATCH_COMPLETE;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.540 * safezoneH);
+                    w = QUOTE(0.180 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Dispatch_Complete);
+                    colorBackground[] = {0.50, 0.25, 0.18, 1};
+                    onButtonClick = QUOTE(call FUNC(completeDispatchIncident));
+                };
+                class DispatchHistory: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_DISPATCH_HISTORY;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.603 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.088 * safezoneH);
+                    canModify = 0;
+                    colorBackground[] = {0.08, 0.10, 0.14, 0.9};
+                };
+                class DispatchHistoryLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.580 * safezoneH);
+                    w = QUOTE(0.550 * safezoneW);
+                    h = QUOTE(0.020 * safezoneH);
+                    text = CSTRING(Dispatch_NotesHistory);
+                };
+            };
+        };
+
+        class BtnDispatchCreate: GVAR(RscButton) {
+            idc = IDC_TABLET_DISPATCH_CREATE;
+            x = QUOTE(safezoneX + (safezoneW - 0.84 * safezoneW) / 2 + 0.013 * safezoneW);
+            y = QUOTE(safezoneY + (safezoneH - 0.84 * safezoneH) / 2 + 0.008 * safezoneH + 0.710 * safezoneH);
+            w = QUOTE(0.824 * safezoneW * 0.36 - 0.010 * safezoneW);
+            h = QUOTE(0.032 * safezoneH);
+            text = CSTRING(Dispatch_Create);
+            onButtonClick = QUOTE(call FUNC(openDispatchCreateModal));
+        };
+
+        class BtnDispatchRefresh: GVAR(RscButton) {
+            idc = IDC_TABLET_DISPATCH_REFRESH;
+            x = QUOTE(safezoneX + (safezoneW - 0.84 * safezoneW) / 2 + 0.013 * safezoneW);
+            y = QUOTE(safezoneY + (safezoneH - 0.84 * safezoneH) / 2 + 0.008 * safezoneH + 0.746 * safezoneH);
+            w = QUOTE(0.824 * safezoneW * 0.36 - 0.010 * safezoneW);
+            h = QUOTE(0.032 * safezoneH);
+            text = CSTRING(Btn_Refresh);
+            onButtonClick = QUOTE(call FUNC(requestDispatchSync));
+        };
+
         // --- Modal Overlays ---
         // Modal: Add Crime
         class ModalCrimeBg: GVAR(RscText) {
@@ -756,6 +987,129 @@ class GVAR(dialog) {
                     text = CSTRING(Btn_Cancel);
                     colorBackground[] = {0.20, 0.24, 0.30, 1};
                     onButtonClick = QUOTE(call FUNC(closeWantedModal));
+                };
+            };
+        };
+        class ModalDispatchBg: GVAR(RscText) {
+            idc = IDC_TABLET_MODAL_DISPATCH_BG;
+            x = TABLET_X;
+            y = TABLET_Y;
+            w = TABLET_W;
+            h = TABLET_H;
+            colorBackground[] = {0, 0, 0, 0.7};
+        };
+        class ModalDispatchGroup: GVAR(RscControlsGroup) {
+            idc = IDC_TABLET_MODAL_DISPATCH_GROUP;
+            x = QUOTE(safezoneX + (safezoneW - 0.42 * safezoneW) / 2);
+            y = QUOTE(safezoneY + (safezoneH - 0.44 * safezoneH) / 2);
+            w = QUOTE(0.42 * safezoneW);
+            h = QUOTE(0.44 * safezoneH);
+            class Controls {
+                class CardBg: GVAR(RscText) {
+                    idc = -1;
+                    x = 0;
+                    y = 0;
+                    w = QUOTE(0.42 * safezoneW);
+                    h = QUOTE(0.44 * safezoneH);
+                    colorBackground[] = {0.09, 0.12, 0.16, 0.99};
+                };
+                class Header: GVAR(RscText) {
+                    idc = -1;
+                    x = 0;
+                    y = 0;
+                    w = QUOTE(0.42 * safezoneW);
+                    h = QUOTE(0.040 * safezoneH);
+                    text = CSTRING(Dispatch_CreateTitle);
+                    font = "RobotoCondensedBold";
+                    colorBackground[] = {0.18, 0.35, 0.60, 1};
+                };
+                class TitleLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.050 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.022 * safezoneH);
+                    text = CSTRING(Dispatch_Title);
+                };
+                class TitleInput: GVAR(RscEdit) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_TITLE;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.075 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                };
+                class DescriptionLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.118 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.022 * safezoneH);
+                    text = CSTRING(Dispatch_Description);
+                };
+                class DescriptionInput: GVAR(RscEditMulti) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_DESC;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.143 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.120 * safezoneH);
+                };
+                class XLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.274 * safezoneH);
+                    w = QUOTE(0.060 * safezoneW);
+                    h = QUOTE(0.025 * safezoneH);
+                    text = "X";
+                };
+                class XInput: GVAR(RscEdit) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_X;
+                    x = QUOTE(0.070 * safezoneW);
+                    y = QUOTE(0.270 * safezoneH);
+                    w = QUOTE(0.115 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                };
+                class YLabel: GVAR(RscText) {
+                    idc = -1;
+                    x = QUOTE(0.195 * safezoneW);
+                    y = QUOTE(0.274 * safezoneH);
+                    w = QUOTE(0.060 * safezoneW);
+                    h = QUOTE(0.025 * safezoneH);
+                    text = "Y";
+                };
+                class YInput: GVAR(RscEdit) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_Y;
+                    x = QUOTE(0.245 * safezoneW);
+                    y = QUOTE(0.270 * safezoneH);
+                    w = QUOTE(0.115 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                };
+                class SetLocation: GVAR(RscButton) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_LOC;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.315 * safezoneH);
+                    w = QUOTE(0.390 * safezoneW);
+                    h = QUOTE(0.032 * safezoneH);
+                    text = CSTRING(Dispatch_UseCurrentPosition);
+                    onButtonClick = QUOTE(call FUNC(setDispatchLocation));
+                };
+                class Submit: GVAR(RscButton) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_SUBMIT;
+                    x = QUOTE(0.015 * safezoneW);
+                    y = QUOTE(0.390 * safezoneH);
+                    w = QUOTE(0.185 * safezoneW);
+                    h = QUOTE(0.036 * safezoneH);
+                    text = CSTRING(Dispatch_Create);
+                    colorBackground[] = {0.18, 0.45, 0.28, 1};
+                    onButtonClick = QUOTE(call FUNC(createDispatchIncident));
+                };
+                class Cancel: GVAR(RscButton) {
+                    idc = IDC_TABLET_MODAL_DISPATCH_CANCEL;
+                    x = QUOTE(0.220 * safezoneW);
+                    y = QUOTE(0.390 * safezoneH);
+                    w = QUOTE(0.185 * safezoneW);
+                    h = QUOTE(0.036 * safezoneH);
+                    text = CSTRING(Btn_Cancel);
+                    onButtonClick = QUOTE(call FUNC(closeDispatchCreateModal));
                 };
             };
         };

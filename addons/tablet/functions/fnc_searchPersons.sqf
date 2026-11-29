@@ -19,6 +19,7 @@ if (isNull _display) exitWith {};
 if (GVAR(currentTab) == 2) exitWith {
     call FUNC(searchVehicles);
 };
+if !([player] call EFUNC(common,isPolice)) exitWith {};
 
 private _criteria = createHashMap;
 private _queryText = ctrlText (_display displayCtrl IDC_TABLET_SEARCH_INPUT);
@@ -37,7 +38,7 @@ if (GVAR(filterWantedOnly) || {GVAR(currentTab) == 1}) then {
     {
         params ["_results", "_previousId", "_success"];
         private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-        if (isNull _display) exitWith {};
+        if (isNull _display || {GVAR(currentTab) == 3}) exitWith {};
 
         (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
         if (!_success) exitWith {

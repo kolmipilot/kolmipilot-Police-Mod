@@ -53,6 +53,258 @@
             <English>Police Tablet</English>
             <Polish>Tablet policyjny</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Assign">
+            <English>Assign selected unit</English>
+            <Polish>Przydziel wybraną jednostkę</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_AssignedEMS">
+            <English>Assigned EMS</English>
+            <Polish>Przydzielone EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_AssignedUnits">
+            <English>Assigned units</English>
+            <Polish>Przydzielone jednostki</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_AssignmentSent">
+            <English>Assignment request sent.</English>
+            <Polish>Wysłano prośbę o przydzielenie jednostki.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ClosingNote">
+            <English>Closing note (optional if a reason is entered)</English>
+            <Polish>Notatka końcowa (opcjonalna, jeśli podano powód)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ClosingReason">
+            <English>Closing reason</English>
+            <Polish>Powód zakończenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Complete">
+            <English>Complete incident</English>
+            <Polish>Zakończ zdarzenie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_CompleteEMS">
+            <English>Finish EMS response</English>
+            <Polish>Zakończ działania EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_CompleteSent">
+            <English>Completion request sent.</English>
+            <Polish>Wysłano prośbę o zakończenie zdarzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Create">
+            <English>Create incident</English>
+            <Polish>Utwórz zdarzenie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_CreateSent">
+            <English>Incident creation request sent.</English>
+            <Polish>Wysłano prośbę o utworzenie zdarzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_CreateTitle">
+            <English>CREATE INCIDENT REPORT</English>
+            <Polish>UTWÓRZ ZGŁOSZENIE ZDARZENIA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Description">
+            <English>Description</English>
+            <Polish>Opis</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSCompleteSent">
+            <English>EMS response completion sent.</English>
+            <Polish>Wysłano zakończenie działań EMS.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSCompleted">
+            <English>Response complete</English>
+            <Polish>Działania zakończone</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSNotRequested">
+            <English>Not requested</English>
+            <Polish>Nie wezwano</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSRequestSent">
+            <English>EMS request sent.</English>
+            <Polish>Wysłano wezwanie EMS.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSRequested">
+            <English>Requested</English>
+            <Polish>Wezwano</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_EMSResponding">
+            <English>Responding</English>
+            <Polish>W drodze / na miejscu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Join">
+            <English>Accept / join incident</English>
+            <Polish>Przyjmij / dołącz do zdarzenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_JoinSent">
+            <English>Response request sent.</English>
+            <Polish>Wysłano zgłoszenie do zdarzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkNone">
+            <English>No record link</English>
+            <Polish>Bez odnośnika do wpisu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkPerson">
+            <English>Person</English>
+            <Polish>Osoba</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkRecordId">
+            <English>Person or vehicle record ID</English>
+            <Polish>ID wpisu osoby lub pojazdu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkRecordType">
+            <English>Linked database record type</English>
+            <Polish>Typ powiązanego wpisu bazy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkVehicle">
+            <English>Vehicle</English>
+            <Polish>Pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LocationFormat">
+            <English>Map position: %1, %2</English>
+            <Polish>Pozycja na mapie: %1, %2</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_NoSelection">
+            <English>Select an incident from the list.</English>
+            <Polish>Wybierz zdarzenie z listy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_None">
+            <English>None</English>
+            <Polish>Brak</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_NotesHistory">
+            <English>Closing details and linked records</English>
+            <Polish>Szczegóły zakończenia i powiązane wpisy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Notification_Assigned">
+            <English>DISPATCH ASSIGNMENT — %1: %2</English>
+            <Polish>PRZYDZIAŁ DYSPOZYTORA — %1: %2</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Notification_EMSRequested">
+            <English>EMS REQUEST — %1: %2</English>
+            <Polish>WEZWANIE EMS — %1: %2</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_RequestEMS">
+            <English>Request EMS</English>
+            <Polish>Wezwij EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_RespondingEMS">
+            <English>EMS units</English>
+            <Polish>Jednostki EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_RespondingUnits">
+            <English>Responding units</English>
+            <Polish>Jednostki reagujące</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseAssigned">
+            <English>Response unit assigned.</English>
+            <Polish>Przydzielono jednostkę reagującą.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseCompleted">
+            <English>Incident completed.</English>
+            <Polish>Zdarzenie zakończone.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseCreated">
+            <English>Incident created.</English>
+            <Polish>Utworzono zdarzenie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseEMSAlreadyRequested">
+            <English>EMS has already been requested for this incident.</English>
+            <Polish>EMS zostało już wezwane do tego zdarzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseFailed">
+            <English>Dispatch request failed.</English>
+            <Polish>Żądanie dyspozytorni nie powiodło się.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseInvalid">
+            <English>Dispatch request contains invalid data.</English>
+            <Polish>Żądanie dyspozytorni zawiera nieprawidłowe dane.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseInvalidAssignment">
+            <English>Assignment contains an invalid or unavailable response unit.</English>
+            <Polish>Przydział zawiera nieprawidłową lub niedostępną jednostkę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseInvalidLink">
+            <English>Choose a valid existing record and add a note to link it.</English>
+            <Polish>Wybierz istniejący wpis i dodaj notatkę, aby go powiązać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseJoined">
+            <English>You are responding to this incident.</English>
+            <Polish>Zgłaszasz udział w tym zdarzeniu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseNotEMSResponder">
+            <English>Only an EMS unit responding to this incident can finish the EMS response.</English>
+            <Polish>Tylko jednostka EMS reagująca na to zdarzenie może zakończyć działania EMS.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseNotFound">
+            <English>Incident no longer exists or is already completed.</English>
+            <Polish>Zdarzenie już nie istnieje lub zostało zakończone.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseNotResponder">
+            <English>Only a responding unit can complete this incident.</English>
+            <Polish>Tylko jednostka reagująca może zakończyć to zdarzenie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseSaveFailed">
+            <English>The incident could not be saved. Check the server log.</English>
+            <Polish>Nie udało się zapisać zdarzenia. Sprawdź log serwera.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseSynced">
+            <English>Dispatch data synchronized.</English>
+            <Polish>Zsynchronizowano dane dyspozytorni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ResponseUnauthorized">
+            <English>You are not authorized for this dispatch action.</English>
+            <Polish>Nie masz uprawnień do tej czynności dyspozytorni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_RoleEMS">
+            <English>EMS</English>
+            <Polish>EMS</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_RolePolice">
+            <English>Police</English>
+            <Polish>Policja</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_SelectUnit">
+            <English>Select an online police or EMS unit first.</English>
+            <Polish>Najpierw wybierz dostępną jednostkę policji lub EMS.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Status">
+            <English>Status</English>
+            <Polish>Status</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_StatusCompleted">
+            <English>Completed</English>
+            <Polish>Zakończone</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_StatusInProgress">
+            <English>In progress</English>
+            <Polish>W trakcie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_StatusOpen">
+            <English>Open</English>
+            <Polish>Otwarte</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_Title">
+            <English>Incident title</English>
+            <Polish>Tytuł zdarzenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_UseCurrentPosition">
+            <English>Use my current position</English>
+            <Polish>Użyj mojej bieżącej pozycji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ValidationClosing">
+            <English>Enter a closing reason, a note, or both.</English>
+            <Polish>Podaj powód zakończenia, notatkę lub oba elementy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ValidationLinkNote">
+            <English>A linked database record must accompany a closing note.</English>
+            <Polish>Powiązany wpis bazy wymaga dodania notatki końcowej.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ValidationLocation">
+            <English>Enter a map position within the current terrain.</English>
+            <Polish>Podaj pozycję mieszczącą się na aktualnym terenie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_ValidationRequired">
+            <English>Enter an incident title, description, and map position.</English>
+            <Polish>Podaj tytuł zdarzenia, opis i pozycję na mapie.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Eden_AttributeCategory">
             <English>Police Mod</English>
             <Polish>Police Mod</Polish>
@@ -68,6 +320,22 @@
         <Key ID="STR_KOLMIP_Tablet_Eden_DangerLevel_DisplayName">
             <English>Danger level</English>
             <Polish>Poziom niebezpieczeństwa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_IsDispatcher_Description">
+            <English>Authorize this unit as a dispatcher. This role is independent of police status, so a unit may hold both roles.</English>
+            <Polish>Autoryzuje tę jednostkę jako dyspozytora. Rola jest niezależna od statusu policjanta, więc jednostka może pełnić obie funkcje.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_IsDispatcher_DisplayName">
+            <English>Dispatcher</English>
+            <Polish>Dyspozytor</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_IsEMS_Description">
+            <English>Authorize this unit as EMS. EMS units can receive dispatch calls and respond to incidents; this role can coexist with police or dispatcher status.</English>
+            <Polish>Oznacza jednostkę jako EMS. Ratownicy mogą otrzymywać wezwania z dyspozytorni i reagować na zdarzenia; ta rola może być połączona ze statusem policjanta lub dyspozytora.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Eden_IsEMS_DisplayName">
+            <English>EMS / Paramedic</English>
+            <Polish>EMS / Ratownik medyczny</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Eden_IsPolice_Description">
             <English>Authorize this unit as a police officer for the Police Mod database and tablet.</English>
@@ -178,8 +446,16 @@
             <Polish>Ustaw status osoby</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_ConfigurePerson_Description">
-            <English>Synchronize with one or more units of any side to explicitly register them as innocent, wanted, police, or EMS. Optionally enter a warrant reason.</English>
-            <Polish>Połącz z jedną lub wieloma jednostkami dowolnej strony, aby jawnie zarejestrować je jako niewinne, poszukiwane, policję lub EMS. Opcjonalnie wpisz powód poszukiwania.</Polish>
+            <English>Synchronize with one or more units of any side to explicitly register them as innocent, wanted, police, or EMS. Dispatcher status is an independent option. Optionally enter a warrant reason.</English>
+            <Polish>Połącz z jedną lub wieloma jednostkami dowolnej strony, aby jawnie zarejestrować je jako niewinne, poszukiwane, policję lub EMS. Status dyspozytora jest niezależną opcją. Opcjonalnie wpisz powód poszukiwania.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IsDispatcher">
+            <English>Dispatcher</English>
+            <Polish>Dyspozytor</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IsDispatcher_Description">
+            <English>Register or remove dispatcher permissions independently of the selected person status.</English>
+            <Polish>Nadaj lub odbierz uprawnienia dyspozytora niezależnie od wybranego statusu osoby.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_RegisterPerson">
             <English>Register Person / Player</English>
@@ -277,6 +553,26 @@
             <English>Police Mobile Data Terminal</English>
             <Polish>Mobilny Terminal Policyjny</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Role_Dispatcher">
+            <English>Dispatcher / 911 operator</English>
+            <Polish>Dyspozytor / operator 112</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Role_EMS">
+            <English>EMS / Paramedic</English>
+            <Polish>EMS / Ratownik medyczny</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Role_Police">
+            <English>Police officer</English>
+            <Polish>Funkcjonariusz policji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Setting_SharePoliceIncidents">
+            <English>Share police-created incidents</English>
+            <Polish>Udostępniaj zdarzenia utworzone przez policję</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Setting_SharePoliceIncidents_Tooltip">
+            <English>Server setting: when enabled, police-created incident markers and updates are shared with all police. No global pop-up is sent.</English>
+            <Polish>Ustawienie serwera: po włączeniu znaczniki i aktualizacje zdarzeń utworzonych przez policję są udostępniane wszystkim policjantom. Nie są wysyłane globalne powiadomienia.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Setting_SoundEffects">
             <English>Tablet UI Sound Effects</English>
             <Polish>Efekty dźwiękowe interfejsu tabletu</Polish>
@@ -313,6 +609,10 @@
             <English>Querying central police database...</English>
             <Polish>Wyszukiwanie w centralnej bazie policji...</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Tab_Dispatch">
+            <English>DISPATCH</English>
+            <Polish>DYSPOZYTORNIA</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Tab_Persons">
             <English>PERSONS</English>
             <Polish>OSOBY</Polish>
@@ -324,6 +624,14 @@
         <Key ID="STR_KOLMIP_Tablet_Tab_Wanted">
             <English>WANTED LIST</English>
             <Polish>POSZUKIWANI</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Task_Destination">
+            <English>Incident location</English>
+            <Polish>Miejsce zdarzenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Task_IncidentTitle">
+            <English>Police incident</English>
+            <Polish>Zdarzenie policyjne</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_VehicleType_Civilian">
             <English>Civilian</English>

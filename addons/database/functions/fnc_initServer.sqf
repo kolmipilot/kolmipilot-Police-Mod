@@ -23,6 +23,7 @@ GVAR(tables) = createHashMap;
 // Initialize core tables
 ["persons", "id"] call FUNC(createTableServer);
 ["vehicles", "vehicleId"] call FUNC(createTableServer);
+["incidents", "id"] call FUNC(createTableServer);
 
 // Register server-side CBA network events
 [QGVAR(queryServer), {

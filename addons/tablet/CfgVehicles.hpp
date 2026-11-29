@@ -102,6 +102,18 @@ class CfgVehicles {
         isGlobal = 1;
         isTriggerActivated = 1;
         class Arguments {
+            class IsDispatcher {
+                displayName = CSTRING(Module_IsDispatcher);
+                description = CSTRING(Module_IsDispatcher_Description);
+                typeName = "BOOL";
+                defaultValue = 0;
+            };
+            class IsEMS {
+                displayName = CSTRING(Eden_IsEMS_DisplayName);
+                description = CSTRING(Eden_IsEMS_Description);
+                typeName = "BOOL";
+                defaultValue = 0;
+            };
             class Status {
                 displayName = CSTRING(Eden_PersonStatus_DisplayName);
                 typeName = "NUMBER";

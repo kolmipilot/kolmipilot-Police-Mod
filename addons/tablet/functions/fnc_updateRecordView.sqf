@@ -45,11 +45,15 @@ private _crimes = _record getOrDefault ["criminalRecord", []];
 // Subtitle
 private _isPolice = _record getOrDefault ["isPolice", false];
 private _isEMS = _record getOrDefault ["isEMS", false];
-private _roleStr = switch (true) do {
-    case _isPolice: { "Police Officer" };
-    case _isEMS: { "EMS Paramedic" };
-    case _isWanted: { "Wanted Suspect" };
-    default { "Civilian" };
+private _isDispatcher = _record getOrDefault ["isDispatcher", false];
+private _roles = [];
+if (_isPolice) then {_roles pushBack LLSTRING(Role_Police)};
+if (_isEMS) then {_roles pushBack LLSTRING(Role_EMS)};
+if (_isDispatcher) then {_roles pushBack LLSTRING(Role_Dispatcher)};
+private _roleStr = if (_roles isNotEqualTo []) then {
+    _roles joinString " / "
+} else {
+    ["Civilian", "Wanted Suspect"] select _isWanted
 };
 private _entityStr = if (_isPlayer) then { format ["Player (UID: %1)", _uid] } else { "AI" };
 private _netIdStr = if (_netId isNotEqualTo "") then { format [" | NetID: %1", _netId] } else { "" };

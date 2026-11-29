@@ -99,6 +99,10 @@ private _isEMS = switch (_status) do {
     case 3: { false };
     default { _person getOrDefault ["isEMS", [_unit] call EFUNC(common,isEMS)] };
 };
+private _isDispatcher = _unit getVariable [
+    QGVAR(isDispatcher),
+    _person getOrDefault ["isDispatcher", false]
+];
 private _role = switch (_status) do {
     case 1: { "civilian" };
     case 2: { "wanted" };
@@ -120,6 +124,7 @@ _person set ["id", _personId];
 _person set ["isWanted", _isWanted];
 _person set ["isPolice", _isPolice];
 _person set ["isEMS", _isEMS];
+_person set ["isDispatcher", _isDispatcher];
 _person set ["personRole", _role];
 
 if (_isWanted) then {
@@ -140,6 +145,7 @@ private _saveResult = ["persons", _person] call FUNC(setRecordServer);
 _saveResult params ["_success", "_recordId"];
 if (_success) then {
     [QGVAR(recordChanged), ["persons", _recordId, "save"]] call CBA_fnc_globalEvent;
+    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_globalEvent;
 };
 
 // If registered as Police or EMS, automatically register any assigned or synchronized vehicle

@@ -169,9 +169,9 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [ ] Wbk mele knife attack script
 - [x] Move civilian encounter actions, person checks, release actions, and wanted-person reactions from the tablet addon to interactions; keep ACE vehicle plate checks and tablet UI in tablet.
 - [x] Route fleeing escalation through the existing pistol or melee attack functions, with a single shared hostile-group setup.
-- [x] Generate a server-side civilian danger profile on first stop, give wanted persons a higher danger distribution, and route the initial response to cooperation or the existing escape/surrender/attack flow.
+- [x] Generate a server-side civilian danger profile on first stop, give wanted persons a higher danger distribution, and make wanted-aware civilians at danger 7+ flee (with danger 10 retaining its immediate-attack chance) when stopped.
 - [x] Add a 3DEN danger-level override (0-10) while retaining automatic wanted-based danger as the default.
-- [x] Make danger 0 always surrender; make danger 10 attack immediately or flee without surrendering, then attack after 10 completed waypoints.
+- [x] Make danger 0 always surrender when arrested; make danger 10 attack immediately or flee without surrendering, then attack after 10 completed waypoints.
 - [x] Add an ACE arrest interaction that uses the shared danger profile to trigger surrender or escape, including exiting a vehicle before surrender.
 - [x] Stop and clean up an active escape when ACE or another mod surrenders the civilian.
 - [x] Limit ID interaction output to first and last name with an optional record ID; keep wanted status for database checks.
@@ -184,13 +184,50 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 
 - [ ] Make functions, alghortims and other needed stuff to implement full system specifacted in `DynamicInteractionSystem.md`
 
-## Phase 9 - Add dynamicly generated muissios
+## Phase 9 - Dispatch and Incident Management
 
-## Phase 10 - Add crowd spawning modules
+Add a tablet **Dispatch** tab for dispatcher-created reports and police incidents. Use the same incident record and response flow for both sources, while keeping notification behavior distinct.
 
-## Phase 11 - Write documenatation
+### Roles and Registration
 
-## Phase 12 - Create MAP
+- [x] Add an `isDispatcher` role option to the 3DEN unit attributes and the Configure Person module.
+- [x] Allow a person to be both `isPolice` and `isDispatcher`; dispatchers can create and assign reports, while police units can respond to them.
+- [x] Register dispatcher role/status in the person database and present it with a mod-appropriate dispatcher identifier (for example, dispatcher/911 operator); keep all role labels localized.
+- [x] Restrict Dispatch-tab creation and assignment controls to authorized dispatchers; allow authorized police to browse and respond to incidents.
+- [x] Add an independent `isEMS` role option to Eden unit attributes and the Configure Person module, and synchronize it with person records.
+- [x] Allow EMS-only units to open the tablet directly to Dispatch without granting access to police-only person and vehicle tools.
+
+### Incident Records and Dispatch
+
+- [x] Store an incident title, description, map location, status (`Open`, `In Progress`, or `Completed`), responding units, and notes.
+- [x] Let dispatchers create reports and assign one or more police units from the database.
+- [x] Notify assigned units about a dispatcher-created report. When an assigned unit accepts, create an Arma task for that unit and set it as its active task.
+- [x] Let unassigned police see the incident marker and join manually; do not send them an assigned-unit notification or automatically create a task until they join.
+- [x] On the first unit accepting or joining an open incident, change its status to `In Progress`; track all responding units as additional units join.
+- [x] Let responding police complete an incident by entering a closing reason, adding a note, or both; require at least one of these before completion.
+- [x] Keep completed incidents and their notes available for review in the Dispatch tab.
+- [x] Let dispatchers assign EMS units from the live role roster; notify assigned EMS and give them access to the incident marker and response action.
+- [x] Let dispatchers or a responding police unit request EMS support; notify EMS units and show the incident to them for manual acceptance.
+- [x] Let EMS accept a call, receive an active Arma task, appear in the EMS response list, and finish the EMS response without closing the police incident.
+
+### Police-Initiated Incidents, Map, and Networking
+
+- [x] Let police open an unassigned, police-initiated incident using the same fields, statuses, task behavior, and join flow as a dispatcher-created report.
+- [x] Do not send a global pop-up notification for police-initiated incidents. Show their map markers to eligible police so other units can join manually.
+- [x] Add a server-side CBA setting to control whether police-initiated incidents are shared with other police; default to sharing markers without pop-up notifications so units can assist.
+- [x] Distribute incident markers and updates to police units (`isPolice`) rather than requiring every recipient to carry a tablet, unless implementation review finds tablet-based filtering simpler and equally reliable.
+- [x] Keep incident state server-authoritative and synchronize only relevant incident changes to eligible police to limit network traffic.
+- [x] Add optional links from incident notes to existing person or vehicle database records so officers can reference records without retyping details.
+- [x] Add every new tab label, field, status, notification, task title, validation message, and CBA setting to both Polish and English stringtables.
+- [ ] Verify dispatcher/police/EMS permissions, EMS requests and notifications, assignment/acceptance, task activation/completion, status transitions, map visibility, and joining-player synchronization in single-player and dedicated multiplayer.
+
+## Phase 10 - Add dynamicly generated muissios
+
+## Phase 11 - Add crowd spawning modules
+
+## Phase 12 - Write documenatation
+
+## Phase 13 - Create MAP
 
 TODO phases 3, 4, and 6 split the database/tablet, vehicle-registration, and interaction work described in Specification Phase 3. TODO phase 5 covers the Eden/Zeus configuration described in Specification Phase 4; the vehicle-specific registration module is planned in phase 4 so manual registration can precede dynamic encounters.
 

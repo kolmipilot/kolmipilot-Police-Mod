@@ -24,6 +24,9 @@ private _hasTablet = (QGVAR(policeTablet) in (items _unit + assignedItems _unit)
 if (!_hasTablet) exitWith { false };
 
 // Must be authorized police officer (if authorization requirement is enabled)
-if (EGVAR(database,requirePoliceAuth) && {!([_unit] call EFUNC(common,isPolice))}) exitWith { false };
+if (EGVAR(database,requirePoliceAuth)
+    && {!([_unit] call EFUNC(common,isPolice))}
+    && {!([_unit] call EFUNC(common,isEMS))}
+    && {!([_unit] call EFUNC(database,isDispatcher))}) exitWith { false };
 
 true

@@ -17,6 +17,17 @@ class Cfg3DEN {
                         typeName = "BOOL";
                     };
 
+                    class kolmip_isDispatcher {
+                        displayName = CSTRING(Eden_IsDispatcher_DisplayName);
+                        tooltip = CSTRING(Eden_IsDispatcher_Description);
+                        property = "kolmip_isDispatcher";
+                        control = "Checkbox";
+                        expression = QUOTE(if (isServer) then {[ARR_2(_this,_value)] call EFUNC(database,setConfiguredDispatcher)});
+                        defaultValue = "(false)";
+                        condition = "objectBrain";
+                        typeName = "BOOL";
+                    };
+
                     class kolmip_personStatus {
                         displayName = CSTRING(Eden_PersonStatus_DisplayName);
                         tooltip = CSTRING(Eden_PersonStatus_Description);
@@ -48,6 +59,17 @@ class Cfg3DEN {
                                 value = 4;
                             };
                         };
+                    };
+
+                    class kolmip_isEMS {
+                        displayName = CSTRING(Eden_IsEMS_DisplayName);
+                        tooltip = CSTRING(Eden_IsEMS_Description);
+                        property = "kolmip_isEMS";
+                        control = "Checkbox";
+                        expression = QUOTE(if (isServer) then {[ARR_2(_this,_value)] call EFUNC(database,setConfiguredEMS)});
+                        defaultValue = "(false)";
+                        condition = "objectBrain";
+                        typeName = "BOOL";
                     };
 
                     class kolmip_dangerLevel {

@@ -23,7 +23,9 @@ if (isNull _display) exitWith {};
 uiNamespace setVariable [QGVAR(display), _display];
 
 // State variables
-GVAR(currentTab) = 0;
+private _isPolice = [player] call EFUNC(common,isPolice);
+private _isDispatcher = [player] call EFUNC(database,isDispatcher);
+GVAR(currentTab) = [0, 3] select (!_isPolice && {_isDispatcher});
 GVAR(filterWantedOnly) = false;
 GVAR(currentRecord) = createHashMap;
 GVAR(currentRecordId) = "";
@@ -31,6 +33,9 @@ GVAR(currentVehicleId) = "";
 GVAR(modalWantedState) = false;
 GVAR(isSearching) = false;
 GVAR(isSaving) = false;
+GVAR(dispatchIncidents) = [];
+GVAR(dispatchRoster) = [];
+GVAR(selectedDispatchIncident) = "";
 
 // Set officer info in header
 private _officerName = name player;
@@ -47,10 +52,13 @@ private _officerText = if (_officerRank isNotEqualTo "") then {
 (_display displayCtrl IDC_TABLET_MODAL_CRIME_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_BG) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_GROUP) ctrlShow false;
+(_display displayCtrl IDC_TABLET_MODAL_DISPATCH_BG) ctrlShow false;
+(_display displayCtrl IDC_TABLET_MODAL_DISPATCH_GROUP) ctrlShow false;
 
 // Hide Vehicles Tab group until selected.
 (_display displayCtrl IDC_TABLET_VEHICLES_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_VEHICLE_EMPTY_NOTICE) ctrlShow true;
+(_display displayCtrl IDC_TABLET_DISPATCH_GROUP) ctrlShow false;
 
 // Show Empty Notice initially, hide record group
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
@@ -73,8 +81,19 @@ _comboSev lbAdd "Level 5 - Capital Offense (Murder, Kidnapping, Terrorism)";
 _comboSev lbSetValue [4, 5];
 _comboSev lbSetCurSel 0;
 
+private _dispatchLinkType = _display displayCtrl IDC_TABLET_DISPATCH_LINK_TYPE;
+lbClear _dispatchLinkType;
+private _linkNone = _dispatchLinkType lbAdd LLSTRING(Dispatch_LinkNone);
+_dispatchLinkType lbSetData [_linkNone, ""];
+private _linkPerson = _dispatchLinkType lbAdd LLSTRING(Dispatch_LinkPerson);
+_dispatchLinkType lbSetData [_linkPerson, "persons"];
+private _linkVehicle = _dispatchLinkType lbAdd LLSTRING(Dispatch_LinkVehicle);
+_dispatchLinkType lbSetData [_linkVehicle, "vehicles"];
+_dispatchLinkType lbSetCurSel 0;
+
 // Set initial ready status
 [LLSTRING(Status_Ready), "info"] call FUNC(setStatus);
 
 // Initial query to populate registry
-call FUNC(searchPersons);
+[GVAR(currentTab)] call FUNC(setTab);
+call FUNC(requestDispatchSync);
