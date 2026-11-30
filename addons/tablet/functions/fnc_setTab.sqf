@@ -25,7 +25,7 @@ private _isPolice = [player] call EFUNC(common,isPolice);
 private _isEMS = [player] call EFUNC(common,isEMS);
 private _isDispatcher = [player] call EFUNC(database,isDispatcher);
 if (_tabIndex in [0, 1, 2] && {!_isPolice}) then {
-    _tabIndex = [0, 3] select (_isDispatcher || {_isEMS});
+    _tabIndex = [0, 3] select (_isDispatcher || _isEMS);
 };
 if (_tabIndex == 3 && {!_isPolice} && {!_isDispatcher} && {!_isEMS}) exitWith {};
 
@@ -54,7 +54,7 @@ _tabDispatch ctrlSetBackgroundColor ([_inactiveColor, _activeColor] select (_tab
     _display displayCtrl IDC_TABLET_BTN_CLEAR,
     _display displayCtrl IDC_TABLET_FILTER_WANTED
 ];
-_tabDispatch ctrlShow (_isPolice || {_isDispatcher} || {_isEMS});
+_tabDispatch ctrlShow (_isPolice || _isDispatcher || _isEMS);
 
 (_display displayCtrl IDC_TABLET_SEARCH_INPUT) ctrlShow (_isPolice && _tabIndex != 3);
 (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlShow (_isPolice && _tabIndex != 3);
