@@ -30,7 +30,7 @@ private _creatorId = _incident getOrDefault ["createdBy", ""];
         private _isPolice = [_unit] call EFUNC(common,isPolice);
         private _isEMS = [_unit] call EFUNC(common,isEMS);
         private _visibleToPolice = _isPolice && {
-            _source isEqualTo "dispatcher"
+            _source in ["dispatcher", "zeus"]
             || {GVAR(sharePoliceIncidents)}
             || {_personId in _assigned}
             || {_personId in _responders}

@@ -449,6 +449,106 @@
             <English>Synchronize with one or more units of any side to explicitly register them as innocent, wanted, police, or EMS. Dispatcher status is an independent option. Optionally enter a warrant reason.</English>
             <Polish>Połącz z jedną lub wieloma jednostkami dowolnej strony, aby jawnie zarejestrować je jako niewinne, poszukiwane, policję lub EMS. Status dyspozytora jest niezależną opcją. Opcjonalnie wpisz powód poszukiwania.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_CreateDispatchIncident">
+            <English>Create Dispatch Incident</English>
+            <Polish>Utwórz zgłoszenie Dispatch</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_CreateDispatchIncident_Description">
+            <English>Create an unassigned incident at the module position. Police and dispatch can assign or join units later.</English>
+            <Polish>Tworzy nieprzypisane zgłoszenie w miejscu modułu. Policjanci i dyspozytorzy mogą później przydzielić jednostki lub dołączyć do zdarzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IncidentTitle">
+            <English>Incident title</English>
+            <Polish>Nazwa zgłoszenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IncidentTitle_Description">
+            <English>Enter a title between 3 and 80 characters.</English>
+            <Polish>Podaj nazwę o długości od 3 do 80 znaków.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IncidentDescription">
+            <English>Incident description</English>
+            <Polish>Opis zgłoszenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_IncidentDescription_Description">
+            <English>Enter a description between 3 and 700 characters.</English>
+            <Polish>Podaj opis o długości od 3 do 700 znaków.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_No">
+            <English>No</English>
+            <Polish>Nie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_DialogOpenFailed">
+            <English>Could not open the registration form. Check the RPT log.</English>
+            <Polish>Nie udało się otworzyć formularza rejestracji. Sprawdź log RPT.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_NoOwner">
+            <English>No owner</English>
+            <Polish>Brak właściciela</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_NoPersonNearby">
+            <English>No people were found nearby or selected in Zeus.</English>
+            <Polish>Nie znaleziono osób w pobliżu ani zaznaczonych w Zeusie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_NoVehicleNearby">
+            <English>No vehicles were found nearby or selected in Zeus.</English>
+            <Polish>Nie znaleziono pojazdów w pobliżu ani zaznaczonych w Zeusie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_NativePlateMissing">
+            <English>This vehicle has no Arma license plate. Enter a plate manually to register it.</English>
+            <Polish>Ten pojazd nie ma tablicy Arma. Wpisz tablicę ręcznie, aby go zarejestrować.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_PersonDialogTitle">
+            <English>CONFIGURE PERSON</English>
+            <Polish>KONFIGURUJ OSOBĘ</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegisterPersonModule">
+            <English>Configure Person</English>
+            <Polish>Konfiguruj osobę</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegisterPersonModule_Description">
+            <English>Place on or near a person to select them and configure their database status.</English>
+            <Polish>Postaw na osobie lub w jej pobliżu, aby wybrać ją i skonfigurować jej status w bazie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegistrationComplete">
+            <English>Registration saved to the database.</English>
+            <Polish>Rejestracja została zapisana w bazie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegistrationFailed">
+            <English>Registration failed. Check the server RPT log.</English>
+            <Polish>Rejestracja nie powiodła się. Sprawdź log serwera RPT.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegisterVehicleModule">
+            <English>Register Vehicle</English>
+            <Polish>Zarejestruj pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_RegisterVehicleModule_Description">
+            <English>Place on or near a vehicle to select it and register it in the database.</English>
+            <Polish>Postaw na pojeździe lub w jego pobliżu, aby wybrać go i zarejestrować w bazie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_SaveRegistration">
+            <English>Save</English>
+            <Polish>Zapisz</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_SelectPerson">
+            <English>Person to configure</English>
+            <Polish>Osoba do skonfigurowania</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_SelectVehicle">
+            <English>Vehicle to register</English>
+            <Polish>Pojazd do zarejestrowania</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_SelectVehicleOwner">
+            <English>Registered owner (optional)</English>
+            <Polish>Zarejestrowany właściciel (opcjonalnie)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_VehicleDialogTitle">
+            <English>REGISTER VEHICLE</English>
+            <Polish>REJESTRACJA POJAZDU</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Zeus_Yes">
+            <English>Yes</English>
+            <Polish>Tak</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_IsDispatcher">
             <English>Dispatcher</English>
             <Polish>Dyspozytor</Polish>

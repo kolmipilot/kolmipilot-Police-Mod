@@ -213,6 +213,7 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 ### Police-Initiated Incidents, Map, and Networking
 
 - [x] Let police open an unassigned, police-initiated incident using the same fields, statuses, task behavior, and join flow as a dispatcher-created report.
+- [x] Add a Zeus module that creates an unassigned incident at its placement location and lets the Zeus enter its title and description; police and dispatch can assign or join units later.
 - [x] Do not send a global pop-up notification for police-initiated incidents. Show their map markers to eligible police so other units can join manually.
 - [x] Add a server-side CBA setting to control whether police-initiated incidents are shared with other police; default to sharing markers without pop-up notifications so units can assist.
 - [x] Distribute incident markers and updates to police units (`isPolice`) rather than requiring every recipient to carry a tablet, unless implementation review finds tablet-based filtering simpler and equally reliable.

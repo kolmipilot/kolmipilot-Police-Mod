@@ -2,6 +2,11 @@
 #include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 if (isServer) then {
+    [QGVAR(zeusRegistrationRequest), {
+        params ["_senderOwner", "_unit", "_action", "_data"];
+        [_senderOwner, _unit, _action, _data] call FUNC(handleZeusRegistrationServer);
+    }] call CBA_fnc_addEventHandler;
+
     [QGVAR(dispatchRequestServer), {
         params ["_senderOwner", "_unit", "_action", "_data"];
         [_senderOwner, _unit, _action, _data] call FUNC(handleDispatchRequestServer);
@@ -20,6 +25,10 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
+    [QGVAR(zeusRegistrationResponse), {
+        call FUNC(handleZeusRegistrationResponse);
+    }] call CBA_fnc_addEventHandler;
+
     [QGVAR(dispatchSync), {
         params ["_incidents", "_roster"];
         [_incidents, _roster] call FUNC(receiveDispatchSync);

@@ -6,7 +6,7 @@ class CfgVehicles {
 
     class GVAR(moduleVehicleSpawner): Module_F {
         scope = 2;
-        scopeCurator = 2;
+        scopeCurator = 0;
         displayName = CSTRING(Module_DisplayName);
         category = "kolmip";
         function = QFUNC(moduleVehicleSpawner);

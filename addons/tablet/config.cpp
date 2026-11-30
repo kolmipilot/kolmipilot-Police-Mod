@@ -12,6 +12,8 @@ class CfgPatches {
             "kolmip_common",
             "kolmip_database",
             "kolmip_interactions",
+            "A3_Modules_F",
+            "A3_Modules_F_Intel",
             "cba_xeh",
             "cba_keybinding",
             "cba_settings",
@@ -21,7 +23,10 @@ class CfgPatches {
         units[] = {
             QGVAR(policeTabletItem),
             QGVAR(moduleRegisterVehicle),
-            QGVAR(moduleConfigurePerson)
+            QGVAR(moduleConfigurePerson),
+            QGVAR(moduleZeusConfigurePerson),
+            QGVAR(moduleZeusRegisterVehicle),
+            QGVAR(moduleCreateDispatchIncident)
         };
         weapons[] = {
             QGVAR(policeTablet)
@@ -35,3 +40,4 @@ class CfgPatches {
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"
 #include "UI\dialog.hpp"
+#include "UI\RscAttributes.hpp"

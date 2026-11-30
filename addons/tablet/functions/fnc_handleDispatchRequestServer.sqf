@@ -43,10 +43,12 @@ if (
 private _isPolice = [_unit] call EFUNC(common,isPolice);
 private _isEMS = [_unit] call EFUNC(common,isEMS);
 private _isDispatcher = [_unit] call EFUNC(database,isDispatcher);
-TRACE_4("Dispatch request role check: unit=%1 police=%2 ems=%3 dispatcher=%4",_unit,_isPolice,_isEMS,_isDispatcher);
-if (!_isPolice && {!_isEMS} && {!_isDispatcher}) exitWith {
+private _isZeusCreate = _action isEqualTo "createZeus" && {!isNull (getAssignedCuratorLogic _unit)};
+TRACE_5("Dispatch request role check: unit=%1 police=%2 ems=%3 dispatcher=%4 zeus=%5",_unit,_isPolice,_isEMS,_isDispatcher,_isZeusCreate);
+if (!_isPolice && {!_isEMS} && {!_isDispatcher} && {!_isZeusCreate}) exitWith {
     [false, "unauthorized"] call _sendResponse;
 };
+if (_isZeusCreate) then {_action = "create"};
 
 if (_action isEqualTo "sync") exitWith {
     [_unit] call FUNC(syncDispatchServer);
@@ -94,7 +96,7 @@ private _sendToAssignedUnits = {
 
 switch (_action) do {
     case "create": {
-        if (!_isPolice && {!_isDispatcher}) exitWith {
+        if (!_isZeusCreate && {!_isPolice} && {!_isDispatcher}) exitWith {
             [false, "unauthorized"] call _sendResponse;
         };
         if !(_data isEqualType createHashMap) exitWith {
@@ -123,12 +125,12 @@ switch (_action) do {
             [false, "invalid"] call _sendResponse;
         };
 
-        private _createdBy = _unit getVariable [QEGVAR(database,personId), ""];
-        if (_createdBy isEqualTo "") exitWith {
+        private _createdBy = if (_isZeusCreate) then {""} else {_unit getVariable [QEGVAR(database,personId), ""]};
+        if (!_isZeusCreate && {_createdBy isEqualTo ""}) exitWith {
             diag_log format ["[kolmip] Dispatch incident creation rejected for %1: no registered person ID.", name _unit];
             [false, "registration_error"] call _sendResponse;
         };
-        private _source = ["police", "dispatcher"] select _isDispatcher;
+        private _source = if (_isZeusCreate) then {"zeus"} else {["police", "dispatcher"] select _isDispatcher};
         private _assignedUnits = [];
         private _validAssignments = true;
         if (_source isEqualTo "dispatcher") then {
@@ -159,7 +161,7 @@ switch (_action) do {
             ["status", "Open"],
             ["source", _source],
             ["createdBy", _createdBy],
-            ["createdByName", name _unit],
+            ["createdByName", if (_isZeusCreate) then {"Zeus"} else {name _unit}],
             ["createdAt", str (systemTime)],
             ["assignedUnits", _assignedUnits],
             ["respondingUnits", []],
@@ -331,7 +333,7 @@ switch (_action) do {
         private _source = _incident getOrDefault ["source", ""];
         private _assignedUnits = _incident getOrDefault ["assignedUnits", []];
         private _respondingUnits = _incident getOrDefault ["respondingUnits", []];
-        private _canView = _source isEqualTo "dispatcher"
+        private _canView = _source in ["dispatcher", "zeus"]
             || {GVAR(sharePoliceIncidents)}
             || {_personId in _assignedUnits}
             || {_personId in _respondingUnits}

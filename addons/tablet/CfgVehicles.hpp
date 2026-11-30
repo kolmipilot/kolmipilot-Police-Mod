@@ -10,6 +10,9 @@ class CfgVehicles {
     class Item_Base_F;
     class Logic;
     class Module_F: Logic {
+        class AttributesBase {
+            class Edit;
+        };
         class ModuleDescription;
     };
 
@@ -31,7 +34,7 @@ class CfgVehicles {
 
     class GVAR(moduleRegisterVehicle): Module_F {
         scope = 2;
-        scopeCurator = 2;
+        scopeCurator = 0;
         displayName = CSTRING(Module_RegisterVehicle);
         category = "kolmip";
         function = QFUNC(moduleRegisterVehicle);
@@ -95,7 +98,7 @@ class CfgVehicles {
 
     class GVAR(moduleConfigurePerson): Module_F {
         scope = 2;
-        scopeCurator = 2;
+        scopeCurator = 0;
         displayName = CSTRING(Module_ConfigurePerson);
         category = "kolmip";
         function = QFUNC(moduleConfigurePerson);
@@ -213,6 +216,83 @@ class CfgVehicles {
         class ModuleDescription: ModuleDescription {
             description = CSTRING(Module_ConfigurePerson_Description);
             sync[] = {"AnyPerson", "AnyVehicle"};
+        };
+    };
+
+    class GVAR(moduleZeusConfigurePerson): Module_F {
+        scope = 1;
+        scopeCurator = 2;
+        displayName = CSTRING(Zeus_RegisterPersonModule);
+        category = "kolmip";
+        function = QFUNC(moduleZeusConfigurePerson);
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        is3DEN = 1;
+        class ModuleDescription: ModuleDescription {
+            description = CSTRING(Zeus_RegisterPersonModule_Description);
+            sync[] = {};
+        };
+    };
+
+    class GVAR(moduleZeusRegisterVehicle): Module_F {
+        scope = 1;
+        scopeCurator = 2;
+        displayName = CSTRING(Zeus_RegisterVehicleModule);
+        category = "kolmip";
+        function = QFUNC(moduleZeusRegisterVehicle);
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        is3DEN = 1;
+        class ModuleDescription: ModuleDescription {
+            description = CSTRING(Zeus_RegisterVehicleModule_Description);
+            sync[] = {};
+        };
+    };
+
+    class GVAR(moduleCreateDispatchIncident): Module_F {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = CSTRING(Module_CreateDispatchIncident);
+        category = "kolmip";
+        function = QFUNC(moduleCreateDispatchIncident);
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        is3DEN = 1;
+        class Attributes: AttributesBase {
+            class Title: Edit {
+                property = "kolmip_tablet_moduleCreateDispatchIncident_Title";
+                displayName = CSTRING(Module_IncidentTitle);
+                tooltip = CSTRING(Module_IncidentTitle_Description);
+                control = "EditShort";
+            };
+            class Description: Edit {
+                property = "kolmip_tablet_moduleCreateDispatchIncident_Description";
+                displayName = CSTRING(Module_IncidentDescription);
+                tooltip = CSTRING(Module_IncidentDescription_Description);
+                control = "EditMulti5";
+            };
+            class ModuleDescription: ModuleDescription {};
+        };
+        class Arguments {
+            class Title {
+                displayName = CSTRING(Module_IncidentTitle);
+                description = CSTRING(Module_IncidentTitle_Description);
+                typeName = "STRING";
+                defaultValue = "";
+            };
+            class Description {
+                displayName = CSTRING(Module_IncidentDescription);
+                description = CSTRING(Module_IncidentDescription_Description);
+                typeName = "STRING";
+                defaultValue = "";
+            };
+        };
+        class ModuleDescription: ModuleDescription {
+            description = CSTRING(Module_CreateDispatchIncident_Description);
+            sync[] = {"EmptyDetector"};
         };
     };
 };
