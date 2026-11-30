@@ -31,19 +31,21 @@ private _creatorId = _incident getOrDefault ["createdBy", ""];
         private _isEMS = [_unit] call EFUNC(common,isEMS);
         private _visibleToPolice = _isPolice && {
             _source in ["dispatcher", "zeus"]
-            || {GVAR(sharePoliceIncidents)}
+            || GVAR(sharePoliceIncidents)
             || {_personId in _assigned}
             || {_personId in _responders}
-            || {_personId isEqualTo _creatorId}
+            || _personId isEqualTo _creatorId
         };
         private _visibleToEMS = _isEMS && {
             _emsRequested
             || {_personId in _assignedEMS}
             || {_personId in _respondingEMS}
         };
-        if (_isDispatcher || {_visibleToPolice} || {_visibleToEMS}) then {
+        if (_isDispatcher || _visibleToPolice || _visibleToEMS) then {
+            #ifdef DEBUG_MODE_FULL
             private _incidentId = _incident getOrDefault ["id", ""];
             TRACE_2("Sending incident update: id=%1 recipient=%2",_incidentId,_unit);
+            #endif
             [
                 QGVAR(dispatchUpdate),
                 [_incident],

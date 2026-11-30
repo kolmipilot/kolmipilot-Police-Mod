@@ -17,7 +17,7 @@ params [
     ["_unit", objNull, [objNull]],
     ["_dangerLevel", -1, [0]]
 ];
-if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {_dangerLevel < -1} || {_dangerLevel > 10}) exitWith {
+if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {_dangerLevel < -1} || _dangerLevel > 10) exitWith {
     false
 };
 

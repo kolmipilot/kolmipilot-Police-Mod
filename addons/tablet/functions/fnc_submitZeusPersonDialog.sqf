@@ -10,7 +10,7 @@ private _dispatcherControl = _display displayCtrl IDC_ZEUS_PERSON_DISPATCHER;
 private _emsControl = _display displayCtrl IDC_ZEUS_PERSON_EMS;
 private _registerVehicleControl = _display displayCtrl IDC_ZEUS_PERSON_REGISTER_VEHICLE;
 private _target = objectFromNetId (_targetControl lbData (lbCurSel _targetControl));
-if (isNull _target) exitWith {hint localize LSTRING(Zeus_NoPersonNearby)};
+if (isNull _target) exitWith {TRACE_1("Zeus person form has no valid selected target: row=%1",lbCurSel _targetControl);};
 private _data = createHashMapFromArray [
     ["target", netId _target],
     ["status", parseNumber (_statusControl lbData (lbCurSel _statusControl))],

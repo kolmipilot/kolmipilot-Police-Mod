@@ -48,7 +48,7 @@ GVAR(tables) = createHashMap;
 
 [QGVAR(syncPlayerServer), {
     params [["_player", objNull, [objNull]], ["_uid", "", [""]], ["_name", "", [""]]];
-    if (isNull _player || {_uid isEqualTo ""}) exitWith {};
+    if (isNull _player || _uid isEqualTo "") exitWith {};
 
     private _personId = _player getVariable [QGVAR(personId), ""];
     if (_personId isNotEqualTo "") then {

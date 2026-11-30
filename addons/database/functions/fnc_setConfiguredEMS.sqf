@@ -32,7 +32,7 @@ if (isNil QGVAR(tables)) exitWith {
 };
 
 private _personId = _unit getVariable [QGVAR(personId), ""];
-if (_effectiveIsEMS && {_personId isEqualTo ""}) then {
+if (_effectiveIsEMS && _personId isEqualTo "") then {
     [_unit, 0, ""] call FUNC(registerConfiguredPerson);
     _personId = _unit getVariable [QGVAR(personId), ""];
 };

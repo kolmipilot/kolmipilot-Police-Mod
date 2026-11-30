@@ -28,7 +28,7 @@ if (!isPlayer _requestingUnit) exitWith { ["unit_not_player"] call _reject; };
 if (!alive _requestingUnit) exitWith { ["unit_dead"] call _reject; };
 private _isLocalServerRequest = remoteExecutedOwner == 0 && {local _requestingUnit};
 TRACE_2("Zeus registration local server request: isLocal=%1 unitOwner=%2",_isLocalServerRequest,owner _requestingUnit);
-if (!_isLocalServerRequest && {_senderOwner <= 0}) exitWith { ["missing_sender_owner"] call _reject; };
+if (!_isLocalServerRequest && _senderOwner <= 0) exitWith { ["missing_sender_owner"] call _reject; };
 if (!_isLocalServerRequest && {owner _requestingUnit != _senderOwner}) exitWith { ["unit_owner_mismatch"] call _reject; };
 if (remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}) exitWith { ["remote_owner_mismatch"] call _reject; };
 
@@ -69,19 +69,15 @@ switch (_action) do {
         TRACE_2("Zeus person database registration: target=%1 result=%2",_target,_personRegistered);
         if (!_personRegistered) exitWith { ["person_save_failed"] call _reject; };
 
-        private _dangerApplied = [_target, _danger] call EFUNC(database,setConfiguredPersonDanger);
+        [_target, _danger] call EFUNC(database,setConfiguredPersonDanger);
         _target setVariable [QEGVAR(database,personStatusValue), _status, true];
-        private _dispatcherApplied = [_target, _isDispatcher] call EFUNC(database,setConfiguredDispatcher);
-        private _emsApplied = [_target, _isEMS || {_status == 4}] call EFUNC(database,setConfiguredEMS);
-        private _personId = _target getVariable [QEGVAR(database,personId), ""];
-        TRACE_4("Zeus person options applied: danger=%1 dispatcher=%2 ems=%3 personId=%4",_dangerApplied,_dispatcherApplied,_emsApplied,_personId);
+        [_target, _isDispatcher] call EFUNC(database,setConfiguredDispatcher);
+        [_target, _isEMS || _status == 4] call EFUNC(database,setConfiguredEMS);
 
-        private _vehicleRegistered = true;
         if (_registerVehicle && {_status in [1, 2, 3, 4]}) then {
             private _roleType = ["civilian", "innocent", "wanted", "police", "ems"] select _status;
-            _vehicleRegistered = [_target, _roleType] call EFUNC(database,registerAssignedRoleVehicle);
+            [_target, _roleType] call EFUNC(database,registerAssignedRoleVehicle);
         };
-        TRACE_2("Zeus person registration finished: target=%1 associatedVehicle=%2",_target,_vehicleRegistered);
         [true, "person_saved"] call _respond;
     };
     case "vehicle": {

@@ -56,24 +56,24 @@ _tabDispatch ctrlSetBackgroundColor ([_inactiveColor, _activeColor] select (_tab
 ];
 _tabDispatch ctrlShow (_isPolice || {_isDispatcher} || {_isEMS});
 
-(_display displayCtrl IDC_TABLET_SEARCH_INPUT) ctrlShow (_isPolice && {_tabIndex != 3});
-(_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlShow (_isPolice && {_tabIndex != 3});
-(_display displayCtrl IDC_TABLET_BTN_CLEAR) ctrlShow (_isPolice && {_tabIndex != 3});
+(_display displayCtrl IDC_TABLET_SEARCH_INPUT) ctrlShow (_isPolice && _tabIndex != 3);
+(_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlShow (_isPolice && _tabIndex != 3);
+(_display displayCtrl IDC_TABLET_BTN_CLEAR) ctrlShow (_isPolice && _tabIndex != 3);
 (_display displayCtrl IDC_TABLET_FILTER_WANTED) ctrlShow (_isPolice && {_tabIndex in [0, 1]});
-(_display displayCtrl IDC_TABLET_LIST_PERSONS) ctrlShow (_isPolice || {_isDispatcher} || {_isEMS && {_tabIndex == 3}});
-(_display displayCtrl IDC_TABLET_RESULTS_COUNT) ctrlShow (_isPolice && {_tabIndex != 3});
-(_display displayCtrl IDC_TABLET_DISPATCH_CREATE) ctrlShow (_tabIndex == 3 && {_isPolice || {_isDispatcher}});
+(_display displayCtrl IDC_TABLET_LIST_PERSONS) ctrlShow (_isPolice || _isDispatcher || {_isEMS && _tabIndex == 3});
+(_display displayCtrl IDC_TABLET_RESULTS_COUNT) ctrlShow (_isPolice && _tabIndex != 3);
+(_display displayCtrl IDC_TABLET_DISPATCH_CREATE) ctrlShow (_tabIndex == 3 && {_isPolice || _isDispatcher});
 (_display displayCtrl IDC_TABLET_DISPATCH_REFRESH) ctrlShow (_tabIndex == 3);
 
 private _vehiclesGroup = _display displayCtrl IDC_TABLET_VEHICLES_GROUP;
 _vehiclesGroup ctrlShow (_tabIndex == 2);
 (_display displayCtrl IDC_TABLET_DISPATCH_GROUP) ctrlShow (_tabIndex == 3);
-(_display displayCtrl IDC_TABLET_DISPATCH_ASSIGN) ctrlShow (_tabIndex == 3 && {_isDispatcher});
-(_display displayCtrl IDC_TABLET_DISPATCH_ROSTER) ctrlShow (_tabIndex == 3 && {_isDispatcher});
-(_display displayCtrl IDC_TABLET_DISPATCH_JOIN) ctrlShow (_tabIndex == 3 && {_isPolice || {_isEMS}});
-(_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE) ctrlShow (_tabIndex == 3 && {_isPolice});
-(_display displayCtrl IDC_TABLET_DISPATCH_REQUEST_EMS) ctrlShow (_tabIndex == 3 && {_isDispatcher || {_isPolice}});
-(_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE_EMS) ctrlShow (_tabIndex == 3 && {_isEMS});
+(_display displayCtrl IDC_TABLET_DISPATCH_ASSIGN) ctrlShow (_tabIndex == 3 && _isDispatcher);
+(_display displayCtrl IDC_TABLET_DISPATCH_ROSTER) ctrlShow (_tabIndex == 3 && _isDispatcher);
+(_display displayCtrl IDC_TABLET_DISPATCH_JOIN) ctrlShow (_tabIndex == 3 && {_isPolice || _isEMS});
+(_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE) ctrlShow (_tabIndex == 3 && _isPolice);
+(_display displayCtrl IDC_TABLET_DISPATCH_REQUEST_EMS) ctrlShow (_tabIndex == 3 && {_isDispatcher || _isPolice});
+(_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE_EMS) ctrlShow (_tabIndex == 3 && _isEMS);
 
 if (_tabIndex == 3) then {
     (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;

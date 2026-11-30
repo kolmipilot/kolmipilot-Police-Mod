@@ -19,14 +19,14 @@ private _title = ctrlText (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_TITLE)
 private _description = ctrlText (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_DESC);
 private _xText = ctrlText (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_X);
 private _yText = ctrlText (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_Y);
-if (count _title < 3 || {count _description < 3} || {_xText isEqualTo ""} || {_yText isEqualTo ""}) exitWith {
+if (count _title < 3 || {count _description < 3} || _xText isEqualTo "" || _yText isEqualTo "") exitWith {
     [LLSTRING(Dispatch_ValidationRequired), "error"] call FUNC(setStatus);
 };
 private _isCoordinate = {
     params [["_text", "", [""]]];
     private _characters = toArray _text;
     _characters isNotEqualTo [] && {
-        (_characters findIf {_x < 48 || {_x > 57}}) < 0
+        (_characters findIf {_x < 48 || _x > 57}) < 0
     }
 };
 if (!([_xText] call _isCoordinate) || {!([_yText] call _isCoordinate)}) exitWith {

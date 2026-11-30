@@ -32,8 +32,7 @@ private _position = getPosATL _logic;
         uiNamespace setVariable [QGVAR(zeusPersonCandidates), _persons];
         private _opened = createDialog QGVAR(zeusRegisterPersonDialog);
         if (!_opened) exitWith {
-            diag_log "[kolmip] Could not open the Zeus person registration dialog.";
-            hint localize LSTRING(Zeus_DialogOpenFailed);
+            TRACE_1("Could not open Zeus person registration dialog at %1",_position);
         };
         call FUNC(openZeusPersonDialog);
     },

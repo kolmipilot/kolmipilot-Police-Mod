@@ -31,7 +31,7 @@ if (_searchText isNotEqualTo "") then {
     {
         params ["_records", "_previousId", "_success"];
         private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-        if (isNull _display || {GVAR(currentTab) == 3}) exitWith {};
+        if (isNull _display || GVAR(currentTab) == 3) exitWith {};
 
         (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
         private _list = _display displayCtrl IDC_TABLET_LIST_PERSONS;

@@ -60,7 +60,7 @@ if (_ownerId isEqualTo "" || {count _ownerRecord == 0} || {!(_ownerRecord getOrD
     _ownerRegistered = [_player, 3] call EFUNC(database,registerConfiguredPerson);
     _ownerId = _player getVariable [QEGVAR(database,personId), ""];
 };
-if (!_ownerRegistered || {_ownerId isEqualTo ""}) exitWith {
+if (!_ownerRegistered || _ownerId isEqualTo "") exitWith {
     diag_log format ["[kolmip] Could not register vehicle spawner user %1 as the spawned vehicle owner.", name _player];
 };
 

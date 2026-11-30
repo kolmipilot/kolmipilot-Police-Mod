@@ -42,7 +42,7 @@ private _incidents = [];
     private _respondingEMS = _incident getOrDefault ["respondingEMSUnits", []];
     private _visibleToPolice = _isPolice && {
         _source in ["dispatcher", "zeus"]
-        || {GVAR(sharePoliceIncidents)}
+        || GVAR(sharePoliceIncidents)
         || {_personId in _assigned}
         || {_personId in _responders}
         || {(_incident getOrDefault ["createdBy", ""]) isEqualTo _personId}
@@ -52,14 +52,14 @@ private _incidents = [];
         || {_personId in _assignedEMS}
         || {_personId in _respondingEMS}
     };
-    private _visible = _isDispatcher || {_visibleToPolice} || {_visibleToEMS};
+    private _visible = _isDispatcher || _visibleToPolice || _visibleToEMS;
     if (_visible) then {
         _incidents pushBack _incident;
     };
 } forEach (_incidentsTable get "records");
 
 private _roster = [];
-if (_isDispatcher || {_isPolice} || {_isEMS}) then {
+if (_isDispatcher || _isPolice || _isEMS) then {
     {
         private _record = _y;
         private _role = ["police", "ems"] select (_record getOrDefault ["isEMS", false]);

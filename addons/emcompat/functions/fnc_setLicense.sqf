@@ -1,7 +1,13 @@
 #include "\x\cba\addons\main\script_macros_common.hpp"
 
 private _car = param [0, objNull, [objNull]];
-private _skipRandomization = ({(typeOf _car isEqualTo _x) || (typeOf _car isKindOf _x) || (format ["%1", _car] isEqualTo _x)} count (getArray(missionConfigFile >> "disableRandomization")) > 0 || (_car getVariable ["BIS_enableRandomization", true]));
+private _carType = typeOf _car;
+private _carName = str _car;
+private _skipRandomization = (
+    ((getArray (missionConfigFile >> "disableRandomization")) findIf {
+        (_carType isEqualTo _x) || (_carType isKindOf _x) || (_carName isEqualTo _x)
+    }) != -1
+) || (_car getVariable ["BIS_enableRandomization", true]);
 
 if !(local _car) exitWith {false};
 if !(_skipRandomization) exitWith {false};

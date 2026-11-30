@@ -14,7 +14,7 @@
  */
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-if (isNull _display || {GVAR(selectedDispatchIncident) isEqualTo ""}) exitWith {};
+if (isNull _display || GVAR(selectedDispatchIncident) isEqualTo "") exitWith {};
 private _roster = _display displayCtrl IDC_TABLET_DISPATCH_ROSTER;
 private _selected = lbCurSel _roster;
 if (_selected < 0) exitWith {

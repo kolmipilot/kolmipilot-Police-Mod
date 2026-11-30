@@ -43,7 +43,7 @@ private _isWanted = _person getOrDefault [
     _unit getVariable [QEGVAR(database,isWanted), false]
 ];
 private _configuredDanger = _unit getVariable [QEGVAR(database,dangerLevel), -1];
-private _dangerous = if (_configuredDanger isEqualType 0 && {_configuredDanger >= 0}) then {
+private _dangerous = if (_configuredDanger isEqualType 0 && _configuredDanger >= 0) then {
     (round _configuredDanger) max 0 min 10
 } else {
     if (_isWanted) then {

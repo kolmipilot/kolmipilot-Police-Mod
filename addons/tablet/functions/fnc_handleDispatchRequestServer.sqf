@@ -33,7 +33,7 @@ if (
     || {isNull _unit}
     || {!isPlayer _unit}
     || {!alive _unit}
-    || {!_isLocalServerRequest && {_senderOwner <= 0}}
+    || {!_isLocalServerRequest && _senderOwner <= 0}
     || {!_isLocalServerRequest && {owner _unit != _senderOwner}}
     || {remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}}
 ) exitWith {
@@ -126,7 +126,7 @@ switch (_action) do {
         };
 
         private _createdBy = if (_isZeusCreate) then {""} else {_unit getVariable [QEGVAR(database,personId), ""]};
-        if (!_isZeusCreate && {_createdBy isEqualTo ""}) exitWith {
+        if (!_isZeusCreate && _createdBy isEqualTo "") exitWith {
             diag_log format ["[kolmip] Dispatch incident creation rejected for %1: no registered person ID.", name _unit];
             [false, "registration_error"] call _sendResponse;
         };
@@ -248,7 +248,7 @@ switch (_action) do {
     };
 
     case "requestEMS": {
-        if (!(_isDispatcher || {_isPolice}) || {!(_data isEqualType "")}) exitWith {
+        if (!(_isDispatcher || _isPolice) || {!(_data isEqualType "")}) exitWith {
             [false, "unauthorized"] call _sendResponse;
         };
         private _incident = ["incidents", _data] call EFUNC(database,getRecordServer);
@@ -334,7 +334,7 @@ switch (_action) do {
         private _assignedUnits = _incident getOrDefault ["assignedUnits", []];
         private _respondingUnits = _incident getOrDefault ["respondingUnits", []];
         private _canView = _source in ["dispatcher", "zeus"]
-            || {GVAR(sharePoliceIncidents)}
+            || GVAR(sharePoliceIncidents)
             || {_personId in _assignedUnits}
             || {_personId in _respondingUnits}
             || {(_incident getOrDefault ["createdBy", ""]) isEqualTo _personId};
@@ -410,23 +410,23 @@ switch (_action) do {
         if (
             count _closingReason > 500
             || {count _noteText > 700}
-            || {_closingReason isEqualTo "" && {_noteText isEqualTo ""}}
+            || {_closingReason isEqualTo "" && _noteText isEqualTo ""}
         ) exitWith {
             [false, "invalid_closing"] call _sendResponse;
         };
         private _linkedRecordName = "";
         private _linkValidationFailure = "";
-        if (_linkType isNotEqualTo "" || {_linkId isNotEqualTo ""}) then {
+        if (_linkType isNotEqualTo "" || _linkId isNotEqualTo "") then {
             if !(_linkType in ["persons", "vehicles"]) then {
                 _linkValidationFailure = "unsupported_type";
             };
-            if (_linkValidationFailure isEqualTo "" && {_linkId isEqualTo ""}) then {
+            if (_linkValidationFailure isEqualTo "" && _linkId isEqualTo "") then {
                 _linkValidationFailure = "missing_record_id";
             };
             if (_linkValidationFailure isEqualTo "" && {count _linkId > 80}) then {
                 _linkValidationFailure = "record_id_too_long";
             };
-            if (_linkValidationFailure isEqualTo "" && {_noteText isEqualTo ""}) then {
+            if (_linkValidationFailure isEqualTo "" && _noteText isEqualTo "") then {
                 _linkValidationFailure = "note_required";
             };
             if (_linkValidationFailure isEqualTo "") then {

@@ -26,7 +26,7 @@ private _queryText = ctrlText (_display displayCtrl IDC_TABLET_SEARCH_INPUT);
 if (_queryText isNotEqualTo "") then {
     _criteria set ["search", _queryText];
 };
-if (GVAR(filterWantedOnly) || {GVAR(currentTab) == 1}) then {
+if (GVAR(filterWantedOnly) || GVAR(currentTab) == 1) then {
     _criteria set ["isWanted", true];
 };
 
@@ -38,7 +38,7 @@ if (GVAR(filterWantedOnly) || {GVAR(currentTab) == 1}) then {
     {
         params ["_results", "_previousId", "_success"];
         private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-        if (isNull _display || {GVAR(currentTab) == 3}) exitWith {};
+        if (isNull _display || GVAR(currentTab) == 3) exitWith {};
 
         (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
         if (!_success) exitWith {

@@ -19,7 +19,7 @@ params [
     ["_actionLabel", "", [""]],
     ["_interactionType", "", [""]]
 ];
-if (_actionName isEqualTo "" || {_actionLabel isEqualTo ""} || {!(_interactionType in ["id", "license", "purpose"])}) exitWith {};
+if (_actionName isEqualTo "" || _actionLabel isEqualTo "" || {!(_interactionType in ["id", "license", "purpose"])}) exitWith {};
 
 private _action = [
     _actionName,
@@ -33,7 +33,7 @@ private _action = [
         params ["_target", "_player"];
         (_target isKindOf "CAManBase")
             && {!isPlayer _target}
-            && {_target isNotEqualTo _player}
+            && _target isNotEqualTo _player
             && {[_player] call FUNC(canUsePoliceActions)}
     },
     {},

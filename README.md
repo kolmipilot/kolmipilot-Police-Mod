@@ -3,7 +3,7 @@
 <h1 align="center">kolmipilot's Police Mod</h1>
 <p align="center">
     <a href="https://github.com/kolmipilot/kolmipilot-Police-Mod/releases/latest">
-        <img src="https://img.shields.io/badge/Version-0.0.0-blue?style=flat-square" alt="kolmipilot's Police Mod Version">
+        <img src="https://img.shields.io/badge/Version-0.3.0-blue?style=flat-square" alt="kolmipilot's Police Mod Version">
     </a>
     <a href="https://github.com/kolmipilot/kolmipilot-Police-Mod/issues">
         <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmipilot-Police-Mod.svg?style=flat-square&label=Issues" alt="kolmipilot's Police Mod Issues">

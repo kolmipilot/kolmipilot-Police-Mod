@@ -50,7 +50,7 @@ switch (_requestType) do {
         private _dangerous = _profile getOrDefault ["dangerous", 0];
         private _isWantedAndAware = (_profile getOrDefault ["isWanted", false])
             && {_profile getOrDefault ["knowsWantedStatus", false]};
-        private _action = if (_isWantedAndAware && {_dangerous >= 7}) then {
+        private _action = if (_isWantedAndAware && _dangerous >= 7) then {
             ["flee", "attack"] select (_dangerous >= 10 && {random 2 < 1})
         } else {
             "stop"

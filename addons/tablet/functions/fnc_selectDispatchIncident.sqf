@@ -15,7 +15,7 @@
  */
 
 params [["_control", controlNull, [controlNull]], ["_selectedIndex", -1, [0]]];
-if (isNull _control || {_selectedIndex < 0}) exitWith {};
+if (isNull _control || _selectedIndex < 0) exitWith {};
 private _incidentId = _control lbData _selectedIndex;
 GVAR(selectedDispatchIncident) = _incidentId;
 private _incidentIndex = GVAR(dispatchIncidents) findIf {(_x getOrDefault ["id", ""]) isEqualTo _incidentId};
@@ -114,7 +114,7 @@ private _canEMSRespond = _incident getOrDefault ["emsRequested", false]
     || {_playerPersonId in (_incident getOrDefault ["assignedEMSUnits", []])};
 (_display displayCtrl IDC_TABLET_DISPATCH_JOIN) ctrlEnable (
     !_completed
-    && {_isPolice || {_isEMS && {_canEMSRespond}}}
+    && {_isPolice || {_isEMS && _canEMSRespond}}
 );
 (_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE) ctrlEnable (
     _isPolice

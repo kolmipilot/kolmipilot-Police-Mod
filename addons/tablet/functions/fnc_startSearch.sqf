@@ -26,7 +26,7 @@ params [
 ];
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-if (isNull _display || {GVAR(isSearching)}) exitWith {};
+if (isNull _display || GVAR(isSearching)) exitWith {};
 
 GVAR(isSearching) = true;
 [LLSTRING(Status_Searching), "loading"] call FUNC(setStatus);

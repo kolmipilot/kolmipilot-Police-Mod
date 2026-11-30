@@ -25,7 +25,7 @@ uiNamespace setVariable [QGVAR(display), _display];
 // State variables
 private _isPolice = [player] call EFUNC(common,isPolice);
 private _isDispatcher = [player] call EFUNC(database,isDispatcher);
-GVAR(currentTab) = [0, 3] select (!_isPolice && {_isDispatcher});
+GVAR(currentTab) = [0, 3] select (!_isPolice && _isDispatcher);
 GVAR(filterWantedOnly) = false;
 GVAR(currentRecord) = createHashMap;
 GVAR(currentRecordId) = "";

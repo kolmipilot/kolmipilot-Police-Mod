@@ -22,5 +22,5 @@ if (isNull _display) exitWith {};
 (_display displayCtrl IDC_TABLET_MODAL_CRIME_BG) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_CRIME_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow (
-    GVAR(currentTab) != 2 && {GVAR(currentRecordId) isNotEqualTo ""}
+    GVAR(currentTab) != 2 && GVAR(currentRecordId) isNotEqualTo ""
 );

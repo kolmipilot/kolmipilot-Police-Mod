@@ -176,7 +176,7 @@ private _fnc_runWaypoint = {
     private _escapeCount = _unit getVariable [QGVAR(escapeCount), 0];
     private _distToPolice = _unit distance _nearestPolice;
 
-    if (_dangerous >= 10 && {_escapeCount >= 10}) exitWith {
+    if (_dangerous >= 10 && _escapeCount >= 10) exitWith {
         TRACE_2("runWaypoint reached maximum danger escape limit",_unit,_escapeCount);
         [_unit, _nearestPolice, _dangerous, _escapeCount, _fnc_clearEscapeState] call _fnc_triggerAttack;
     };
@@ -256,10 +256,10 @@ private _surrenderEventHandler = [
         params ["_unit", "_state", ["_reason", ""]];
         if (
             !_state
-            || {_reason isNotEqualTo "SetSurrendered"}
-            || {isNull _unit}
-            || {!local _unit}
-            || {!(_unit getVariable [QGVAR(escapeActive), false])}
+            || _reason isNotEqualTo "SetSurrendered"
+            || isNull _unit
+            || !local _unit
+            || !(_unit getVariable [QGVAR(escapeActive), false])
         ) exitWith {};
 
         private _helpers = _unit getVariable [QGVAR(escapeHelpers), []];

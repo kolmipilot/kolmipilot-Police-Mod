@@ -21,12 +21,12 @@ params [
 ];
 if (
     !isServer
-    || {_senderOwner <= 0}
-    || {isNull _unit}
-    || {!isPlayer _unit}
-    || {!alive _unit}
-    || {owner _unit != _senderOwner}
-    || {!(_documentType in ["id", "drivingLicense", "weaponLicense", "emsLicense", "policeBadge"])}
+    || _senderOwner <= 0
+    || isNull _unit
+    || !isPlayer _unit
+    || !alive _unit
+    || owner _unit != _senderOwner
+    || !(_documentType in ["id", "drivingLicense", "weaponLicense", "emsLicense", "policeBadge"])
 ) exitWith {};
 
 private _personId = _unit getVariable [QEGVAR(database,personId), ""];
@@ -65,7 +65,7 @@ private _canShowDocument = switch (_documentType) do {
 if (!_canShowDocument) exitWith {};
 
 private _name = _record getOrDefault ["fullName", ""];
-if !(_name isEqualType "" && {_name isNotEqualTo ""}) then {
+if !(_name isEqualType "" && _name isNotEqualTo "") then {
     _name = name _unit;
 };
 private _recordId = _record getOrDefault ["id", ""];

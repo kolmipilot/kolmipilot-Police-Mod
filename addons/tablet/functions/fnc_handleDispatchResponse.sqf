@@ -18,7 +18,7 @@ params [
     ["_code", "", [""]]
 ];
 TRACE_2("Dispatch server response: success=%1 code=%2",_success,_code);
-if (_success && {_code isEqualTo "created"}) then {
+if (_success && _code isEqualTo "created") then {
     call FUNC(closeDispatchCreateModal);
 };
 
