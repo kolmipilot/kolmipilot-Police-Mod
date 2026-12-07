@@ -1,0 +1,15 @@
+PREP(assignRouteServer);
+PREP(enqueueSpawnServer);
+PREP(findSpawnPosServer);
+PREP(generateRoutePositionsServer);
+PREP(getHumanPlayersServer);
+PREP(moduleCivilianPoint);
+PREP(moduleCivilianSpawner);
+PREP(monitorSpawnersServer);
+PREP(onEntityKilledServer);
+PREP(onRouteFinishedServer);
+PREP(processDespawnQueueServer);
+PREP(processSpawnQueueServer);
+PREP(setSpawnerActiveServer);
+PREP(spawnCivilianUnitServer);
+PREP(spawnCivilianVehicleServer);

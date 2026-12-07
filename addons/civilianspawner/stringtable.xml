@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="CivilianSpawner">
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_CivilianCount_Description">
+            <English>Number of foot civilians kept active inside the module area. Killed civilians are replaced automatically.</English>
+            <Polish>Liczba pieszych cywilów utrzymywanych na obszarze modułu. Zabici cywile są automatycznie uzupełniani.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_CivilianCount_DisplayName">
+            <English>Civilian amount</English>
+            <Polish>Liczba cywilów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_MinPlayerSpawnDistance_Description">
+            <English>Minimum distance in meters from any player required to spawn a civilian or vehicle. Prevents spawning directly in front of players.</English>
+            <Polish>Minimalna odległość w metrach od dowolnego gracza wymagana do zespawnowania cywila lub pojazdu. Zapobiega pojawianiu się cywilów tuż przed graczem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_MinPlayerSpawnDistance_DisplayName">
+            <English>Minimum spawn distance from player (m)</English>
+            <Polish>Minimalny dystans spawnu od gracza (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_PlayerDetectionRange_Description">
+            <English>Extra distance in meters added to the module area to detect players when 'Spawn only when player in range' is enabled.</English>
+            <Polish>Dodatkowy dystans w metrach dodawany do obszaru modułu do wykrywania graczy, gdy włączona jest opcja spawnu tylko w zasięgu gracza.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_PlayerDetectionRange_DisplayName">
+            <English>Player detection range extender (m)</English>
+            <Polish>Rozszerzenie zasięgu wykrywania gracza (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_PointType_Description">
+            <English>Configures whether this invisible location module acts as a destination target point, an intermediate waypoint, or both.</English>
+            <Polish>Określa, czy ten niewidoczny moduł lokalizacji działa jako punkt docelowy, punkt pośredni (waypoint), czy oba.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_PointType_DisplayName">
+            <English>Location role</English>
+            <Polish>Rola lokalizacji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_SpawnOnlyWhenPlayerInRange_Description">
+            <English>When enabled, civilians and vehicles only spawn while a player is inside the module area plus the detection range extender, and are removed step by step when all players leave. When disabled, they spawn immediately and stay active.</English>
+            <Polish>Po włączeniu cywile i pojazdy spawnują się tylko wtedy, gdy gracz znajduje się w obszarze modułu powiększonym o rozszerzenie zasięgu wykrywania, a po opuszczeniu przez graczy są stopniowo usuwani. Po wyłączeniu pozostają aktywni stale.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_SpawnOnlyWhenPlayerInRange_DisplayName">
+            <English>Spawn only when player in range</English>
+            <Polish>Spawnuj tylko gdy gracz w zasięgu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_VehicleCount_Description">
+            <English>Number of civilian vehicles with drivers kept active inside the module area. Destroyed vehicles or killed drivers are replaced automatically.</English>
+            <Polish>Liczba cywilnych pojazdów z kierowcami utrzymywanych na obszarze modułu. Zniszczone pojazdy lub zabici kierowcy są automatycznie uzupełniani.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_VehicleCount_DisplayName">
+            <English>Vehicle amount</English>
+            <Polish>Liczba pojazdów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_WaypointCount_Description">
+            <English>Number of random waypoints generated per route between Civilian Location modules (1 to 10). Routes loop infinitely.</English>
+            <Polish>Liczba losowych punktów trasy generowanych pomiędzy modułami lokalizacji cywilów (od 1 do 10). Trasy zapętlają się w nieskończoność.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Arg_WaypointCount_DisplayName">
+            <English>Waypoints per route</English>
+            <Polish>Liczba waypointów na trasę</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Component_Name">
+            <English>Civilian Spawner</English>
+            <Polish>Spawner cywilów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Module_Point_Description">
+            <English>Marks this location as an invisible target point, waypoint, or both for Civilian Spawner modules. Place inside a spawner area or synchronize directly with a Civilian Spawner.</English>
+            <Polish>Oznacza to miejsce jako niewidoczny punkt docelowy, waypoint lub oba dla modułów Spawnera cywilów. Umieść wewnątrz obszaru spawnera lub zsynchronizuj bezpośrednio ze Spawnerem cywilów.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Module_Point_DisplayName">
+            <English>Civilian Location Point</English>
+            <Polish>Punkt lokalizacji cywilów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Module_Spawner_Description">
+            <English>Populates the Eden-configured area with random civilian units and vehicles from synchronized templates, routing them infinitely between Civilian Location Point modules at slow speed.</English>
+            <Polish>Wypełnia skonfigurowany w Edytorze Eden obszar losowymi cywilami i pojazdami na podstawie zsynchronizowanych wzorców, kierując je w nieskończonej pętli między modułami Punkt lokalizacji cywilów z wolną prędkością.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_Module_Spawner_DisplayName">
+            <English>Civilian Spawner</English>
+            <Polish>Spawner cywilów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_PointType_Both">
+            <English>Target Point &amp; Waypoint</English>
+            <Polish>Punkt docelowy i Waypoint</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_PointType_Target">
+            <English>Target Point</English>
+            <Polish>Punkt docelowy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_CivilianSpawner_PointType_Waypoint">
+            <English>Waypoint</English>
+            <Polish>Waypoint</Polish>
+        </Key>
+    </Package>
+</Project>

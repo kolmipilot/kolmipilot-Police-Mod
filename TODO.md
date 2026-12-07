@@ -226,6 +226,13 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 ## Phase 11 - Add crowd spawning modules
 
+- [x] Create `civilianspawner` addon (`kolmip_civilianspawner`) with Eden modules `Civilian Spawner` (`moduleCivilianSpawner`) and `Civilian Location Point` (`moduleCivilianPoint`).
+- [x] Populate the Eden-configured module area (`canSetArea`, `canSetAreaShape`) using synchronized civilian unit and vehicle templates, preserving loadouts, vehicle customization, and cargo while deleting template entities after extraction.
+- [x] Add spawner attributes for civilian amount, vehicle amount, and waypoints per route (1–10), and location point attribute for role (`Target Point`, `Waypoint`, or `Both`).
+- [x] Generate looping infinite routes between location modules at slow (`LIMITED`) speed without altering AI behavior, and automatically respawn replacements on entity death using a staggered server-side spawn queue.
+- [x] Add optional player-in-range activation (`SpawnOnlyWhenPlayerInRange` + `PlayerDetectionRange` area extender) with step-by-step despawning when players leave, plus `MinPlayerSpawnDistance` (default `100 m`) so civilians and vehicles never spawn too close to players.
+- [ ] Verify civilian spawning, template cleanup, waypoint looping across target/waypoint/both modules, death respawns, proximity activation/step-by-step despawning, minimum spawn distance, and SP / self-hosted MP / dedicated server network behavior in-game.
+
 ## Phase 12 - Write documenatation
 
 ## Phase 13 - Create MAP
