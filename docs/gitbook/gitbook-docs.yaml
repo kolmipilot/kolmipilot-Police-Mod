@@ -1,7 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
-version: 1
 site:
-  title: "kolmipilot's Police Mod"
+  title: kolmipilot's Police Mod
   structure:
     - type: space
       key: space-getting-started
