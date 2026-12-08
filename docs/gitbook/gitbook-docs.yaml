@@ -1,0 +1,42 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: "kolmipilot's Police Mod"
+  structure:
+    - type: space
+      key: space-getting-started
+      title: Getting Started
+      path: getting-started
+      default: true
+      content:
+        directory: ./getting-started
+    - type: space
+      key: space-player-guide
+      title: Player Guide
+      path: player-guide
+      content:
+        directory: ./player-guide
+    - type: space
+      key: space-mission-makers
+      title: Mission Maker Guide
+      path: mission-makers
+      content:
+        directory: ./mission-makers
+    - type: space
+      key: space-compatibility
+      title: Compatibility
+      path: compatibility
+      content:
+        directory: ./compatibility
+    - type: space
+      key: space-developer-reference
+      title: Developer Reference
+      path: developer-reference
+      content:
+        directory: ./developers
+    - type: space
+      key: space-project
+      title: Project
+      path: project
+      content:
+        directory: ./project
