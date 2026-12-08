@@ -3,10 +3,16 @@ site:
   title: kolmipilot's Police Mod
   structure:
     - type: space
+      key: space-overview
+      title: Overview
+      path: overview
+      default: true
+      content:
+        directory: ./overview
+    - type: space
       key: space-getting-started
       title: Getting Started
       path: getting-started
-      default: true
       content:
         directory: ./getting-started
     - type: space
