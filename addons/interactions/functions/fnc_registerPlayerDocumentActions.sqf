@@ -19,7 +19,7 @@ private _categoryAction = [
     {},
     {
         params ["_target", "_player"];
-        isPlayer _player
+        [(call FUNC(getPlayerDocumentUnit))] call ace_common_fnc_isPlayer
     }
 ] call ace_interact_menu_fnc_createAction;
 ["CAManBase", 1, ["ACE_SelfActions"], _categoryAction, true] call ace_interact_menu_fnc_addActionToClass;
@@ -38,15 +38,16 @@ private _registerDocumentAction = {
         "",
         {
             params ["_target", "_player", "_params"];
+            private _documentUnit = call FUNC(getPlayerDocumentUnit);
             private _documentType = _params select 0;
             [
-                _player,
+                _documentUnit,
                 _documentType,
-                name _player,
-                _player getVariable [QEGVAR(database,personId), ""],
+                name _documentUnit,
+                _documentUnit getVariable [QEGVAR(database,personId), ""],
                 true
             ] call FUNC(displayPlayerDocument);
-            [QGVAR(playerDocumentRequestServer), [clientOwner, _player, _documentType]] call CBA_fnc_serverEvent;
+            [QGVAR(playerDocumentRequestServer), [clientOwner, _player, _documentUnit, _documentType]] call CBA_fnc_serverEvent;
         },
         _condition,
         {},
@@ -67,8 +68,7 @@ private _registerDocumentAction = {
     LLSTRING(Action_ShowId),
     "id",
     {
-        params ["_target", "_player"];
-        isPlayer _player
+        [(call FUNC(getPlayerDocumentUnit))] call ace_common_fnc_isPlayer
     }
 ] call _registerDocumentAction;
 
@@ -77,8 +77,9 @@ private _registerDocumentAction = {
     LLSTRING(Action_ShowDrivingLicense),
     "drivingLicense",
     {
-        params ["_target", "_player"];
-        isPlayer _player && {_player getVariable [QEGVAR(database,drivingLicense), true]}
+        private _documentUnit = call FUNC(getPlayerDocumentUnit);
+        [_documentUnit] call ace_common_fnc_isPlayer
+            && {_documentUnit getVariable [QEGVAR(database,drivingLicense), true]}
     }
 ] call _registerDocumentAction;
 
@@ -87,8 +88,9 @@ private _registerDocumentAction = {
     LLSTRING(Action_ShowWeaponLicense),
     "weaponLicense",
     {
-        params ["_target", "_player"];
-        isPlayer _player && {_player getVariable [QEGVAR(database,gunLicense), false]}
+        private _documentUnit = call FUNC(getPlayerDocumentUnit);
+        [_documentUnit] call ace_common_fnc_isPlayer
+            && {_documentUnit getVariable [QEGVAR(database,gunLicense), false]}
     }
 ] call _registerDocumentAction;
 
@@ -97,8 +99,9 @@ private _registerDocumentAction = {
     LLSTRING(Action_ShowEmsLicense),
     "emsLicense",
     {
-        params ["_target", "_player"];
-        isPlayer _player && {[_player] call EFUNC(common,isEMS)}
+        private _documentUnit = call FUNC(getPlayerDocumentUnit);
+        [_documentUnit] call ace_common_fnc_isPlayer
+            && {[_documentUnit] call EFUNC(common,isEMS)}
     }
 ] call _registerDocumentAction;
 
@@ -107,7 +110,8 @@ private _registerDocumentAction = {
     LLSTRING(Action_ShowPoliceBadge),
     "policeBadge",
     {
-        params ["_target", "_player"];
-        isPlayer _player && {[_player] call EFUNC(common,isPolice)}
+        private _documentUnit = call FUNC(getPlayerDocumentUnit);
+        [_documentUnit] call ace_common_fnc_isPlayer
+            && {[_documentUnit] call EFUNC(common,isPolice)}
     }
 ] call _registerDocumentAction;

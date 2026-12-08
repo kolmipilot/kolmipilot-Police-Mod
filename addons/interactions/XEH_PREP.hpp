@@ -16,6 +16,7 @@ PREP(displayPlayerDocument);
 PREP(handlePlayerDocumentRequestServer);
 PREP(registerPersonAction);
 PREP(registerPlayerDocumentActions);
+PREP(getPlayerDocumentUnit);
 PREP(getEncounterPerson);
 PREP(showEncounterPerson);
 PREP(registerEncounterVehicle);

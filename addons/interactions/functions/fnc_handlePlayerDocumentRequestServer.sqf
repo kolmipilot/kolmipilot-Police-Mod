@@ -5,8 +5,9 @@
  *
  * Arguments:
  * 0: Sender owner ID <NUMBER>
- * 1: Player showing a document <OBJECT>
- * 2: Document type <STRING>
+ * 1: Requesting player <OBJECT>
+ * 2: Unit showing a document <OBJECT>
+ * 3: Document type <STRING>
  *
  * Return Value:
  * None
@@ -16,17 +17,27 @@
 
 params [
     ["_senderOwner", -1, [0]],
+    ["_requester", objNull, [objNull]],
     ["_unit", objNull, [objNull]],
     ["_documentType", "", [""]]
 ];
 if (
     !isServer
-    || _senderOwner <= 0
-    || isNull _unit
-    || !isPlayer _unit
-    || !alive _unit
-    || owner _unit != _senderOwner
-    || !(_documentType in ["id", "drivingLicense", "weaponLicense", "emsLicense", "policeBadge"])
+    || {_senderOwner <= 0}
+    || {isNull _requester}
+    || {!isPlayer _requester}
+    || {owner _requester != _senderOwner}
+    || {isNull _unit}
+    || {!(_unit isKindOf "CAManBase")}
+    || {!alive _unit}
+    || {!([_unit] call ace_common_fnc_isPlayer)}
+    || {
+        !(
+            _unit isEqualTo _requester
+            || {(_unit getVariable ["bis_fnc_moduleRemoteControl_owner", objNull]) isEqualTo _requester}
+        )
+    }
+    || {!(_documentType in ["id", "drivingLicense", "weaponLicense", "emsLicense", "policeBadge"])}
 ) exitWith {};
 
 private _personId = _unit getVariable [QEGVAR(database,personId), ""];
@@ -80,7 +91,7 @@ if !(_recordId isEqualType "") then {
         _x
     ] call CBA_fnc_targetEvent;
 } forEach (allPlayers select {
-    _x isNotEqualTo _unit
+    _x isNotEqualTo _requester
         && {alive _x}
         && {_x distance _unit <= 5}
 });

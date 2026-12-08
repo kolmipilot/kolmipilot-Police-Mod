@@ -26,11 +26,10 @@ params [
 if (
     !hasInterface
     || {isNull _unit}
-    || {!isPlayer _unit}
-    || {isNull player}
-    || {player distance _unit > 5}
-    || {_showToPresenter && {_unit isNotEqualTo player}}
-    || {!_showToPresenter && {_unit isEqualTo player}}
+    || {!([_unit] call ace_common_fnc_isPlayer)}
+    || {isNull ACE_player}
+    || {!_showToPresenter && {ACE_player distance _unit > 5}}
+    || {!_showToPresenter && {_unit isEqualTo ACE_player}}
 ) exitWith {};
 
 private _heading = switch (_documentType) do {
@@ -56,4 +55,4 @@ if (_documentType in ["drivingLicense", "weaponLicense", "emsLicense"]) then {
     _text = _text + format ["<br/><t color='#80d080'>%1</t>", LLSTRING(Document_Valid)];
 };
 
-[_text, 5, player, 12] call ace_common_fnc_displayTextStructured;
+[_text, 5, ACE_player, 12] call ace_common_fnc_displayTextStructured;
