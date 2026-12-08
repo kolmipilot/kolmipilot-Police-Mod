@@ -23,7 +23,7 @@ params [
 ];
 if (
     !isServer
-    || {_senderOwner <= 0}
+    || _senderOwner <= 0
     || {isNull _requester}
     || {!isPlayer _requester}
     || {owner _requester != _senderOwner}

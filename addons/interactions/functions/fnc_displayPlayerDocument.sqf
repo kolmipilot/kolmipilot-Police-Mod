@@ -29,7 +29,7 @@ if (
     || {!([_unit] call ace_common_fnc_isPlayer)}
     || {isNull ACE_player}
     || {!_showToPresenter && {ACE_player distance _unit > 5}}
-    || {!_showToPresenter && {_unit isEqualTo ACE_player}}
+    || {!_showToPresenter && _unit isEqualTo ACE_player}
 ) exitWith {};
 
 private _heading = switch (_documentType) do {
