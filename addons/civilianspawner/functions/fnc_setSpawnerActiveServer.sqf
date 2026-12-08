@@ -17,7 +17,7 @@ params [
     ["_spawnerId", "", [""]],
     ["_active", false, [true]]
 ];
-if (!isServer || {_spawnerId isEqualTo ""} || {isNil QGVAR(spawners)}) exitWith {};
+if (!isServer || _spawnerId isEqualTo "" || {isNil QGVAR(spawners)}) exitWith {};
 
 private _spawner = GVAR(spawners) getOrDefault [_spawnerId, createHashMap];
 if (count _spawner == 0) exitWith {};

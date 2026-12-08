@@ -29,7 +29,7 @@ private _rawSpawnInRange = _logic getVariable ["SpawnOnlyWhenPlayerInRange", fal
 private _spawnOnlyInRange = if (_rawSpawnInRange isEqualType true) then {
     _rawSpawnInRange
 } else {
-    (_rawSpawnInRange isEqualType 0) && {_rawSpawnInRange > 0}
+    (_rawSpawnInRange isEqualType 0) && (_rawSpawnInRange > 0)
 };
 private _detectionExtender = (_logic getVariable ["PlayerDetectionRange", 250]) max 0;
 private _minPlayerDist = (_logic getVariable ["MinPlayerSpawnDistance", 100]) max 0;
@@ -128,7 +128,7 @@ if (_vehicleCount > 0 && {_vehicleTemplates isEqualTo []}) then {
     diag_log "[kolmip] Civilian spawner module has no synchronized vehicle templates; vehicles will not spawn.";
     _vehicleCount = 0;
 };
-if (_civilianCount == 0 && {_vehicleCount == 0}) exitWith {};
+if (_civilianCount == 0 && _vehicleCount == 0) exitWith {};
 
 private _driverTemplates = [_crewFallbackTemplates, _unitTemplates] select (_unitTemplates isNotEqualTo []);
 

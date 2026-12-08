@@ -35,14 +35,14 @@ if (_targetPoints isEqualTo [] && {_waypointPoints isEqualTo []}) exitWith {
         if (_isVehicle && {_roads isNotEqualTo []}) then {
             for "_try" from 1 to 6 do {
                 private _roadPos = getPosATL (selectRandom _roads);
-                if ((_roadPos distance2D _prevPos) > 15 || {_try == 6}) exitWith {
+                if ((_roadPos distance2D _prevPos) > 15 || _try == 6) exitWith {
                     _chosen = _roadPos;
                 };
             };
         } else {
             for "_try" from 1 to 6 do {
                 private _candidate = [[_randomArea]] call BIS_fnc_randomPos;
-                if (_candidate isNotEqualTo [0, 0] && {!surfaceIsWater _candidate} && {(_candidate distance2D _prevPos) > 15 || {_try == 6}}) exitWith {
+                if (_candidate isNotEqualTo [0, 0] && {!surfaceIsWater _candidate} && {(_candidate distance2D _prevPos) > 15 || _try == 6}) exitWith {
                     _chosen = _candidate;
                 };
             };

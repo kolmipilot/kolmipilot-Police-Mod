@@ -19,7 +19,7 @@ params [
     ["_spawnType", "", [""]],
     ["_delay", 0, [0]]
 ];
-if (!isServer || {_spawnerId isEqualTo ""} || {!(_spawnType in ["unit", "vehicle"])}) exitWith {};
+if (!isServer || _spawnerId isEqualTo "" || {!(_spawnType in ["unit", "vehicle"])}) exitWith {};
 if (isNil QGVAR(spawners)) exitWith {};
 
 private _spawner = GVAR(spawners) getOrDefault [_spawnerId, createHashMap];

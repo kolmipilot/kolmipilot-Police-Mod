@@ -13,7 +13,7 @@
  */
 
 params [["_spawnerId", "", [""]]];
-if (!isServer || {_spawnerId isEqualTo ""} || {isNil QGVAR(spawners)}) exitWith {objNull};
+if (!isServer || _spawnerId isEqualTo "" || {isNil QGVAR(spawners)}) exitWith {objNull};
 
 private _spawner = GVAR(spawners) getOrDefault [_spawnerId, createHashMap];
 if (count _spawner == 0 || {!(_spawner getOrDefault ["isActive", false])}) exitWith {objNull};
@@ -110,7 +110,7 @@ if (isNull _driver) exitWith {
     objNull
 };
 
-if (_driverTemplates isNotEqualTo [] && {_driverLoadout isNotEqualTo _driverDefaultLoadout}) then {
+if (_driverTemplates isNotEqualTo [] && _driverLoadout isNotEqualTo _driverDefaultLoadout) then {
     _driver setUnitLoadout [_driverLoadout, false];
 };
 
