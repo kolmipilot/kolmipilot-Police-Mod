@@ -12,6 +12,16 @@ if (isServer) then {
         [_senderOwner, _unit, _action, _data] call FUNC(handleDispatchRequestServer);
     }] call CBA_fnc_addEventHandler;
 
+    [QGVAR(prisonRequest), {
+        params ["_senderOwner", "_unit", "_personId"];
+        [_senderOwner, _unit, _personId] call FUNC(handlePrisonRequestServer);
+    }] call CBA_fnc_addEventHandler;
+
+    [QGVAR(prisonMoveResult), {
+        params ["_senderOwner", "_ticketId", "_unit", "_success"];
+        [_senderOwner, _ticketId, _unit, _success] call FUNC(handlePrisonMoveResultServer);
+    }] call CBA_fnc_addEventHandler;
+
     [QEGVAR(database,personRoleChanged), {
         params ["_unit"];
         if (!isNull _unit && {isPlayer _unit}) then {
@@ -24,7 +34,26 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 };
 
+if (!isServer) then {
+    [QGVAR(prisonTeleport), {
+        params ["_ticketId", "_unit", "_position"];
+        private _success = !isNull _unit && {local _unit} && {alive _unit};
+        if (_success) then {
+            if (!isNull objectParent _unit) then {
+                moveOut _unit;
+            };
+            _unit setPosATL _position;
+        };
+        [QGVAR(prisonMoveResult), [clientOwner, _ticketId, _unit, _success]] call CBA_fnc_serverEvent;
+    }] call CBA_fnc_addEventHandler;
+};
+
 if (hasInterface) then {
+    [QGVAR(prisonResponse), {
+        params ["_success", "_code", "_personId"];
+        [_success, _code, _personId] call FUNC(handlePrisonResponse);
+    }] call CBA_fnc_addEventHandler;
+
     [QGVAR(zeusRegistrationResponse), {
         call FUNC(handleZeusRegistrationResponse);
     }] call CBA_fnc_addEventHandler;

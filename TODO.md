@@ -222,7 +222,140 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 - [x] Add every new tab label, field, status, notification, task title, validation message, and CBA setting to both Polish and English stringtables.
 - [ ] Verify dispatcher/police/EMS permissions, EMS requests and notifications, assignment/acceptance, task activation/completion, status transitions, map visibility, and joining-player synchronization in single-player and dedicated multiplayer.
 
-## Phase 10 - Add dynamicly generated muissios
+## Prison and Detention
+
+- [x] Add an Eden prison-area module with configurable dimensions and a default 3 x 3 x 2 m destination area.
+- [x] Add an authorized tablet action that confirms transfer with the person's complete registered charge list and moves the person to the nearest configured prison area.
+- [x] Add a server-side CBA checkbox to delete the transferred person's record or retain it with the officer and time noted.
+- [x] Delete transferred AI units after the record update and hide record-editing controls for retained prisoner records.
+- [ ] Verify AI and player transfers, record retention/deletion, and server authorization in single-player and dedicated multiplayer.
+
+## Phase 10 - Dynamically Generated Interventions (Dynamic Mission Generator & Auto Dispatch)
+
+> **Design adjustments from the initial concept:**
+> - **Eden `Init` field:** Arma 3 executes it once at mission start and **does not allow reading the raw `Init` string in SQF at runtime**. For custom missions, instead of copying `Init`, use a dedicated module attribute (e.g., `OnSpawnCode`) and/or an optional template object variable (e.g., `this setVariable ["kolmip_missions_onSpawn", { ... }]`).
+> - **`findNearestPatrol` in `common`:** Instead of `nearestObjects`, iterate exclusively over the existing server-side `kolmip_common_policeUnits` list in `addons/common` and compare distances with `distanceSqr`. This is significantly lighter and reusable across addons.
+> - **Dispatch integration (Phase 9):** The current `addons/tablet/functions/fnc_handleDispatchRequestServer.sqf` accepts incident creation only from players (`isPlayer`). The generator must not bypass client validation — it needs a dedicated server-only function in `tablet` creating incidents with `source = "system"`, plus adding `"system"` to the visibility filters in `tablet`.
+> - **Location categories:** Use a single fixed list of tags/enums with multi-select (checkboxes) on both spawn points and custom missions instead of free text, avoiding typos and enabling flexible matching (`arrayIntersect`).
+> - **Auto-dispatch mode:** Distinguish between having an active dispatcher (`isDispatcher`) and playing without a dispatcher / solo (1 officer) — in solo or when no dispatcher is online, automatically assign the nearest available patrol; when a dispatcher is online, leave the report `Open` (configurable in CBA).
+
+### 1. Architecture and New `missions` Addon (`kolmip_missions`)
+
+- [ ] Create the `addons/missions` addon skeleton following project conventions (`$PBOPREFIX$`, `script_component.hpp`, `CfgEventHandlers.hpp`, `CfgVehicles.hpp`, `config.cpp`, `XEH_PREP.hpp`, `XEH_preInit.sqf`, `XEH_postInit.sqf`, `XEH_preStart.sqf`, `stringtable.xml`).
+- [ ] Configure `CfgPatches` dependencies: `kolmip_main`, `kolmip_common`, `kolmip_database`, `kolmip_tablet` (with optional integration for behaviors and `dangerLevel` from `kolmip_interactions`).
+- [ ] Design server-side registries and active mission lifecycle (`GVAR(spawnPoints)`, `GVAR(customTemplates)`, `GVAR(defaultMissionDefs)`, `GVAR(activeMissions)`) — fully server-authoritative without scanning the whole map.
+- [ ] Add a lightweight server-side scheduler (CBA PFH running on an interval, e.g., every few/several seconds) checking the active mission limit, spawn cooldown, online police availability, and free spawn points.
+
+### 2. Nearest Patrol Lookup Function (`addons/common`)
+
+- [ ] Add public function `kolmip_common_fnc_findNearestPatrol` (`addons/common/functions/fnc_findNearestPatrol.sqf` + entry in `addons/common/XEH_PREP.hpp`).
+- [ ] Iterate over the server-side `GVAR(policeUnits)` list (`missionNamespace getVariable [QGVAR(policeUnits), []]`) instead of `nearestObjects`, comparing distances with `distanceSqr`.
+- [ ] Support optional filter arguments:
+  - target position (`_pos`),
+  - maximum radius (e.g., `-1` / `0` = unlimited),
+  - players only (`_playersOnly`, default `true` for dispatch),
+  - excluded units (e.g., officers already assigned to an active incident or off-patrol),
+  - option to return either the single closest unit or a sorted list of candidates.
+- [ ] Skip `isNull` and `!alive` entries (optionally pruning stale entries from `policeUnits` or filtering safely).
+- [ ] Return `objNull` (or `[]` in list mode) when no eligible police officer is found.
+
+### 3. Location Categories and Spawn Point Module (`moduleMissionSpawnPoint`)
+
+- [ ] Define a shared, fixed list of location categories (enum/tags reused by spawn points, default missions, and custom missions):
+  - `residential`,
+  - `slums`,
+  - `luxury`,
+  - `public_institution` (hospital / public building),
+  - `airport`,
+  - `port`,
+  - `industrial`,
+  - `road` (road / street — for traffic incidents and pursuits).
+- [ ] Add 3DEN module `moduleMissionSpawnPoint` under the `kolmip` category:
+  - multi-select category checkboxes (if none are checked, treat as no match or provide an explicit `AnyLocation` option),
+  - optional `RequiresRoad` flag / nearby road check (`nearRoads`) so vehicle incidents do not spawn inside courtyards,
+  - use module azimuth (`getDir`) as the base direction for rotating custom mission scenes,
+  - optional position jitter radius around the module (for simple default missions),
+  - per-point cooldown so the same location does not receive back-to-back incidents,
+  - optional district name/description for insertion into the Dispatch report text.
+- [ ] When picking a spawn point, exclude points that:
+  - do not match the selected mission's categories,
+  - are currently occupied by an active mission,
+  - are on cooldown,
+  - are closer to any player than `MinPlayerSpawnDistance`.
+- [ ] If no matching spawn point is available, skip the attempt safely (log in debug mode) without infinite loops or errors.
+
+### 4. Default Missions (Simple, 1–2 Units / 1 Vehicle)
+
+- [ ] Define a shared data structure for default missions: `id`, `categories`, `requiresRoad`, `weight`, `title` (stringtable), `description` (stringtable), `spawnFn`, `cleanupFn`, `autoDispatch` (whether to emit a Dispatch report immediately).
+- [ ] Provide default class pools (vanilla Arma 3 fallback) with the option to override or extend for modded setups (e.g., custom civilian/vehicle classes via module/CBA or optional template reuse from `civilianspawner`).
+- [ ] Implement the initial set of simple interventions:
+  - [ ] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+  - [ ] **Reckless driving (`reckless_driving`)** — categories: `road` (or any with a nearby road); 1 vehicle + 1 driver; fast, aggressive road waypoint loop (`CARELESS` / `FULL` with stuck/destruction handling); elevated `dangerLevel` profile.
+  - [ ] **Drug dealing (`drug_dealing`)** — categories: `slums`, `port`, `industrial`, `residential`; 2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped.
+  - [ ] **Disturbance / argument (`disturbance`)** — categories: `public_institution`, `residential`, `airport`, `port`; 1–2 units at a safe foot position; simple encounter that may escalate or surrender.
+  - [ ] **Theft / suspicious activity (`theft`)** — categories: `luxury`, `residential`, `airport`, `port`; 1–2 units (optional nearby vehicle); register suspect/vehicle per database rules.
+  - [ ] **Gang shooting (`gang_shooting`)** — categories: `slums`, `port`, `industrial`; small firefight between 2 sides (1–2 per side for performance and easy placement); independently toggleable in CBA.
+- [ ] Ensure default missions never spawn inside buildings or obstacles (foot units: safe position / `findSafePos` or exact spawn point; vehicles: `nearRoads` + collision/bounding-box check).
+
+### 5. Custom Missions (`moduleCustomMission`)
+
+- [ ] Add 3DEN module `moduleCustomMission` under the `kolmip` category:
+  - Dispatch report title and description (with stringtable fallback),
+  - multi-select location categories (same tags as `moduleMissionSpawnPoint`),
+  - selection weight (`Weight`) and optional per-mission cooldown,
+  - optional `AutoDispatch` flag (whether to emit a Dispatch report immediately on spawn),
+  - optional `OnSpawnCode` field (executed server-side only after all entities spawn, receiving `[_missionId, _spawnPos, _spawnDir, _units, _vehicles, _props, _groups]`),
+  - optional `RequiresRoad` flag and minimum clear radius.
+- [ ] On server module initialization (after mission start), capture a full snapshot of synchronized entities and **delete the original template entities** (consistent with `civilianspawner` / `vehiclespawner`).
+- [ ] Archive and recreate templates at the chosen spawn point (converting position offsets and rotating relative to the spawn point's `getDir`):
+  - **Units (`CAManBase`):** class, `side`, `getUnitLoadout`, identity (face/voice/name if set), skill/stance, relative position and direction, group membership, and vehicle role (`assignedVehicleRole` + template vehicle index).
+  - **Vehicles (`LandVehicle` / other vehicles):** class, `BIS_fnc_getVehicleCustomization`, cargo (`getWeaponCargo`, `getMagazineCargo`, `getItemCargo`, `getBackpackCargo`), fuel/lock state (`locked`)/damage, relative position and direction, crew seating after spawn.
+  - **Objects/assets (props):** class, relative position and direction, optional terrain alignment (`setVectorUp surfaceNormal` / ATL height).
+  - **Group waypoints:** for each synchronized group, read `waypoints _group` and copy type, offset position relative to the module, `behaviour`, `combatMode`, `speedMode`, `formation`, `completionRadius`, `timeout`, `statements` (`waypointStatements`), and `script`.
+  - **Police Mod configuration:** carry over safe config parameters (`wanted`, `wantedReason`, `dangerLevel`, `vehicleType`, custom plate if provided) and **register fresh records in `database` on each spawn** — **do not copy raw `personId` / `vehicleId`** to avoid DB collisions when the same template spawns again.
+  - **Custom code instead of Eden `Init`:** support an optional template object variable (e.g., `kolmip_missions_onSpawn`) and module `OnSpawnCode` (executed server-side after spawn); document in the module description that the standard Eden `Init` field is not copied automatically by Arma 3.
+- [ ] Harden custom scene spawning: delete empty template groups, avoid `createVehicle` collisions, and tag all spawned objects/groups with `missionId` for cleanup.
+
+### 6. Auto Dispatch and Director Module (`moduleMissionDirector` / `moduleAutoDispatch`)
+
+- [ ] Add a dedicated server-only function in `addons/tablet` (e.g., `fnc_createSystemDispatchIncidentServer`) that saves an incident to the `incidents` table with `source = "system"` (plus link fields such as `missionId`, `missionType`) and triggers the existing `fnc_updateDispatchIncidentServer` sync flow.
+- [ ] Extend the police visibility filter `_source in ["dispatcher", "zeus"]` to include `"system"` in:
+  - `addons/tablet/functions/fnc_handleDispatchRequestServer.sqf` (`join`),
+  - `addons/tablet/functions/fnc_updateDispatchIncidentServer.sqf`,
+  - `addons/tablet/functions/fnc_syncDispatchServer.sqf`.
+- [ ] Add automatic patrol assignment when creating a system incident:
+  - `AutoWhenNoDispatcher`: if no active player holds `isDispatcher` (or only 1 police player is online), call `kolmip_common_fnc_findNearestPatrol`, write the result to `assignedUnits`, and send `dispatchNotification` (type `"assigned"`) to that patrol; if a dispatcher is online, leave the incident `Open` for manual assignment,
+  - `AlwaysNearest`: always assign the nearest available patrol via `findNearestPatrol`,
+  - `ManualOnly`: create an unassigned `Open` incident (visible on map and in tablet) without auto-assignment.
+- [ ] Add a lightweight 3DEN module `moduleAutoDispatch` / `moduleMissionDirector` (`kolmip` category, optionally trigger-activated via `isTriggerActivated = 1`) letting mission makers enable/disable the system per mission, override the auto-dispatch mode, and optionally override scenario defaults.
+- [ ] Tie incident completion (`Completed` in tablet) to active mission lifecycle:
+  - trigger safe entity cleanup after completion (e.g., once players leave a configured radius or after a short delay, so bodies/vehicles do not vanish in front of officers),
+  - also handle timeout/cleanup for unclaimed incidents older than the configured limit (without deleting active `In Progress` interventions).
+
+### 7. CBA Settings (server-side)
+
+- [ ] `kolmip_missions_enabled` (`CHECKBOX`) — enable/disable the dynamic mission generator.
+- [ ] `kolmip_missions_maxActive` (`SLIDER`, e.g., 1–10, default 2) — maximum number of simultaneous active dynamic incidents.
+- [ ] `kolmip_missions_spawnInterval` (`SLIDER` or min/max, seconds) — minimum interval between spawn attempts (with small random jitter).
+- [ ] `kolmip_missions_minPlayerDistance` (`SLIDER`, default 150–200 m) — minimum spawn-point distance from players.
+- [ ] `kolmip_missions_autoDispatchMode` (`LIST`: `AutoWhenNoDispatcher`, `AlwaysNearest`, `ManualOnly`) — auto-dispatch assignment behavior.
+- [ ] `kolmip_missions_excludeBusyPatrols` (`CHECKBOX`, default `true`) — whether `findNearestPatrol` skips officers currently assigned to an open incident.
+- [ ] `kolmip_missions_cleanupDelay` / `unclaimedTimeout` (`SLIDER`) — post-completion cleanup delay and timeout for unclaimed incidents.
+- [ ] `kolmip_missions_enableDefault_*` (`CHECKBOX` per type or toggle for higher-intensity events like `gang_shooting`) — enable/disable default mission types.
+- [ ] `kolmip_missions_debug` (`CHECKBOX`, default `false`) — RPT debug logging (point selection, skipped attempts, `findNearestPatrol` results, cleanup).
+
+### 8. Localization, Documentation, and Validation
+
+- [ ] Add all module names, arguments, categories, default mission titles/descriptions, and CBA settings to `stringtable.xml` (EN and PL) using `STR_KOLMIP_{Component}_{Key}` IDs.
+- [ ] Validate with `hemtt check` and `python tools/stringtable_validator.py`.
+- [ ] Verify in SP, self-hosted MP, and dedicated server (including JIP):
+  - `kolmip_common_fnc_findNearestPatrol` (0 officers, 1 player, multiple players, excluding busy units, dead units),
+  - category filtering, spawn-point cooldowns, and `minPlayerDistance`,
+  - all default missions (especially `isWanted` DB entries for `wanted_vehicle` and road driving),
+  - custom missions (loadout, vehicle customization/cargo, crew seating, rotation relative to spawn point, waypoints, `OnSpawnCode`, fresh DB records, template cleanup),
+  - auto-dispatch with and without a dispatcher (solo), tablet/marker sync, incident completion, and safe object/group cleanup.
+
+---
 
 ## Phase 11 - Add crowd spawning modules
 

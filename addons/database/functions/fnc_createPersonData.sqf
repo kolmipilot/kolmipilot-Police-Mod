@@ -47,6 +47,7 @@ createHashMapFromArray [
     ["personRole", "civilian"],
     ["isWanted", false],
     ["wantedReason", ""],
+    ["isImprisoned", false],
     ["drivingLicense", true],
     ["gunLicense", false],
     ["criminalRecord", []],

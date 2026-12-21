@@ -41,6 +41,10 @@
             <English>SEARCH</English>
             <Polish>SZUKAJ</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Btn_SendPrison">
+            <English>Send to Prison</English>
+            <Polish>Wyślij do więzienia</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Btn_SubmitCharge">
             <English>Submit Charge</English>
             <Polish>Zatwierdź zarzut</Polish>
@@ -481,6 +485,38 @@
             <English>Register or remove dispatcher permissions independently of the selected person status.</English>
             <Polish>Nadaj lub odbierz uprawnienia dyspozytora niezależnie od wybranego statusu osoby.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonArea">
+            <English>Prison / Arrest Area</English>
+            <Polish>Więzienie / obszar aresztu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonArea_Description">
+            <English>Defines a rectangular prison destination. Place the module at the center of the usable prison area; transferred persons are positioned within its floor footprint.</English>
+            <Polish>Określa prostokątny obszar docelowy więzienia. Umieść moduł pośrodku użytecznej przestrzeni; przenoszone osoby są umieszczane w granicach jego powierzchni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonDepth">
+            <English>Area depth (meters)</English>
+            <Polish>Głębokość obszaru (metry)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonDepth_Description">
+            <English>Usable floor depth for arrival positions (default 3 m).</English>
+            <Polish>Użyteczna głębokość podłogi dla miejsc przybycia (domyślnie 3 m).</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonHeight">
+            <English>Area height (meters)</English>
+            <Polish>Wysokość obszaru (metry)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonHeight_Description">
+            <English>Configured vertical clearance (default 2 m).</English>
+            <Polish>Skonfigurowana wysokość obszaru (domyślnie 2 m).</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonWidth">
+            <English>Area width (meters)</English>
+            <Polish>Szerokość obszaru (metry)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Module_PrisonWidth_Description">
+            <English>Usable floor width for arrival positions (default 3 m).</English>
+            <Polish>Użyteczna szerokość podłogi dla miejsc przybycia (domyślnie 3 m).</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Module_RegisterPerson">
             <English>Register Person / Player</English>
             <Polish>Zarejestruj osobę / gracza</Polish>
@@ -577,6 +613,74 @@
             <English>Police Mobile Data Terminal</English>
             <Polish>Mobilny Terminal Policyjny</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_AlreadyImprisoned">
+            <English>This person has already been sent to prison.</English>
+            <Polish>Ta osoba została już wysłana do więzienia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_Confirm">
+            <English>Confirm Prison Transfer</English>
+            <Polish>Potwierdź osadzenie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_ConfirmText">
+            <English>Are you sure you want to send %1 to prison? Review all registered charges below.</English>
+            <Polish>Czy na pewno wysłać %1 do więzienia? Sprawdź wszystkie zarejestrowane zarzuty poniżej.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_ConfirmTitle">
+            <English>PRISON TRANSFER</English>
+            <Polish>OSADZENIE W WIĘZIENIU</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_NoArea">
+            <English>No prison area is configured in Eden.</English>
+            <Polish>Nie skonfigurowano obszaru więzienia w Edenie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_NoCharges">
+            <English>No charges are registered for this person.</English>
+            <Polish>Ta osoba nie ma zarejestrowanych zarzutów.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_NotCivilian">
+            <English>Police, EMS, and dispatcher records cannot be sent to prison.</English>
+            <Polish>Rekordy policji, EMS i dyspozytorów nie mogą zostać wysłane do więzienia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_PersonMissing">
+            <English>The person's record could not be found.</English>
+            <Polish>Nie znaleziono rekordu tej osoby.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_PersonUnavailable">
+            <English>The person is no longer available in the mission.</English>
+            <Polish>Ta osoba nie jest już dostępna w misji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_RecordUpdateFailed">
+            <English>The person was transferred, but the database record could not be updated.</English>
+            <Polish>Osoba została przeniesiona, ale nie udało się zaktualizować rekordu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_RequestFailed">
+            <English>The prison transfer request failed.</English>
+            <Polish>Nie udało się wysłać osoby do więzienia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_Requesting">
+            <English>Requesting prison transfer from the server...</English>
+            <Polish>Wysyłanie prośby o osadzenie do serwera...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_SentDeleted">
+            <English>Person sent to prison; their database record was deleted.</English>
+            <Polish>Osoba została wysłana do więzienia, a jej rekord usunięto.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_SentRetained">
+            <English>Person sent to prison; the record now notes the responsible officer and time.</English>
+            <Polish>Osoba została wysłana do więzienia; rekord zawiera teraz informację o funkcjonariuszu i czasie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_Status">
+            <English>IN PRISON - RECORD LOCKED</English>
+            <Polish>W WIĘZIENIU - REKORD ZABLOKOWANY</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_TransferFailed">
+            <English>The person could not be transferred to the configured prison area.</English>
+            <Polish>Nie udało się przenieść osoby do skonfigurowanego obszaru więzienia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_Unauthorized">
+            <English>Only an authorized police officer can send a person to prison.</English>
+            <Polish>Tylko upoważniony funkcjonariusz może wysłać osobę do więzienia.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Role_Dispatcher">
             <English>Dispatcher / 911 operator</English>
             <Polish>Dyspozytor / operator 112</Polish>
@@ -588,6 +692,14 @@
         <Key ID="STR_KOLMIP_Tablet_Role_Police">
             <English>Police officer</English>
             <Polish>Funkcjonariusz policji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Setting_DeleteRecordAfterPrison">
+            <English>Delete person record after sending to prison</English>
+            <Polish>Usuń rekord osoby po wysłaniu do więzienia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Setting_DeleteRecordAfterPrison_Tooltip">
+            <English>Server setting: when enabled, the transferred person's database record is deleted. Otherwise it is retained with a note containing the sending officer and time.</English>
+            <Polish>Ustawienie serwera: po włączeniu rekord osoby zostanie usunięty. W przeciwnym razie pozostanie z notatką zawierającą dane funkcjonariusza i czas osadzenia.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Setting_SharePoliceIncidents">
             <English>Share police-created incidents</English>

@@ -32,6 +32,7 @@ private _isPlayer = _record getOrDefault ["isPlayer", false];
 private _uid = _record getOrDefault ["uid", ""];
 private _netId = _record getOrDefault ["netId", ""];
 private _isWanted = _record getOrDefault ["isWanted", false];
+private _isImprisoned = _record getOrDefault ["isImprisoned", false];
 private _wantedReason = _record getOrDefault ["wantedReason", ""];
 private _drivingLic = _record getOrDefault ["drivingLicense", true];
 private _gunLic = _record getOrDefault ["gunLicense", false];
@@ -46,6 +47,24 @@ private _crimes = _record getOrDefault ["criminalRecord", []];
 private _isPolice = _record getOrDefault ["isPolice", false];
 private _isEMS = _record getOrDefault ["isEMS", false];
 private _isDispatcher = _record getOrDefault ["isDispatcher", false];
+private _canEditRecord = !_isImprisoned;
+{
+    (_group controlsGroupCtrl _x) ctrlShow _canEditRecord;
+} forEach [
+    IDC_TABLET_BTN_TOGGLE_DRIVE,
+    IDC_TABLET_BTN_TOGGLE_GUN,
+    IDC_TABLET_BTN_SAVE_NOTES,
+    IDC_TABLET_BTN_ADD_CRIME,
+    IDC_TABLET_BTN_EDIT_WANTED
+];
+(_group controlsGroupCtrl IDC_TABLET_BTN_SEND_PRISON) ctrlShow (
+    _canEditRecord
+    &&
+    ([player] call EFUNC(common,isPolice))
+    && {!_isPolice}
+    && {!_isEMS}
+    && {!_isDispatcher}
+);
 private _roles = [];
 if (_isPolice) then {_roles pushBack LLSTRING(Role_Police)};
 if (_isEMS) then {_roles pushBack LLSTRING(Role_EMS)};
@@ -57,7 +76,8 @@ private _roleStr = if (_roles isNotEqualTo []) then {
 };
 private _entityStr = if (_isPlayer) then { format ["Player (UID: %1)", _uid] } else { "AI" };
 private _netIdStr = if (_netId isNotEqualTo "") then { format [" | NetID: %1", _netId] } else { "" };
-(_group controlsGroupCtrl IDC_TABLET_RECORD_SUBTITLE) ctrlSetText (format ["ID: %1 | %2 (%3)%4", _id, _roleStr, _entityStr, _netIdStr]);
+private _prisonStatus = if (_isImprisoned) then {format [" | %1", LLSTRING(Prison_Status)]} else {""};
+(_group controlsGroupCtrl IDC_TABLET_RECORD_SUBTITLE) ctrlSetText (format ["ID: %1 | %2 (%3)%4%5", _id, _roleStr, _entityStr, _netIdStr, _prisonStatus]);
 
 // Wanted Status Banner
 private _ctrlBadge = _group controlsGroupCtrl IDC_TABLET_RECORD_WANTED_BADGE;

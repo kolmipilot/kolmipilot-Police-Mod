@@ -30,4 +30,13 @@ PREP_RECOMPILE_END;
     }
 ] call CBA_fnc_addSetting;
 
+[
+    QGVAR(deleteRecordAfterPrison),
+    "CHECKBOX",
+    [LLSTRING(Setting_DeleteRecordAfterPrison), LLSTRING(Setting_DeleteRecordAfterPrison_Tooltip)],
+    [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
+    false,
+    2
+] call CBA_fnc_addSetting;
+
 ADDON = true;

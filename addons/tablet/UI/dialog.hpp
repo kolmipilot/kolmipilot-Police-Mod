@@ -441,6 +441,19 @@ class GVAR(dialog) {
                     colorBackground[] = {0.18, 0.22, 0.28, 1};
                     onButtonClick = QUOTE(call FUNC(refreshCurrentRecord));
                 };
+
+                class BtnSendPrison: GVAR(RscButton) {
+                    idc = IDC_TABLET_BTN_SEND_PRISON;
+                    x = QUOTE(0.334 * safezoneW);
+                    y = QUOTE(0.586 * safezoneH);
+                    w = QUOTE(0.145 * safezoneW);
+                    h = QUOTE(0.034 * safezoneH);
+                    text = CSTRING(Btn_SendPrison);
+                    font = "RobotoCondensedBold";
+                    colorBackground[] = {0.55, 0.22, 0.16, 1};
+                    colorBackgroundActive[] = {0.72, 0.28, 0.18, 1};
+                    onButtonClick = QUOTE(call FUNC(openPrisonModal));
+                };
             };
         };
 
@@ -1111,6 +1124,77 @@ class GVAR(dialog) {
                     text = CSTRING(Btn_Cancel);
                     onButtonClick = QUOTE(call FUNC(closeDispatchCreateModal));
                 };
+            };
+        };
+        class ModalPrisonBg: GVAR(RscText) {
+                idc = IDC_TABLET_MODAL_PRISON_BG;
+                x = TABLET_X;
+                y = TABLET_Y;
+                w = TABLET_W;
+                h = TABLET_H;
+                colorBackground[] = {0, 0, 0, 0.7};
+            };
+            class ModalPrisonGroup: GVAR(RscControlsGroup) {
+                idc = IDC_TABLET_MODAL_PRISON_GROUP;
+                x = QUOTE(safezoneX + (safezoneW - 0.48 * safezoneW) / 2);
+                y = QUOTE(safezoneY + (safezoneH - 0.58 * safezoneH) / 2);
+                w = QUOTE(0.48 * safezoneW);
+                h = QUOTE(0.58 * safezoneH);
+                class Controls {
+                    class CardBg: GVAR(RscText) {
+                        idc = -1;
+                        x = 0;
+                        y = 0;
+                        w = QUOTE(0.48 * safezoneW);
+                        h = QUOTE(0.58 * safezoneH);
+                        colorBackground[] = {0.09, 0.12, 0.16, 0.99};
+                    };
+                    class Title: GVAR(RscText) {
+                        idc = IDC_TABLET_MODAL_PRISON_TITLE;
+                        x = 0;
+                        y = 0;
+                        w = QUOTE(0.48 * safezoneW);
+                        h = QUOTE(0.042 * safezoneH);
+                        text = CSTRING(Prison_ConfirmTitle);
+                        font = "RobotoCondensedBold";
+                        colorBackground[] = {0.52, 0.18, 0.14, 1};
+                    };
+                    class Question: GVAR(RscText) {
+                        idc = IDC_TABLET_MODAL_PRISON_QUESTION;
+                        x = QUOTE(0.018 * safezoneW);
+                        y = QUOTE(0.058 * safezoneH);
+                        w = QUOTE(0.444 * safezoneW);
+                        h = QUOTE(0.052 * safezoneH);
+                        text = "";
+                        SizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.95)";
+                    };
+                    class Charges: GVAR(RscListBox) {
+                        idc = IDC_TABLET_MODAL_PRISON_CHARGES;
+                        x = QUOTE(0.018 * safezoneW);
+                        y = QUOTE(0.120 * safezoneH);
+                        w = QUOTE(0.444 * safezoneW);
+                        h = QUOTE(0.360 * safezoneH);
+                    };
+                    class Confirm: GVAR(RscButton) {
+                        idc = IDC_TABLET_MODAL_PRISON_CONFIRM;
+                        x = QUOTE(0.018 * safezoneW);
+                        y = QUOTE(0.510 * safezoneH);
+                        w = QUOTE(0.214 * safezoneW);
+                        h = QUOTE(0.040 * safezoneH);
+                        text = CSTRING(Prison_Confirm);
+                        font = "RobotoCondensedBold";
+                        colorBackground[] = {0.55, 0.22, 0.16, 1};
+                        onButtonClick = QUOTE(call FUNC(submitPrisonModal));
+                    };
+                    class Cancel: GVAR(RscButton) {
+                        idc = IDC_TABLET_MODAL_PRISON_CANCEL;
+                        x = QUOTE(0.248 * safezoneW);
+                        y = QUOTE(0.510 * safezoneH);
+                        w = QUOTE(0.214 * safezoneW);
+                        h = QUOTE(0.040 * safezoneH);
+                        text = CSTRING(Btn_Cancel);
+                        onButtonClick = QUOTE(call FUNC(closePrisonModal));
+                    };
             };
         };
     };

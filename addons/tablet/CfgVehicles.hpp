@@ -295,4 +295,40 @@ class CfgVehicles {
             sync[] = {"EmptyDetector"};
         };
     };
+
+    class GVAR(modulePrisonArea): Module_F {
+        scope = 2;
+        scopeCurator = 0;
+        displayName = CSTRING(Module_PrisonArea);
+        category = "kolmip";
+        function = QFUNC(modulePrisonArea);
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        is3DEN = 1;
+        class Arguments {
+            class Width {
+                displayName = CSTRING(Module_PrisonWidth);
+                description = CSTRING(Module_PrisonWidth_Description);
+                typeName = "NUMBER";
+                defaultValue = 3;
+            };
+            class Depth {
+                displayName = CSTRING(Module_PrisonDepth);
+                description = CSTRING(Module_PrisonDepth_Description);
+                typeName = "NUMBER";
+                defaultValue = 3;
+            };
+            class Height {
+                displayName = CSTRING(Module_PrisonHeight);
+                description = CSTRING(Module_PrisonHeight_Description);
+                typeName = "NUMBER";
+                defaultValue = 2;
+            };
+        };
+        class ModuleDescription: ModuleDescription {
+            description = CSTRING(Module_PrisonArea_Description);
+            sync[] = {};
+        };
+    };
 };

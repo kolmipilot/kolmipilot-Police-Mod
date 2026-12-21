@@ -26,7 +26,8 @@ class CfgPatches {
             QGVAR(moduleConfigurePerson),
             QGVAR(moduleZeusConfigurePerson),
             QGVAR(moduleZeusRegisterVehicle),
-            QGVAR(moduleCreateDispatchIncident)
+            QGVAR(moduleCreateDispatchIncident),
+            QGVAR(modulePrisonArea)
         };
         weapons[] = {
             QGVAR(policeTablet)

@@ -36,6 +36,8 @@ GVAR(isSaving) = false;
 GVAR(dispatchIncidents) = [];
 GVAR(dispatchRoster) = [];
 GVAR(selectedDispatchIncident) = "";
+GVAR(prisonTargetRecordId) = "";
+GVAR(isSendingPrison) = false;
 
 // Set officer info in header
 private _officerName = name player;
@@ -54,6 +56,8 @@ private _officerText = if (_officerRank isNotEqualTo "") then {
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_BG) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_GROUP) ctrlShow false;
+(_display displayCtrl IDC_TABLET_MODAL_PRISON_BG) ctrlShow false;
+(_display displayCtrl IDC_TABLET_MODAL_PRISON_GROUP) ctrlShow false;
 
 // Hide Vehicles Tab group until selected.
 (_display displayCtrl IDC_TABLET_VEHICLES_GROUP) ctrlShow false;
