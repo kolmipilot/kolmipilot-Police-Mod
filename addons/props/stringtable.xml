@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="Props">
+        <Key ID="STR_KOLMIP_Props_Description">
+            <English>Roleplay prop</English>
+            <Polish>Rekwizyt RP</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_BagPowder">
+            <English>Bag of white powder</English>
+            <Polish>Woreczek z białym proszkiem</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_BagWeed">
+            <English>Bag of dried herbs</English>
+            <Polish>Woreczek z suszem</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_Brick1">
+            <English>White-wrapped brick</English>
+            <Polish>Kostka w białej folii</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_Brick3">
+            <English>Brick bundle x3</English>
+            <Polish>Paczka kostek x3</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_Roll1">
+            <English>Roll of banknotes</English>
+            <Polish>Rulonik banknotów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_Roll3">
+            <English>Rolls of banknotes x3</English>
+            <Polish>Ruloniki banknotów x3</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Props_Display_Roll6">
+            <English>Rolls of banknotes x6</English>
+            <Polish>Ruloniki banknotów x6</Polish>
+        </Key>
+    </Package>
+</Project>

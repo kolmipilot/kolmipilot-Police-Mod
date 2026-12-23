@@ -45,7 +45,13 @@ if (_name isEqualTo "") then {
     _name = _record getOrDefault ["fullName", ""];
 };
 if (_name isEqualTo "") then {
+    _name = _target getVariable [QEGVAR(database,cachedIdentityName), ""];
+};
+if (_name isEqualTo "" && {alive _target}) then {
     _name = name _target;
+};
+if (_name isEqualTo "") exitWith {
+    [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_NoPersonRecord)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
 };
 
 switch (_interaction) do {

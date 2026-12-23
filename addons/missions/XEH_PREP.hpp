@@ -1,0 +1,17 @@
+PREP(cleanupMissionServer);
+PREP(findSafeFootPosServer);
+PREP(findSafeVehiclePosServer);
+PREP(getClassPoolsServer);
+PREP(getFreeSpawnPointsServer);
+PREP(getOnlinePoliceServer);
+PREP(initServer);
+PREP(log);
+PREP(moduleMissionSpawnPoint);
+PREP(registerDefaultMissionServer);
+PREP(registerMissionServer);
+PREP(schedulerTickServer);
+PREP(selectMissionDefServer);
+PREP(selectSpawnPointServer);
+PREP(spawnMissionServer);
+PREP(startSchedulerServer);
+PREP(stopSchedulerServer);

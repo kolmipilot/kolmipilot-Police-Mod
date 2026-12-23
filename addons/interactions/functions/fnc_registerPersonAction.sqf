@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Description: Creates and registers a standard police ACE action for an AI person.
+ * Description: Registers a police ACE action for a person.
  *
  * Arguments:
  * 0: Action name <STRING>
@@ -27,13 +27,33 @@ private _action = [
     "",
     {
         params ["_target", "_player", "_params"];
-        [_target, _params select 0] call FUNC(interactWithPerson);
+        private _interaction = _params select 0;
+        if (
+            _interaction in ["id", "license"]
+            && {[_player, _target] call FUNC(canRadioCheck)}
+        ) then {
+            private _requests = (_player getVariable [QGVAR(requestedDocuments), []]) select {
+                !isNull (_x select 0)
+            };
+            _requests pushBackUnique [_target, _interaction];
+            _player setVariable [QGVAR(requestedDocuments), _requests];
+        };
+        [_target, _interaction] call FUNC(interactWithPerson);
     },
     {
-        params ["_target", "_player"];
+        params ["_target", "_player", "_params"];
+        private _interaction = _params select 0;
+        private _incapacitated = !alive _target
+            || {lifeState _target isEqualTo "INCAPACITATED"}
+            || {_target getVariable ["ace_isUnconscious", false]};
         (_target isKindOf "CAManBase")
-            && {!isPlayer _target}
+            && {!(_target isKindOf "Animal")}
             && _target isNotEqualTo _player
+            && {if (_interaction isEqualTo "id") then {
+                !isPlayer _target || {_incapacitated}
+            } else {
+                !isPlayer _target && {!_incapacitated}
+            }}
             && {[_player] call FUNC(canUsePoliceActions)}
     },
     {},

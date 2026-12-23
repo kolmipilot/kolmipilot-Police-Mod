@@ -7,6 +7,15 @@ PREP_RECOMPILE_START;
 PREP_RECOMPILE_END;
 
 [
+    QGVAR(enableRadioCheck),
+    "CHECKBOX",
+    [LLSTRING(Setting_RadioCheck), LLSTRING(Setting_RadioCheck_Tooltip)],
+    [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
+    true,
+    1
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(maxStopDistanceOnFoot),
     "SLIDER",
     [LLSTRING(Setting_MaxStopDistanceOnFoot), LLSTRING(Setting_MaxStopDistanceOnFoot_Tooltip)],

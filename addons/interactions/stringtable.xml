@@ -156,6 +156,58 @@
             <English>Valid</English>
             <Polish>Ważne</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_CheckId">
+            <English>Radio: check ID</English>
+            <Polish>Radio: sprawdź ID</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_CheckLicense">
+            <English>Radio: check driving license</English>
+            <Polish>Radio: sprawdź prawo jazdy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_CheckVehicle">
+            <English>Radio: check vehicle</English>
+            <Polish>Radio: sprawdź pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_LookupFailed">
+            <English>Vehicle lookup failed.</English>
+            <Polish>Nie udało się sprawdzić pojazdu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_No">
+            <English>No</English>
+            <Polish>Nie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Owner">
+            <English>Owner</English>
+            <Polish>Właściciel</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Plate">
+            <English>Plate</English>
+            <Polish>Tablica</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Reason">
+            <English>Reason</English>
+            <Polish>Powód</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_RequestId">
+            <English>Show me your ID</English>
+            <Polish>Pokaż mi ID</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_RequestLicense">
+            <English>Show me your driving license</English>
+            <Polish>Pokaż mi prawo jazdy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Title">
+            <English>Radio response</English>
+            <Polish>Odpowiedź przez radio</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Wanted">
+            <English>Wanted</English>
+            <Polish>Poszukiwany</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Radio_Yes">
+            <English>Yes</English>
+            <Polish>Tak</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Interactions_Setting_HideWeaponOnDismount">
             <English>Hide Weapon on Dismount</English>
         </Key>
@@ -177,6 +229,14 @@
         <Key ID="STR_KOLMIP_Interactions_Setting_MaxStopDistanceOnFoot_Tooltip">
             <English>Maximum distance in meters for the takedown action when the officer is on foot.</English>
             <Polish>Maksymalna odległość w metrach dla zatrzymania, gdy policjant jest pieszo.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Setting_RadioCheck">
+            <English>Enable radio checks</English>
+            <Polish>Włącz sprawdzanie przez radio</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Interactions_Setting_RadioCheck_Tooltip">
+            <English>Show radio checks for civilian documents and vehicles to police players.</English>
+            <Polish>Wyświetla graczom-policjantom sprawdzanie dokumentów cywilów AI i pojazdów przez radio.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Vehicle_Status">
             <English>Status</English>

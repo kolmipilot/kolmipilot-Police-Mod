@@ -21,14 +21,15 @@ if (hasInterface) then {
     }] call CBA_fnc_addEventHandler;
 
     call FUNC(registerPlayerDocumentActions);
+    call FUNC(registerRadioActions);
 
     [QGVAR(purposeResponse), {
         params ["_target", ["_purpose", "unclear", [""]]];
         [_target, "purpose", createHashMap, _purpose] call FUNC(showEncounterPerson);
     }] call CBA_fnc_addEventHandler;
 
-    [QGVAR(personIdAction), LLSTRING(Action_CheckId), "id"] call FUNC(registerPersonAction);
-    [QGVAR(personLicenseAction), LLSTRING(Action_CheckLicense), "license"] call FUNC(registerPersonAction);
+    [QGVAR(personIdAction), LLSTRING(Radio_RequestId), "id"] call FUNC(registerPersonAction);
+    [QGVAR(personLicenseAction), LLSTRING(Radio_RequestLicense), "license"] call FUNC(registerPersonAction);
     [QGVAR(personPurposeAction), LLSTRING(Action_AskPurpose), "purpose"] call FUNC(registerPersonAction);
 
     private _personArrestAction = [

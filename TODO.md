@@ -241,27 +241,27 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 ### 1. Architecture and New `missions` Addon (`kolmip_missions`)
 
-- [ ] Create the `addons/missions` addon skeleton following project conventions (`$PBOPREFIX$`, `script_component.hpp`, `CfgEventHandlers.hpp`, `CfgVehicles.hpp`, `config.cpp`, `XEH_PREP.hpp`, `XEH_preInit.sqf`, `XEH_postInit.sqf`, `XEH_preStart.sqf`, `stringtable.xml`).
-- [ ] Configure `CfgPatches` dependencies: `kolmip_main`, `kolmip_common`, `kolmip_database`, `kolmip_tablet` (with optional integration for behaviors and `dangerLevel` from `kolmip_interactions`).
-- [ ] Design server-side registries and active mission lifecycle (`GVAR(spawnPoints)`, `GVAR(customTemplates)`, `GVAR(defaultMissionDefs)`, `GVAR(activeMissions)`) — fully server-authoritative without scanning the whole map.
-- [ ] Add a lightweight server-side scheduler (CBA PFH running on an interval, e.g., every few/several seconds) checking the active mission limit, spawn cooldown, online police availability, and free spawn points.
+- [x] Create the `addons/missions` addon skeleton following project conventions (`$PBOPREFIX$`, `script_component.hpp`, `CfgEventHandlers.hpp`, `CfgVehicles.hpp`, `config.cpp`, `XEH_PREP.hpp`, `XEH_preInit.sqf`, `XEH_postInit.sqf`, `XEH_preStart.sqf`, `stringtable.xml`).
+- [x] Configure `CfgPatches` dependencies: `kolmip_main`, `kolmip_common`, `kolmip_database`, `kolmip_tablet` (with optional integration for behaviors and `dangerLevel` from `kolmip_interactions`).
+- [x] Design server-side registries and active mission lifecycle (`GVAR(spawnPoints)`, `GVAR(customTemplates)`, `GVAR(defaultMissionDefs)`, `GVAR(activeMissions)`) — fully server-authoritative without scanning the whole map.
+- [x] Add a lightweight server-side scheduler (CBA PFH running on an interval, e.g., every few/several seconds) checking the active mission limit, spawn cooldown, online police availability, and free spawn points.
 
 ### 2. Nearest Patrol Lookup Function (`addons/common`)
 
-- [ ] Add public function `kolmip_common_fnc_findNearestPatrol` (`addons/common/functions/fnc_findNearestPatrol.sqf` + entry in `addons/common/XEH_PREP.hpp`).
-- [ ] Iterate over the server-side `GVAR(policeUnits)` list (`missionNamespace getVariable [QGVAR(policeUnits), []]`) instead of `nearestObjects`, comparing distances with `distanceSqr`.
-- [ ] Support optional filter arguments:
+- [x] Add public function `kolmip_common_fnc_findNearestPatrol` (`addons/common/functions/fnc_findNearestPatrol.sqf` + entry in `addons/common/XEH_PREP.hpp`).
+- [x] Iterate over the server-side `GVAR(policeUnits)` list (`missionNamespace getVariable [QGVAR(policeUnits), []]`) instead of `nearestObjects`, comparing distances with `distanceSqr`.
+- [x] Support optional filter arguments:
   - target position (`_pos`),
   - maximum radius (e.g., `-1` / `0` = unlimited),
   - players only (`_playersOnly`, default `true` for dispatch),
   - excluded units (e.g., officers already assigned to an active incident or off-patrol),
   - option to return either the single closest unit or a sorted list of candidates.
-- [ ] Skip `isNull` and `!alive` entries (optionally pruning stale entries from `policeUnits` or filtering safely).
-- [ ] Return `objNull` (or `[]` in list mode) when no eligible police officer is found.
+- [x] Skip `isNull` and `!alive` entries (optionally pruning stale entries from `policeUnits` or filtering safely).
+- [x] Return `objNull` (or `[]` in list mode) when no eligible police officer is found.
 
 ### 3. Location Categories and Spawn Point Module (`moduleMissionSpawnPoint`)
 
-- [ ] Define a shared, fixed list of location categories (enum/tags reused by spawn points, default missions, and custom missions):
+- [x] Define a shared, fixed list of location categories (enum/tags reused by spawn points, default missions, and custom missions):
   - `residential`,
   - `slums`,
   - `luxury`,
@@ -270,32 +270,50 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
   - `port`,
   - `industrial`,
   - `road` (road / street — for traffic incidents and pursuits).
-- [ ] Add 3DEN module `moduleMissionSpawnPoint` under the `kolmip` category:
+- [x] Add 3DEN module `moduleMissionSpawnPoint` under the `kolmip` category:
   - multi-select category checkboxes (if none are checked, treat as no match or provide an explicit `AnyLocation` option),
   - optional `RequiresRoad` flag / nearby road check (`nearRoads`) so vehicle incidents do not spawn inside courtyards,
   - use module azimuth (`getDir`) as the base direction for rotating custom mission scenes,
   - optional position jitter radius around the module (for simple default missions),
   - per-point cooldown so the same location does not receive back-to-back incidents,
   - optional district name/description for insertion into the Dispatch report text.
-- [ ] When picking a spawn point, exclude points that:
+- [x] When picking a spawn point, exclude points that:
   - do not match the selected mission's categories,
   - are currently occupied by an active mission,
   - are on cooldown,
   - are closer to any player than `MinPlayerSpawnDistance`.
-- [ ] If no matching spawn point is available, skip the attempt safely (log in debug mode) without infinite loops or errors.
+- [x] If no matching spawn point is available, skip the attempt safely (log in debug mode) without infinite loops or errors.
 
 ### 4. Default Missions (Simple, 1–2 Units / 1 Vehicle)
 
-- [ ] Define a shared data structure for default missions: `id`, `categories`, `requiresRoad`, `weight`, `title` (stringtable), `description` (stringtable), `spawnFn`, `cleanupFn`, `autoDispatch` (whether to emit a Dispatch report immediately).
-- [ ] Provide default class pools (vanilla Arma 3 fallback) with the option to override or extend for modded setups (e.g., custom civilian/vehicle classes via module/CBA or optional template reuse from `civilianspawner`).
+- [x] Define a shared data structure for default missions: `id`, `categories`, `requiresRoad`, `weight`, `title` (stringtable), `description` (stringtable), `spawnFn`, `cleanupFn`, `autoDispatch` (whether to emit a Dispatch report immediately).
+- [x] Provide default class pools (vanilla Arma 3 fallback) with the option to override or extend for modded setups (e.g., custom civilian/vehicle classes via module/CBA or optional template reuse from `civilianspawner`).
 - [ ] Implement the initial set of simple interventions:
   - [ ] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+    - Loadouts / Unit classes: `C_man_1, C_man_p_beggar_F, C_Man_casual_9_F, C_Man_casual_5_v2_F, C_man_polo_4_F, C_man_p_fugitive_F` default loadout, based on charges register dangerous level from 2-6, maybay add some other wanted reasons than those type below, like rape, murder, shooting, assault battery, then register them i think 6-8 mayabye 10 for some.
+    - Vehicle classes: `"C_Hatchback_01_F", "C_Hatchback_01_sport_F", "C_Offroad_01_F", "C_SUV_01_F", "C_Van_02_transport_F"`
+    - Prompt / what it should look like: `just one random car, with one driver, registered as wanted to database, both wanted river and car, lets say Failure to appear in court, unpaid traffic tickets, skipping jury duty, minor probation violations, unpaid child support, contempt of court, petty theft, disturbing the peace, public intoxication, trespassing. if possile use stringtables so english and polish translations. car should stay still on road shoulder or drive cycle.`
   - [ ] **Reckless driving (`reckless_driving`)** — categories: `road` (or any with a nearby road); 1 vehicle + 1 driver; fast, aggressive road waypoint loop (`CARELESS` / `FULL` with stuck/destruction handling); elevated `dangerLevel` profile.
+    - Loadouts / Unit classes: `same classes as upper, register some as deangerous level 2,3 some i max max 6 `
+    - Vehicle classes: `"C_Hatchback_01_sport_F", "C_SUV_01_F", if ivoery is loaded then also add "ivory_supra", "ivory_rs4", "ivory_e36", "ivory_m3", "ivory_challenger", "ivory_charger", "ivory_lfa", "ivory_evox", "ivory_r34", "ivory_wrx"`
+    - Prompt / what it should look like: `fast driving vehicles in large cycles.`
   - [ ] **Drug dealing (`drug_dealing`)** — categories: `slums`, `port`, `industrial`, `residential`; 2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped.
+    - Loadouts / Unit classes: `same classes as above, add backpack B_Messenger_Black_F with random amount of 'kolmip_props_bag_weed, kolmip_props_bag_powder, kolmip_props_brick_3, kolmip_props_roll_1, kolmip_props_roll_3, kolmip_props_roll_6, kolmip_props_brick_1' remember that they are small mans so dont give them all columbian export`
+    - Vehicle classes: `chose from vehciels fom above`
+    - Prompt / what it should look like: `2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped`
   - [ ] **Disturbance / argument (`disturbance`)** — categories: `public_institution`, `residential`, `airport`, `port`; 1–2 units at a safe foot position; simple encounter that may escalate or surrender.
-  - [ ] **Theft / suspicious activity (`theft`)** — categories: `luxury`, `residential`, `airport`, `port`; 1–2 units (optional nearby vehicle); register suspect/vehicle per database rules.
+    - Loadouts / Unit classes: `choose some from above`
+    - Vehicle classes: `no vehicles for now`
+    - Prompt / what it should look like: `two people yelling togethier. add some custom dialog system with ice inteations what happend etc. invnet some scenarios i think 3/4 are fine. `
+  - [ ] **Theft / suspicious activity (`theft`)** — categories: `luxury`, `residential`, `airport`, `port`; 1–2 units (optional nearby vehicle); register suspect/vehicle per database rules DO NOT DO THAT FOR NOW, LEAVE IT AS PENINING.
+    - Loadouts / Unit classes: `<!-- paste here -->`
+    - Vehicle classes: `<!-- paste here -->`
+    - Prompt / what it should look like: `<!-- paste here -->`
   - [ ] **Gang shooting (`gang_shooting`)** — categories: `slums`, `port`, `industrial`; small firefight between 2 sides (1–2 per side for performance and easy placement); independently toggleable in CBA.
-- [ ] Ensure default missions never spawn inside buildings or obstacles (foot units: safe position / `findSafePos` or exact spawn point; vehicles: `nearRoads` + collision/bounding-box check).
+    - Loadouts / Unit classes: `choose random classes from above, change thier sides to opfor/indfor add them pistols and ammo, look for classes from intearactions escape exit with shooting. give them two three mags`
+    - Vehicle classes: `choose some from above, maybe add ivory_challenger`
+    - Prompt / what it should look like: `opfor and indfor fighting, disable damage and AI PATH, enable when polcie show up in 20/50M? `
+- [x] Ensure default missions never spawn inside buildings or obstacles (foot units: safe position / `findSafePos` or exact spawn point; vehicles: `nearRoads` + collision/bounding-box check).
 
 ### 5. Custom Missions (`moduleCustomMission`)
 
@@ -355,6 +373,16 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
   - custom missions (loadout, vehicle customization/cargo, crew seating, rotation relative to spawn point, waypoints, `OnSpawnCode`, fresh DB records, template cleanup),
   - auto-dispatch with and without a dispatcher (solo), tablet/marker sync, incident completion, and safe object/group cleanup.
 
+### 9. Dialogue System for Dynamic Missions
+
+> Implementation approach is still undecided. Initial direction: prototype using ACE interactions first, then transition to a custom GUI later, with optional overhead text via CQB Interactions.
+
+- [ ] Design a dialogue system for dynamic missions and encounters so officers can ask contextual questions (e.g., "What are you doing here?", "Why were you arguing?", and other scenario-specific prompts).
+- [ ] Prototype initial dialogue interactions using ACE interactions (fastest path for testing mission flow and responses).
+- [ ] Plan and evaluate a dedicated custom GUI for richer, branching dialogues to replace or extend the ACE-based prototype.
+- [ ] Evaluate displaying NPC replies as overhead text using CQB Interactions (soft dependency) for better immersion.
+- [ ] Support scenario-specific dialogue lines and outcomes integrated with dynamic mission types (e.g., `disturbance`, `drug_dealing`, `theft`) and custom missions.
+
 ---
 
 ## Phase 11 - Add crowd spawning modules
@@ -369,6 +397,17 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 ## Phase 12 - Write documenatation
 
 ## Phase 13 - Create MAP
+
+## Phase 14 - Roleplay Items and 3D Models
+
+- [ ] Prepare and integrate custom 3D models and assets (user-provided `.p3d`, textures, `.rvmat`) for roleplay items and props.
+- [ ] Add contraband and economy items, including:
+  - [ ] Drug baggies and other contraband items.
+  - [ ] Cash / money stacks.
+  - [ ] Additional roleplay and evidence items (e.g., illegal goods, props for encounters and crime scenes).
+- [ ] Configure inventory items (`CfgWeapons`) and placeable/ground world objects (`CfgVehicles`) so items can appear in inventories, vehicles, and mission scenes.
+- [ ] Add English and Polish localizations in `stringtable.xml` using standard `STR_KOLMIP_{Component}_{Key}` IDs.
+- [ ] Plan optional integration with dynamic missions (e.g., `drug_dealing`, `theft`), civilian inventories, and police evidence workflows.
 
 TODO phases 3, 4, and 6 split the database/tablet, vehicle-registration, and interaction work described in Specification Phase 3. TODO phase 5 covers the Eden/Zeus configuration described in Specification Phase 4; the vehicle-specific registration module is planned in phase 4 so manual registration can precede dynamic encounters.
 

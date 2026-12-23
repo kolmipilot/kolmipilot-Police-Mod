@@ -50,6 +50,8 @@ GVAR(tables) = createHashMap;
     params [["_player", objNull, [objNull]], ["_uid", "", [""]], ["_name", "", [""]]];
     if (isNull _player || _uid isEqualTo "") exitWith {};
 
+    _player setVariable [QGVAR(cachedIdentityName), _name, true];
+    _player setVariable [QGVAR(cachedIdentityUid), _uid, true];
     private _personId = _player getVariable [QGVAR(personId), ""];
     if (_personId isNotEqualTo "") then {
         private _person = ["persons", _personId] call FUNC(getRecordServer);

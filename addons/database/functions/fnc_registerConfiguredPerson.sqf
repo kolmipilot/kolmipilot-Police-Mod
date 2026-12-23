@@ -21,6 +21,7 @@ params [
 ];
 if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {!(_status in [0, 1, 2, 3, 4])}) exitWith { false };
 
+[_unit] call FUNC(cacheUnitIdentity);
 private _personId = _unit getVariable [QGVAR(personId), ""];
 if (_personId isEqualTo "") then {
     private _uid = if (isPlayer _unit) then { getPlayerUID _unit } else { "" };

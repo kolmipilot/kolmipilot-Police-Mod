@@ -23,19 +23,27 @@ params [
 
 if (isNull _unit) exitWith { createHashMap };
 
-private _fullName = name _unit;
+private _fullName = if (alive _unit) then {
+    name _unit
+} else {
+    _unit getVariable [QGVAR(cachedIdentityName), ""]
+};
 private _parts = _fullName splitString " ";
 private _firstName = if (_parts isNotEqualTo []) then { _parts select 0 } else { _fullName };
 private _lastName = if (count _parts > 1) then { (_parts select [1, count _parts]) joinString " " } else { "" };
 
-private _isPlayer = isPlayer _unit;
-private _uid = if (_isPlayer) then { getPlayerUID _unit } else { "" };
+private _uid = if (isPlayer _unit && {alive _unit}) then {
+    getPlayerUID _unit
+} else {
+    _unit getVariable [QGVAR(cachedIdentityUid), ""]
+};
+private _isPlayer = isPlayer _unit || {_uid isNotEqualTo ""};
 
 private _existingId = _unit getVariable [QGVAR(personId), ""];
 private _id = if (_existingId isNotEqualTo "") then {
     _existingId
 } else {
-    if (_isPlayer) then {
+    if (_uid isNotEqualTo "") then {
         format ["P_UID_%1", _uid]
     } else {
         format ["P_AI_%1_%2", round (diag_tickTime * 10), round (random 99999)]

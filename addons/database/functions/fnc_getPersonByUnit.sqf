@@ -34,6 +34,15 @@ if (isNull _unit) exitWith {
 };
 
 private _personId = _unit getVariable [QGVAR(personId), ""];
+if (_personId isEqualTo "") then {
+    private _uid = _unit getVariable [QGVAR(cachedIdentityUid), ""];
+    if (_uid isEqualTo "" && {isPlayer _unit} && {alive _unit}) then {
+        _uid = getPlayerUID _unit;
+    };
+    if (_uid isNotEqualTo "") then {
+        _personId = format ["P_UID_%1", _uid];
+    };
+};
 if (_personId isEqualTo "") exitWith {
     if (_callback isNotEqualTo {}) then {
         [createHashMap, _customArgs, false] call _callback;

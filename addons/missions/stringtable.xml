@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="Missions">
+        <Key ID="STR_KOLMIP_Missions_Arg_AnyLocation_Description">
+            <English>Allow this spawn point to match any mission category. If disabled and no category below is checked, this point will never match a mission.</English>
+            <Polish>Pozwala temu punktowi spawnu pasować do dowolnej kategorii misji. Jeśli opcja jest wyłączona i nie zaznaczono żadnej kategorii poniżej, punkt nigdy nie zostanie wybrany.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_AnyLocation_DisplayName">
+            <English>Any location category</English>
+            <Polish>Dowolna kategoria lokalizacji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Category_Description">
+            <English>Include this location category when matching dynamic and custom missions to this spawn point.</English>
+            <Polish>Uwzględnij tę kategorię lokalizacji podczas dopasowywania dynamicznych i własnych misji do tego punktu spawnu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Cooldown_Description">
+            <English>Cooldown time in seconds before this spawn point can be reused after a mission ends.</English>
+            <Polish>Czas odnowienia w sekundach zanim ten punkt spawnu będzie mógł zostać ponownie użyty po zakończeniu misji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Cooldown_DisplayName">
+            <English>Point cooldown (s)</English>
+            <Polish>Cooldown punktu (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DistrictName_Description">
+            <English>Optional district or landmark name inserted into generated Dispatch reports.</English>
+            <Polish>Opcjonalna nazwa dzielnicy lub punktu orientacyjnego używana w generowanych zgłoszeniach dyspozytorni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DistrictName_DisplayName">
+            <English>District / location name</English>
+            <Polish>Nazwa dzielnicy / lokalizacji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_JitterRadius_Description">
+            <English>Optional random position offset radius in meters around the module for simple default missions (0 = exact position).</English>
+            <Polish>Opcjonalny promień losowego przesunięcia pozycji w metrach wokół modułu dla prostych misji domyślnych (0 = dokładna pozycja).</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_JitterRadius_DisplayName">
+            <English>Position jitter radius (m)</English>
+            <Polish>Promień przesunięcia pozycji (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_RequiresRoad_Description">
+            <English>Verify that a road segment exists near this module so vehicle incidents do not spawn inside courtyards or obstacles.</English>
+            <Polish>Sprawdź, czy w pobliżu tego modułu znajduje się droga, aby zdarzenia drogowe nie spawnowały się na podwórkach lub w przeszkodach.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_RequiresRoad_DisplayName">
+            <English>Requires nearby road</English>
+            <Polish>Wymaga drogi w pobliżu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Airport">
+            <English>Category: Airport</English>
+            <Polish>Kategoria: Lotnisko</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Industrial">
+            <English>Category: Industrial</English>
+            <Polish>Kategoria: Przemysłowa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Luxury">
+            <English>Category: Luxury</English>
+            <Polish>Kategoria: Luksusowa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Port">
+            <English>Category: Port</English>
+            <Polish>Kategoria: Port</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_PublicInstitution">
+            <English>Category: Public institution</English>
+            <Polish>Kategoria: Instytucja publiczna</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Residential">
+            <English>Category: Residential</English>
+            <Polish>Kategoria: Mieszkalna</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Road">
+            <English>Category: Road</English>
+            <Polish>Kategoria: Droga</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Cat_Slums">
+            <English>Category: Slums</English>
+            <Polish>Kategoria: Slumsy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Component_Name">
+            <English>Dynamic Missions</English>
+            <Polish>Dynamiczne misje</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_SpawnPoint_Description">
+            <English>Registers this location as a spawn point for dynamic and custom police missions. Module direction is used to rotate custom mission scenes.</English>
+            <Polish>Rejestruje tę lokalizację jako punkt spawnu dla dynamicznych i własnych misji policyjnych. Kierunek modułu służy do obracania scen własnych misji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_SpawnPoint_DisplayName">
+            <English>Mission Spawn Point</English>
+            <Polish>Punkt spawnu misji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_Debug">
+            <English>Enable Missions Debug Logging</English>
+            <Polish>Włącz logowanie debugowania misji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_Debug_Tooltip">
+            <English>Outputs mission scheduler, spawn attempt, and cleanup events to the RPT log</English>
+            <Polish>Zapisuje zdarzenia harmonogramu, prób generowania i czyszczenia misji do logu RPT</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_Enabled">
+            <English>Enable Dynamic Mission Generator</English>
+            <Polish>Włącz generator dynamicznych misji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_Enabled_Tooltip">
+            <English>Enables or disables the server-side dynamic police mission scheduler</English>
+            <Polish>Włącza lub wyłącza serwerowy harmonogram dynamicznych interwencji policyjnych</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_MaxActive">
+            <English>Max Active Dynamic Missions</English>
+            <Polish>Maksymalna liczba aktywnych misji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_MaxActive_Tooltip">
+            <English>Maximum number of simultaneous active dynamic missions managed by the server</English>
+            <Polish>Maksymalna liczba jednocześnie aktywnych dynamicznych misji zarządzanych przez serwer</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_MinPlayerDistance">
+            <English>Min Spawn Distance From Players (m)</English>
+            <Polish>Minimalny dystans spawnu od graczy (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_MinPlayerDistance_Tooltip">
+            <English>Minimum distance in meters from any alive human player required for a mission spawn point to be eligible</English>
+            <Polish>Minimalna odległość w metrach od dowolnego żywego gracza wymagana, aby punkt spawnu mógł zostać wybrany</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_SpawnInterval">
+            <English>Mission Spawn Interval (s)</English>
+            <Polish>Interwał generowania misji (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_SpawnInterval_Tooltip">
+            <English>Minimum interval in seconds between dynamic mission spawn attempts</English>
+            <Polish>Minimalny odstęp w sekundach pomiędzy próbami wygenerowania dynamicznej misji</Polish>
+        </Key>
+    </Package>
+</Project>
