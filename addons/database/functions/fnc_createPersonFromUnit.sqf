@@ -37,7 +37,7 @@ private _uid = if (isPlayer _unit && {alive _unit}) then {
 } else {
     _unit getVariable [QGVAR(cachedIdentityUid), ""]
 };
-private _isPlayer = isPlayer _unit || {_uid isNotEqualTo ""};
+private _isPlayer = isPlayer _unit || _uid isNotEqualTo "";
 
 private _existingId = _unit getVariable [QGVAR(personId), ""];
 private _id = if (_existingId isNotEqualTo "") then {

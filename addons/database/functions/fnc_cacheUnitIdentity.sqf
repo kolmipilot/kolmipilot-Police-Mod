@@ -16,7 +16,7 @@ params [["_unit", objNull, [objNull]]];
 if (!isServer || {isNull _unit} || {!alive _unit} || {_unit isKindOf "Animal"}) exitWith {};
 
 private _identityName = name _unit;
-if (_identityName isNotEqualTo "" && {_identityName isNotEqualTo "Error: No unit"}) then {
+if (_identityName isNotEqualTo "" && _identityName isNotEqualTo "Error: No unit") then {
     _unit setVariable [QGVAR(cachedIdentityName), _identityName, true];
 };
 if (isPlayer _unit) then {

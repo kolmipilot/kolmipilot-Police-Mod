@@ -50,7 +50,7 @@ private _action = [
             && {!(_target isKindOf "Animal")}
             && _target isNotEqualTo _player
             && {if (_interaction isEqualTo "id") then {
-                !isPlayer _target || {_incapacitated}
+                !isPlayer _target || _incapacitated
             } else {
                 !isPlayer _target && {!_incapacitated}
             }}

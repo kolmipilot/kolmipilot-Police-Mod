@@ -35,7 +35,7 @@ if (count _record == 0) then {
         _text = _text + format ["<br/>%1: %2", LLSTRING(Radio_Owner), _owner];
     };
     private _reason = _record getOrDefault ["wantedReason", ""];
-    if (_wanted && {_reason isNotEqualTo ""}) then {
+    if (_wanted && _reason isNotEqualTo "") then {
         _text = _text + format ["<br/>%1: %2", LLSTRING(Radio_Reason), _reason];
     };
 };

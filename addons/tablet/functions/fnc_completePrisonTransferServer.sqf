@@ -10,7 +10,7 @@ params [
     ["_ticketId", "", [""]],
     ["_transferSucceeded", false, [false]]
 ];
-if (!isServer || {_ticketId isEqualTo ""}) exitWith {};
+if (!isServer || _ticketId isEqualTo "") exitWith {};
 
 private _pending = missionNamespace getVariable [QGVAR(prisonPending), createHashMap];
 private _request = _pending getOrDefault [_ticketId, createHashMap];

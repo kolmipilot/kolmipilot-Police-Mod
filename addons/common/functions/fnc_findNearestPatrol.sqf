@@ -72,12 +72,12 @@ private _candidates = [];
     if (_x in _excludedUnits) then { continue };
 
     private _distSqr = _x distanceSqr _targetPos;
-    if (_maxRadiusSqr > 0 && {_distSqr > _maxRadiusSqr}) then { continue };
+    if (_maxRadiusSqr > 0 && _distSqr > _maxRadiusSqr) then { continue };
 
     if (_returnAll) then {
         _candidates pushBack [_distSqr, _x];
     } else {
-        if (_bestDistSqr < 0 || {_distSqr < _bestDistSqr}) then {
+        if (_bestDistSqr < 0 || _distSqr < _bestDistSqr) then {
             _bestDistSqr = _distSqr;
             _nearestUnit = _x;
         };

@@ -14,7 +14,7 @@ params [
 ];
 if (
     !isServer
-    || {_ticketId isEqualTo ""}
+    || _ticketId isEqualTo ""
     || {isNull _target}
     || {owner _target != _senderOwner}
     || {remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}}

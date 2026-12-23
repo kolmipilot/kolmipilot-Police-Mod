@@ -23,7 +23,7 @@ if (isNull _target || {!(_target isKindOf "CAManBase")} || {_target isKindOf "An
 private _incapacitated = !alive _target
     || {lifeState _target isEqualTo "INCAPACITATED"}
     || {_target getVariable ["ace_isUnconscious", false]};
-if (_interaction isNotEqualTo "id" && {isPlayer _target || {_incapacitated}}) exitWith {};
+if (_interaction isNotEqualTo "id" && {isPlayer _target || _incapacitated}) exitWith {};
 if (_interaction isEqualTo "id" && {isPlayer _target && {!_incapacitated}}) exitWith {};
 if !([player] call FUNC(canUsePoliceActions)) exitWith {};
 
@@ -56,7 +56,7 @@ private _registerPerson = {
             [_target, _showResult] call _requestPurpose;
         } else {
             private _cachedName = _target getVariable [QEGVAR(database,cachedIdentityName), ""];
-            if (_interaction isEqualTo "id" && {_showResult} && {_cachedName isNotEqualTo ""}) then {
+            if (_interaction isEqualTo "id" && _showResult && _cachedName isNotEqualTo "") then {
                 [_target, "id", createHashMapFromArray [["fullName", _cachedName]]] call FUNC(showEncounterPerson);
             } else {
                 [_showResult] call _missingCallback;

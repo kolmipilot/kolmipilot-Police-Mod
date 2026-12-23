@@ -39,7 +39,7 @@ private _totalWeight = 0;
     _totalWeight = _totalWeight + _weight;
 } forEach GVAR(defaultMissionDefs);
 
-if (_eligible isEqualTo [] || {_totalWeight <= 0}) exitWith {
+if (_eligible isEqualTo [] || _totalWeight <= 0) exitWith {
     if (missionNamespace getVariable [QGVAR(debug), false]) then {
         ["No eligible default mission definition matches available spawn points"] call FUNC(log);
     };

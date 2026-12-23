@@ -30,7 +30,7 @@ if (!isServer) exitWith { false };
 params [["_rawDef", createHashMap, [createHashMap]]];
 
 private _id = _rawDef getOrDefault ["id", ""];
-if !(_id isEqualType "" && {_id isNotEqualTo ""}) exitWith {
+if !(_id isEqualType "" && _id isNotEqualTo "") exitWith {
     if (missionNamespace getVariable [QGVAR(debug), false]) then {
         ["Rejected default mission definition: missing or invalid 'id'"] call FUNC(log);
     };

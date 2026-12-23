@@ -25,7 +25,7 @@ if (
     isNull _officer
     || {!isPlayer _officer}
     || {!alive _officer}
-    || {!_localServerRequest && {_senderOwner <= 0}}
+    || {!_localServerRequest && _senderOwner <= 0}
     || {!_localServerRequest && {owner _officer != _senderOwner}}
     || {remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}}
 ) exitWith {
