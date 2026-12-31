@@ -28,11 +28,5 @@ if (!isServer) exitWith { objNull };
 private _spike = createVehicle [QGVAR(spikeStripDeployed), _pos, [], 0, "CAN_COLLIDE"];
 _spike setDir _dir;
 _spike setPosATL _pos;
-/*
-// Align object flat against surface normal (roads, inclined terrain)
-private _normal = surfaceNormal _pos;
-_spike setVectorUp _normal;
-*/
-[_spike] call FUNC(registerSpikeStripServer);
 
 _spike

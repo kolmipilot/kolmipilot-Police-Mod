@@ -27,30 +27,13 @@ params [
     ["_customArgs", []]
 ];
 
-if (_personId isEqualTo "") exitWith {};
-
-[_personId, {
-    params ["_record", "_args", "_found"];
-    _args params ["_wanted", "_wantedReason", "_cb", "_userArgs"];
-
-    if (!_found || {count _record == 0}) exitWith {
-        if (_cb isNotEqualTo {}) then {
-            [[], _userArgs, false] call _cb;
-        };
-    };
-
-    _record set ["isWanted", _wanted];
-    _record set ["wantedReason", _wantedReason];
-
-    // If unit is currently active in the world, update its local variable too
-    private _netId = _record getOrDefault ["netId", ""];
-    if (_netId isNotEqualTo "") then {
-        private _unit = objectFromNetId _netId;
-        if (!isNull _unit) then {
-            _unit setVariable [QGVAR(isWanted), _wanted, true];
-            _unit setVariable [QGVAR(wantedReason), _wantedReason, true];
-        };
-    };
-
-    [_record, _cb, _userArgs] call FUNC(savePerson);
-}, [_isWanted, _reason, _callback, _customArgs]] call FUNC(getPerson);
+[
+    "persons",
+    _personId,
+    createHashMapFromArray [
+        ["isWanted", _isWanted],
+        ["wantedReason", ["", _reason] select _isWanted]
+    ],
+    _callback,
+    _customArgs
+] call FUNC(patchRecord)

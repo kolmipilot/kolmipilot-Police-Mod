@@ -5,9 +5,11 @@
 The radial menu (`kolmip_equipment`) lets players quickly switch between carried primary and secondary weapons without opening the inventory.
 
 - **Default Keybind:** `Shift + Ctrl + E` (`kolmip_equipment_openRadialMenu`)
+- **Use:** Point at a segment to see the weapon in the middle of the wheel and click to take it out. The weapon in your hands has a blue icon.
+- **Capacity:** The wheel has 4 to 8 segments. When you carry more than 8 weapons, the last segment shows how many are missing.
 - **Supported Equipment:** Carried primary and secondary weapons (e.g., sidearm, taser, baton) while preserving weapon state/attachments.
 
-<!-- TODO: Add screenshots of the radial menu UI and explain how carried weapons are detected. -->
+<!-- TODO: Add screenshots of the radial menu UI. -->
 
 ## Spike Strips
 
@@ -16,8 +18,12 @@ The radial menu (`kolmip_equipment`) lets players quickly switch between carried
 
 ### Deploying & Retrieving
 
-<!-- TODO: Document deploying via ACE Self-Interaction (`ACE_Equipment`), scroll-menu action, or `Ctrl + K`, and retrieving via ACE Main Actions or scroll menu. -->
+Deploy a strip with ACE Self-Interaction under **Equipment**, with the scroll menu or with `Ctrl + K`. Retrieve it with the ACE menu or the scroll menu of the strip.
 
 ### Wheel Puncturing Behavior
 
-<!-- TODO: Document multiplayer synchronization, wheel hitpoint detection, and the `reusableAfterHit` / `punctureAllWheels` CBA settings. -->
+Each wheel is checked when it crosses the strip, so a car that only clips the strip loses only the tires on that side. With `kolmip_spikes_punctureAllWheels`, all wheels are hit at once.
+
+Each tire has a 10% chance to resist (`kolmip_spikes_tyreResistChance`). Half of the resisting tires are damaged but keep the air, the other half stay intact.
+
+When `kolmip_spikes_reusableAfterHit` is enabled, the strip stays active. Otherwise it is spent after the first vehicle and disappears.

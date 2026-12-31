@@ -16,13 +16,17 @@
 
 params [
     ["_incidents", [], [[]]],
-    ["_roster", [], [[]]]
+    ["_roster", [], [[]]],
+    ["_hasOlder", false, [false]]
 ];
 if (!hasInterface) exitWith {};
-
 TRACE_2("Received dispatch snapshot: incidents=%1 roster=%2",count _incidents,count _roster);
+
+{ [_x] call FUNC(localizeIncident) } forEach _incidents;
 GVAR(dispatchIncidents) = _incidents;
 GVAR(dispatchRoster) = _roster;
+GVAR(dispatchHasOlder) = _hasOlder;
+
 call FUNC(updateDispatchMarkers);
 call FUNC(refreshDispatchView);
 

@@ -16,6 +16,7 @@ params [["_incident", createHashMap, [createHashMap]]];
 if (!hasInterface || {count _incident == 0}) exitWith {};
 private _incidentId = _incident getOrDefault ["id", ""];
 if (_incidentId isEqualTo "") exitWith {};
+[_incident] call FUNC(localizeIncident);
 
 private _tasks = player getVariable [QGVAR(dispatchTasks), createHashMap];
 private _task = _tasks getOrDefault [_incidentId, taskNull];

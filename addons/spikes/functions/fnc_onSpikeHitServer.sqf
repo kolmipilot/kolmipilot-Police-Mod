@@ -1,35 +1,26 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Description: Handles a spike hit reported to the server.
+ * Disables a strip after a hit when strips are single use.
  *
  * Arguments:
- * 0: Spike strip object <OBJECT>
- * 1: Vehicle that hit it <OBJECT>
+ * 0: Spike strip <OBJECT>
  *
  * Return Value:
  * None
  *
- * Example:
- * [_spike, _veh] call kolmip_spikes_fnc_onSpikeHitServer;
- *
  * Public: No
  */
 
-params [
-    ["_spike", objNull, [objNull]],
-    ["_veh", objNull, [objNull]]
-];
+params [["_spike", objNull, [objNull]]];
+if (!isServer || {isNull _spike} || GVAR(reusableAfterHit) || {_spike getVariable [QGVAR(isUsed), false]}) exitWith {};
+_spike setVariable [QGVAR(isUsed), true];
 
-if (!isServer) exitWith {};
-if (isNull _spike || {isNull _veh}) exitWith {};
-
-private _spikedVehicles = _spike getVariable [QGVAR(spikedVehicles), []];
-if !(_veh in _spikedVehicles) then {
-    _spikedVehicles pushBack _veh;
-    _spike setVariable [QGVAR(spikedVehicles), _spikedVehicles];
-};
-
-if (!GVAR(reusableAfterHit)) then {
-    _spike setDamage 1;
-};
+// The rear wheels of the same vehicle still have to pass.
+[{
+    params ["_spike"];
+    if (!isNull _spike) then { _spike setDamage 1 };
+}, [_spike], 1.5] call CBA_fnc_waitAndExecute;
+[{
+    deleteVehicle (_this select 0);
+}, [_spike], 30] call CBA_fnc_waitAndExecute;

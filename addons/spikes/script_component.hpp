@@ -7,3 +7,9 @@
 // #define ENABLE_PERFORMANCE_COUNTERS
 
 #include "\z\kolmip\addons\main\script_macros.hpp"
+
+// Half of the strip length plus half of a tyre
+#define STRIP_REACH 2.55
+#define HIT_HEIGHT 1.5
+#define TRACK_DISTANCE 15
+#define MONITOR_INTERVAL 0.05

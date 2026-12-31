@@ -1,0 +1,10 @@
+if (!isMultiplayer) exitWith { ["SKIP", T_section, "respawn needs multiplayer"] call T_log };
+player allowDamage true;
+private _oldBody = player;
+private _personId = player getVariable ["kolmip_database_personId", ""];
+player setDamage 1;
+["player respawns", [{ alive player && {player isNotEqualTo (_this select 0)} }, 30, [_oldBody]] call T_wait] call T_check;
+["police role is kept", [{ [player] call kolmip_common_fnc_isPolice }, 8] call T_wait] call T_check;
+["server keeps the police role", [{ [_this select 0] call kolmip_common_fnc_isPolice }, [player]] call T_onServer] call T_check;
+["database record is kept", (player getVariable ["kolmip_database_personId", ""]) isEqualTo _personId] call T_check;
+["odrodzenie"] call T_shot;

@@ -40,7 +40,7 @@ if (count _person == 0) exitWith { true };
 _person set ["isDispatcher", false];
 private _result = ["persons", _person] call FUNC(setRecordServer);
 if (_result select 0) then {
-    [QGVAR(recordChanged), ["persons", _personId, "save"]] call CBA_fnc_globalEvent;
-    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_globalEvent;
+    ["persons", _personId, "save"] call FUNC(notifyChangeServer);
+    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_localEvent;
 };
 _result select 0

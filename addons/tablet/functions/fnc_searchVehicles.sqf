@@ -5,13 +5,15 @@
  * Description: Searches registered vehicles and populates the shared result list.
  *
  * Arguments:
- * None
+ * 0: Number of already loaded rows <NUMBER> (Default: 0)
  *
  * Return Value:
  * None
  *
  * Public: No
  */
+
+params [["_offset", 0, [0]]];
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
 if (isNull _display) exitWith {};
@@ -29,18 +31,23 @@ if (_searchText isNotEqualTo "") then {
     GVAR(currentTab),
     true,
     {
-        params ["_records", "_previousId", "_success"];
+        params ["_records", "_previousId", "_success", "_offset"];
         private _display = uiNamespace getVariable [QGVAR(display), displayNull];
         if (isNull _display || GVAR(currentTab) == 3) exitWith {};
 
         (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
         private _list = _display displayCtrl IDC_TABLET_LIST_PERSONS;
         private _countControl = _display displayCtrl IDC_TABLET_RESULTS_COUNT;
-        lbClear _list;
+        if (_offset == 0) then {
+            lbClear _list;
+        } else {
+            // The last row is the "load more" entry.
+            _list lbDelete (lbSize _list - 1);
+        };
 
         if (!_success) exitWith {
             [LLSTRING(Status_Error), "error"] call FUNC(setStatus);
-            _countControl ctrlSetText "Search failed";
+            _countControl ctrlSetText LLSTRING(Search_Failed);
             _countControl ctrlSetTextColor [1, 0.3, 0.3, 1];
         };
 
@@ -48,7 +55,7 @@ if (_searchText isNotEqualTo "") then {
         {
             private _vehicle = _x;
             private _vehicleId = _vehicle getOrDefault ["vehicleId", ""];
-            private _plate = _vehicle getOrDefault ["plate", "Unknown plate"];
+            private _plate = _vehicle getOrDefault ["plate", LLSTRING(Unknown)];
             private _name = _vehicle getOrDefault ["displayName", _vehicle getOrDefault ["className", "Vehicle"]];
             private _owner = _vehicle getOrDefault ["ownerName", ""];
             private _isWanted = _vehicle getOrDefault ["isWanted", false];
@@ -57,8 +64,9 @@ if (_searchText isNotEqualTo "") then {
             private _isEMS = _vehicle getOrDefault ["isEMS", _vType isEqualTo "ems"];
 
             private _typePrefix = switch (true) do {
-                case _isWanted: { "[WANTED] " };
-                case _isPolice: { "[POLICE] " };
+                case _isWanted: { LLSTRING(Prefix_Wanted) + " " };
+                case (_vehicle getOrDefault ["isTowed", false]): { LLSTRING(Prefix_Towed) + " " };
+                case _isPolice: { LLSTRING(Prefix_Police) + " " };
                 case _isEMS: { "[EMS] " };
                 default { "" };
             };
@@ -82,8 +90,8 @@ if (_searchText isNotEqualTo "") then {
         } forEach _records;
 
         _countControl ctrlSetTextColor [0.7, 0.8, 0.9, 1];
-        _countControl ctrlSetText format ["%1 records found", count _records];
-        if (_records isEqualTo []) then {
+        _countControl ctrlSetText format [LLSTRING(Search_Count), _offset + count _records];
+        if (_offset + count _records == 0) then {
             [LLSTRING(Status_Empty), "warning"] call FUNC(setStatus);
             GVAR(currentVehicleId) = "";
             (_display displayCtrl IDC_TABLET_VEHICLE_EMPTY_NOTICE) ctrlShow true;
@@ -95,11 +103,14 @@ if (_searchText isNotEqualTo "") then {
             (_display displayCtrl IDC_TABLET_VEHICLE_WANTED_REASON) ctrlSetStructuredText parseText "";
             (_display displayCtrl IDC_TABLET_VEHICLE_NOTES) ctrlSetStructuredText parseText "";
         } else {
-            [format ["Query returned %1 records", count _records], "success"] call FUNC(setStatus);
-            if (_selectedIndex < 0) then {
+            [format [LLSTRING(Status_QueryDone), count _records], "success"] call FUNC(setStatus);
+            if (_selectedIndex < 0 && _offset == 0) then {
                 _selectedIndex = 0;
             };
-            _list lbSetCurSel _selectedIndex;
+            if (_selectedIndex >= 0) then {
+                _list lbSetCurSel _selectedIndex;
+            };
         };
-    }
+    },
+    _offset
 ] call FUNC(startSearch);

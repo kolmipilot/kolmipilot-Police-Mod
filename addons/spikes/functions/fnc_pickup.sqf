@@ -25,13 +25,5 @@ if !([_spike, _unit] call FUNC(canPickup)) exitWith {};
 
 _unit playActionNow "PutDown";
 
-// Return item to player inventory or ground holder if inventory is full
-if (_unit canAdd QGVAR(spikeStrip)) then {
-    _unit addItem QGVAR(spikeStrip);
-} else {
-    private _holder = createVehicle ["GroundWeaponHolder", getPosATL _unit, [], 0, "CAN_COLLIDE"];
-    _holder addItemCargoGlobal [QGVAR(spikeStrip), 1];
-};
-
-// Request server to remove and clean up the world object
-[QGVAR(deleteSpikeStripServer), [_spike]] call CBA_fnc_serverEvent;
+// The server removes the strip and then returns the item, so two players cannot pick up the same strip.
+[QGVAR(deleteSpikeStripServer), [_unit, _spike]] call EFUNC(common,sendServerRequest);

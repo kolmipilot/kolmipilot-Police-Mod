@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="KOLMIP">
     <Package name="Missions">
+        <Key ID="STR_KOLMIP_Missions_Arg_AlignProps_Description">
+            <English>Tilt props that stand on the ground to match the slope.</English>
+            <Polish>Pochyl obiekty stojące na ziemi zgodnie z nachyleniem terenu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_AlignProps_DisplayName">
+            <English>Align props to terrain</English>
+            <Polish>Dopasuj obiekty do terenu</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_Arg_AnyLocation_Description">
             <English>Allow this spawn point to match any mission category. If disabled and no category below is checked, this point will never match a mission.</English>
             <Polish>Pozwala temu punktowi spawnu pasować do dowolnej kategorii misji. Jeśli opcja jest wyłączona i nie zaznaczono żadnej kategorii poniżej, punkt nigdy nie zostanie wybrany.</Polish>
@@ -9,9 +17,25 @@
             <English>Any location category</English>
             <Polish>Dowolna kategoria lokalizacji</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_AutoDispatch_Description">
+            <English>Report this mission in Dispatch as soon as it spawns.</English>
+            <Polish>Zgłoś tę misję w dyspozytorni zaraz po jej pojawieniu się.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_AutoDispatch_DisplayName">
+            <English>Create Dispatch incident</English>
+            <Polish>Utwórz zgłoszenie</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_Arg_Category_Description">
             <English>Include this location category when matching dynamic and custom missions to this spawn point.</English>
             <Polish>Uwzględnij tę kategorię lokalizacji podczas dopasowywania dynamicznych i własnych misji do tego punktu spawnu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_ClearRadius_Description">
+            <English>Skip the spawn when people or vehicles are within this distance of the point. 0 disables the check.</English>
+            <Polish>Pomiń spawn, gdy w tej odległości od punktu są osoby lub pojazdy. 0 wyłącza sprawdzanie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_ClearRadius_DisplayName">
+            <English>Clear radius (m)</English>
+            <Polish>Wolny promień (m)</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_Arg_Cooldown_Description">
             <English>Cooldown time in seconds before this spawn point can be reused after a mission ends.</English>
@@ -20,6 +44,46 @@
         <Key ID="STR_KOLMIP_Missions_Arg_Cooldown_DisplayName">
             <English>Point cooldown (s)</English>
             <Polish>Cooldown punktu (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_CustomRequiresRoad_Description">
+            <English>Use only spawn points with a road nearby.</English>
+            <Polish>Używaj tylko punktów spawnu z drogą w pobliżu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_CustomRequiresRoad_DisplayName">
+            <English>Requires road</English>
+            <Polish>Wymaga drogi</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorDispatchMode_Description">
+            <English>How new incidents are assigned.</English>
+            <Polish>Jak przydzielane są nowe zgłoszenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorDispatchMode_DisplayName">
+            <English>Automatic patrol assignment</English>
+            <Polish>Automatyczny przydział patrolu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorEnabled_Description">
+            <English>Turn the generator on or off in this mission.</English>
+            <Polish>Włącz lub wyłącz generator w tej misji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorEnabled_DisplayName">
+            <English>Intervention generator</English>
+            <Polish>Generator interwencji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorInterval_Description">
+            <English>-1 uses the CBA setting. The minimum is 15 seconds.</English>
+            <Polish>-1 używa ustawienia CBA. Minimum to 15 sekund.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorInterval_DisplayName">
+            <English>Time between interventions (s)</English>
+            <Polish>Czas między interwencjami (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorMaxActive_Description">
+            <English>-1 uses the CBA setting.</English>
+            <Polish>-1 używa ustawienia CBA.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_DirectorMaxActive_DisplayName">
+            <English>Maximum active interventions</English>
+            <Polish>Maksimum aktywnych interwencji</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_Arg_DistrictName_Description">
             <English>Optional district or landmark name inserted into generated Dispatch reports.</English>
@@ -37,6 +101,38 @@
             <English>Position jitter radius (m)</English>
             <Polish>Promień przesunięcia pozycji (m)</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionCooldown_Description">
+            <English>Minimum time before this mission can appear again.</English>
+            <Polish>Minimalny czas, zanim ta misja pojawi się ponownie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionCooldown_DisplayName">
+            <English>Mission cooldown (s)</English>
+            <Polish>Cooldown misji (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionDescription_Description">
+            <English>Text or stringtable key shown in Dispatch.</English>
+            <Polish>Tekst albo klucz stringtable pokazywany w dyspozytorni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionDescription_DisplayName">
+            <English>Incident description</English>
+            <Polish>Opis zgłoszenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionTitle_Description">
+            <English>Text or stringtable key shown in Dispatch.</English>
+            <Polish>Tekst albo klucz stringtable pokazywany w dyspozytorni.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_MissionTitle_DisplayName">
+            <English>Incident title</English>
+            <Polish>Tytuł zgłoszenia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_OnSpawnCode_Description">
+            <English>Runs on the server after everything spawned. Parameters: [missionId, position, direction, units, vehicles, props, groups].</English>
+            <Polish>Wykonywany na serwerze po pojawieniu się wszystkiego. Parametry: [missionId, pozycja, kierunek, jednostki, pojazdy, obiekty, grupy].</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_OnSpawnCode_DisplayName">
+            <English>Code after spawn</English>
+            <Polish>Kod po spawnie</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_Arg_RequiresRoad_Description">
             <English>Verify that a road segment exists near this module so vehicle incidents do not spawn inside courtyards or obstacles.</English>
             <Polish>Sprawdź, czy w pobliżu tego modułu znajduje się droga, aby zdarzenia drogowe nie spawnowały się na podwórkach lub w przeszkodach.</Polish>
@@ -44,6 +140,18 @@
         <Key ID="STR_KOLMIP_Missions_Arg_RequiresRoad_DisplayName">
             <English>Requires nearby road</English>
             <Polish>Wymaga drogi w pobliżu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Scenario_Description">
+            <English>Allow or block this intervention in the mission.</English>
+            <Polish>Dopuść lub zablokuj tę interwencję w misji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Weight_Description">
+            <English>Chance compared with other interventions. Built-in interventions have weight 1. 0 disables the mission.</English>
+            <Polish>Szansa w porównaniu z innymi interwencjami. Wbudowane interwencje mają wagę 1. 0 wyłącza misję.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Arg_Weight_DisplayName">
+            <English>Weight</English>
+            <Polish>Waga</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_Cat_Airport">
             <English>Category: Airport</English>
@@ -81,6 +189,62 @@
             <English>Dynamic Missions</English>
             <Polish>Dynamiczne misje</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_DispatchMode_Auto">
+            <English>Nearest patrol when no dispatcher is online</English>
+            <Polish>Najbliższy patrol, gdy nie ma dyspozytora</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_DispatchMode_Manual">
+            <English>Manual only</English>
+            <Polish>Tylko ręcznie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_DispatchMode_Nearest">
+            <English>Always the nearest patrol</English>
+            <Polish>Zawsze najbliższy patrol</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Disturbance_Description">
+            <English>Two people are arguing loudly in public. Find out what happened and calm them down.</English>
+            <Polish>Dwie osoby głośno się kłócą w miejscu publicznym. Ustal, co się stało, i uspokój je.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Disturbance_Title">
+            <English>Disturbance</English>
+            <Polish>Zakłócanie porządku</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_DrugDealing_Description">
+            <English>A caller saw two people exchanging small packages. Check them.</English>
+            <Polish>Zgłaszający widział dwie osoby wymieniające małe paczki. Sprawdź je.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_DrugDealing_Title">
+            <English>Possible drug deal</English>
+            <Polish>Możliwy handel narkotykami</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_GangShooting_Description">
+            <English>Two gangs are shooting at each other. The suspects are armed. Approach with caution.</English>
+            <Polish>Dwa gangi strzelają do siebie. Podejrzani są uzbrojeni. Zachowaj ostrożność.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_GangShooting_Title">
+            <English>Shots fired</English>
+            <Polish>Strzelanina</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Incident_AutoClosed">
+            <English>Closed automatically. No unit responded.</English>
+            <Polish>Zamknięte automatycznie. Żadna jednostka nie odpowiedziała.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_CustomMission_Description">
+            <English>Synchronize units, vehicles and props with this module. At mission start they are saved as a template and removed. The generator later recreates the scene at a matching spawn point. Arma does not copy the Init field of the entities. Use "Code after spawn" or the object variable kolmip_missions_onSpawn instead.</English>
+            <Polish>Zsynchronizuj z tym modułem jednostki, pojazdy i obiekty. Na starcie misji są zapisywane jako szablon i usuwane. Generator odtwarza później scenę w pasującym punkcie spawnu. Arma nie kopiuje pola Init obiektów. Użyj zamiast tego „Kodu po spawnie” albo zmiennej obiektu kolmip_missions_onSpawn.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_CustomMission_DisplayName">
+            <English>Custom Mission</English>
+            <Polish>Misja własna</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_MissionDirector_Description">
+            <English>Replaces the CBA settings of the intervention generator in this mission. When synchronized with a trigger, it works only while the trigger is active.</English>
+            <Polish>Zastępuje ustawienia CBA generatora interwencji w tej misji. Po zsynchronizowaniu z wyzwalaczem działa tylko wtedy, gdy wyzwalacz jest aktywny.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Module_MissionDirector_DisplayName">
+            <English>Mission Director</English>
+            <Polish>Reżyser misji</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_Module_SpawnPoint_Description">
             <English>Registers this location as a spawn point for dynamic and custom police missions. Module direction is used to rotate custom mission scenes.</English>
             <Polish>Rejestruje tę lokalizację jako punkt spawnu dla dynamicznych i własnych misji policyjnych. Kierunek modułu służy do obracania scen własnych misji.</Polish>
@@ -88,6 +252,50 @@
         <Key ID="STR_KOLMIP_Missions_Module_SpawnPoint_DisplayName">
             <English>Mission Spawn Point</English>
             <Polish>Punkt spawnu misji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Option_Off">
+            <English>Off</English>
+            <Polish>Wyłączone</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Option_On">
+            <English>On</English>
+            <Polish>Włączone</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Option_UseSetting">
+            <English>Use CBA setting</English>
+            <Polish>Użyj ustawienia CBA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_RecklessDriving_Description">
+            <English>A car is driving very fast around the area and is a danger to others. Stop the driver.</English>
+            <Polish>Samochód jeździ po okolicy z bardzo dużą prędkością i zagraża innym. Zatrzymaj kierowcę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_RecklessDriving_Title">
+            <English>Reckless driving</English>
+            <Polish>Niebezpieczna jazda</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_ArrivalDistance">
+            <English>Police arrival distance (m)</English>
+            <Polish>Odległość przyjazdu policji (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_ArrivalDistance_Tooltip">
+            <English>Suspects start to react to the police at this distance. A gang shooting becomes lethal then.</English>
+            <Polish>W tej odległości podejrzani zaczynają reagować na policję. Strzelanina gangów staje się wtedy śmiertelna.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_AutoDispatchMode">
+            <English>Automatic patrol assignment</English>
+            <Polish>Automatyczny przydział patrolu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_AutoDispatchMode_Tooltip">
+            <English>How new incidents are assigned to police players.</English>
+            <Polish>Jak nowe zgłoszenia są przydzielane graczom policji.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_CleanupDelay">
+            <English>Cleanup delay (s)</English>
+            <Polish>Opóźnienie sprzątania (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_CleanupDelay_Tooltip">
+            <English>Time after a finished intervention before its people and vehicles are removed. They stay while a player is nearby.</English>
+            <Polish>Czas od zakończenia interwencji do usunięcia jej osób i pojazdów. Zostają, dopóki w pobliżu jest gracz.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_Setting_Debug">
             <English>Enable Missions Debug Logging</English>
@@ -97,6 +305,14 @@
             <English>Outputs mission scheduler, spawn attempt, and cleanup events to the RPT log</English>
             <Polish>Zapisuje zdarzenia harmonogramu, prób generowania i czyszczenia misji do logu RPT</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_EnableDefault">
+            <English>Intervention: %1</English>
+            <Polish>Interwencja: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_EnableDefault_Tooltip">
+            <English>Allow the generator to create this intervention.</English>
+            <Polish>Pozwól generatorowi tworzyć tę interwencję.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_Setting_Enabled">
             <English>Enable Dynamic Mission Generator</English>
             <Polish>Włącz generator dynamicznych misji</Polish>
@@ -104,6 +320,14 @@
         <Key ID="STR_KOLMIP_Missions_Setting_Enabled_Tooltip">
             <English>Enables or disables the server-side dynamic police mission scheduler</English>
             <Polish>Włącza lub wyłącza serwerowy harmonogram dynamicznych interwencji policyjnych</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_ExcludeBusyPatrols">
+            <English>Skip busy patrols</English>
+            <Polish>Pomijaj zajęte patrole</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_ExcludeBusyPatrols_Tooltip">
+            <English>Officers with an open incident do not get another one automatically.</English>
+            <Polish>Policjanci z otwartym zgłoszeniem nie dostają automatycznie kolejnego.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_Setting_MaxActive">
             <English>Max Active Dynamic Missions</English>
@@ -129,9 +353,41 @@
             <English>Minimum interval in seconds between dynamic mission spawn attempts</English>
             <Polish>Minimalny odstęp w sekundach pomiędzy próbami wygenerowania dynamicznej misji</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_UnclaimedTimeout">
+            <English>Unclaimed incident timeout (s)</English>
+            <Polish>Limit czasu nieprzyjętego zgłoszenia (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Setting_UnclaimedTimeout_Tooltip">
+            <English>Incidents that nobody takes are closed after this time. 0 disables the limit.</English>
+            <Polish>Zgłoszenia, których nikt nie przyjmie, są zamykane po tym czasie. 0 wyłącza limit.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Theft_Description">
+            <English>A caller reports a person taking valuables and leaving with a bag. Check the person and the bag.</English>
+            <Polish>Zgłaszający widział osobę, która zabiera wartościowe rzeczy i odchodzi z torbą. Sprawdź osobę i torbę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Theft_Reason_Vehicle">
+            <English>Reported stolen</English>
+            <Polish>Zgłoszony jako skradziony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_Theft_Title">
+            <English>Theft in progress</English>
+            <Polish>Trwająca kradzież</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_WantedVehicle_Description">
             <English>A vehicle and its driver are wanted. Check the registration and identify the driver.</English>
             <Polish>Pojazd i jego kierowca są poszukiwani. Sprawdź rejestrację i ustal tożsamość kierowcy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Battery">
+            <English>Assault and battery</English>
+            <Polish>Napaść i pobicie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_ChildSupport">
+            <English>Unpaid child support</English>
+            <Polish>Niepłacone alimenty</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Contempt">
+            <English>Contempt of court</English>
+            <Polish>Obraza sądu</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Court">
             <English>Failure to appear in court</English>
@@ -145,13 +401,33 @@
             <English>Unpaid traffic fines</English>
             <Polish>Nieopłacone mandaty drogowe</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Intoxication">
+            <English>Public intoxication</English>
+            <Polish>Nietrzeźwość w miejscu publicznym</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_JuryDuty">
+            <English>Skipped jury duty</English>
+            <Polish>Niestawienie się jako ławnik</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Linked">
             <English>Vehicle linked to a wanted person</English>
             <Polish>Pojazd powiązany z osobą poszukiwaną</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Murder">
+            <English>Murder</English>
+            <Polish>Zabójstwo</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Probation">
             <English>Violation of probation conditions</English>
             <Polish>Naruszenie warunków dozoru</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_SexualAssault">
+            <English>Rape</English>
+            <Polish>Gwałt</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Shooting">
+            <English>Involvement in a shooting</English>
+            <Polish>Udział w strzelaninie</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Theft">
             <English>Petty theft</English>

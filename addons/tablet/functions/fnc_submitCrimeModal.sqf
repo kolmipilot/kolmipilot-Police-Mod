@@ -23,7 +23,7 @@ if (isNull _display) exitWith {};
 
 private _title = ctrlText (_display displayCtrl IDC_TABLET_MODAL_CRIME_TITLE);
 if (_title isEqualTo "") exitWith {
-    ["Crime charge title cannot be empty.", "warning"] call FUNC(setStatus);
+    [LLSTRING(Status_CrimeTitle), "warning"] call FUNC(setStatus);
 };
 
 private _comboSev = _display displayCtrl IDC_TABLET_MODAL_CRIME_SEV;
@@ -41,7 +41,7 @@ call FUNC(closeCrimeModal);
     params ["_res", "_args", "_success"];
 
     if (!_success) exitWith {
-        ["Failed to file criminal charge on server.", "error"] call FUNC(setStatus);
+        [LLSTRING(Status_CrimeFailed), "error"] call FUNC(setStatus);
     };
 
     [LLSTRING(Status_CrimeAdded), "success"] call FUNC(setStatus);

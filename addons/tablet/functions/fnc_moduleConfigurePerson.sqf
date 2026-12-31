@@ -40,7 +40,7 @@ if (_status in [1, 2, 3, 4]) then {
 };
 
 {
-    _x setVariable [QEGVAR(database,personStatusValue), _status, true];
+    _x setVariable [QEGVAR(database,personStatusValue), _status];
     [_x, _isDispatcher] call EFUNC(database,setConfiguredDispatcher);
     [_x, _isEMS || _status == 4] call EFUNC(database,setConfiguredEMS);
 } forEach _persons;

@@ -30,22 +30,25 @@ if (_tableName isEqualTo "vehicles") exitWith {
 private _table = [_tableName] call FUNC(getTableServer);
 if (isNil "_table") exitWith { [false, ""] };
 
-private _pkField = _table get "primaryKey";
-private _records = _table get "records";
-
-private _id = _recordData getOrDefault [_pkField, ""];
-if (_id isEqualTo "") then {
-    private _nextId = _table getOrDefault ["nextId", 1000];
-    _id = format ["%1_%2", toUpper _tableName, _nextId];
+private _primaryKey = _table get "primaryKey";
+private _recordId = _recordData getOrDefault [_primaryKey, ""];
+if (_recordId isEqualTo "") then {
+    private _nextId = _table get "nextId";
+    _recordId = format ["%1_%2", toUpper _tableName, _nextId];
     _table set ["nextId", _nextId + 1];
-    _recordData set [_pkField, _id];
 };
+if (_recordId isEqualType 0) then { _recordId = str _recordId };
+_recordData set [_primaryKey, _recordId];
 
-private _idStr = if (_id isEqualType 0) then { str _id } else { _id };
-_records set [_idStr, +_recordData];
+private _records = _table get "records";
+private _previous = _records getOrDefault [_recordId, createHashMap];
+private _record = +_recordData;
+_record set ["revision", (_previous getOrDefault ["revision", 0]) + 1];
+_records set [_recordId, _record];
+[_table, _recordId, _previous, _record] call FUNC(updateIndexServer);
 
 if (GVAR(debug)) then {
-    [format ["setRecordServer: Record '%1' saved in '%2'", _idStr, _tableName]] call FUNC(log);
+    [format ["setRecordServer: Record '%1' saved in '%2'", _recordId, _tableName]] call FUNC(log);
 };
 
-[true, _idStr]
+[true, _recordId]

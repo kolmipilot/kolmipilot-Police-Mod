@@ -23,10 +23,7 @@ params [
 ];
 if (
     !isServer
-    || _senderOwner <= 0
-    || {isNull _requester}
-    || {!isPlayer _requester}
-    || {owner _requester != _senderOwner}
+    || {!([_senderOwner, _requester] call EFUNC(common,isValidSender))}
     || {isNull _unit}
     || {!(_unit isKindOf "CAManBase")}
     || {!alive _unit}

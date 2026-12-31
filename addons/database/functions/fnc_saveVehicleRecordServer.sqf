@@ -28,11 +28,7 @@ private _netId = _record getOrDefault ["netId", ""];
 if !(_vehicleId isEqualType "" && _netId isEqualType "") exitWith { [false, ""] };
 
 if (_vehicleId isEqualTo "" && _netId isNotEqualTo "") then {
-    {
-        if ((_y getOrDefault ["netId", ""]) isEqualTo _netId) exitWith {
-            _vehicleId = _x;
-        };
-    } forEach _records;
+    _vehicleId = ["vehicles", "netId", _netId] call FUNC(findRecordIdServer);
 };
 if (_vehicleId isNotEqualTo "") then {
     private _existing = _records getOrDefault [_vehicleId, createHashMap];
@@ -49,17 +45,13 @@ if (_vehicleId isEqualTo "") then {
 
 if (_plate isEqualTo "") then {
     private _nextPlateId = _table getOrDefault ["nextPlateId", 1000];
-    private _plateTaken = true;
-    while {_plateTaken} do {
-        _plate = format ["KOL-%1", _nextPlateId];
+    private _plateIndex = (_table get "indexes") get "plate";
+    _plate = format ["KOL-%1", _nextPlateId];
+    while {_plate in _plateIndex} do {
         _nextPlateId = _nextPlateId + 1;
-        _plateTaken = false;
-        {
-            if ((_y getOrDefault ["plate", ""]) isEqualTo _plate) exitWith {
-                _plateTaken = true;
-            };
-        } forEach _records;
+        _plate = format ["KOL-%1", _nextPlateId];
     };
+    _nextPlateId = _nextPlateId + 1;
     _table set ["nextPlateId", _nextPlateId];
 };
 
@@ -78,31 +70,18 @@ private _ownerId = "";
 private _ownerName = "";
 private _ownerValid = true;
 if (_ownerIdentifier isNotEqualTo "") then {
-    private _persons = ["persons"] call FUNC(getTableServer);
-    if (isNil "_persons") then {
-        _ownerValid = false;
-    } else {
-        {
-            if ((_y getOrDefault ["id", ""]) isEqualTo _ownerIdentifier
-                || {(_y getOrDefault ["uid", ""]) isEqualTo _ownerIdentifier}) exitWith {
-                _ownerId = _y getOrDefault ["id", ""];
-                _ownerName = _y getOrDefault ["fullName", ""];
-            };
-        } forEach (_persons get "records");
-        if (_ownerId isEqualTo "") then {
-            _ownerValid = false;
-        };
+    private _owner = ["persons", _ownerIdentifier] call FUNC(getRecordServer);
+    if (count _owner == 0) then {
+        _owner = ["persons", ["persons", "uid", _ownerIdentifier] call FUNC(findRecordIdServer)] call FUNC(getRecordServer);
     };
+    _ownerId = _owner getOrDefault ["id", ""];
+    _ownerName = _owner getOrDefault ["fullName", ""];
+    _ownerValid = _ownerId isNotEqualTo "";
 };
 if (!_ownerValid) exitWith { [false, ""] };
 
 private _previousRecord = _records getOrDefault [_vehicleId, createHashMap];
-{
-    if (_x isNotEqualTo _vehicleId && {(_y getOrDefault ["plate", ""]) isEqualTo _plate}) exitWith {
-        _vehicleId = "";
-    };
-} forEach _records;
-if (_vehicleId isEqualTo "") exitWith { [false, ""] };
+if !((["vehicles", "plate", _plate] call FUNC(findRecordIdServer)) in ["", _vehicleId]) exitWith { [false, ""] };
 
 _record set ["vehicleId", _vehicleId];
 _record set ["plate", _plate];
@@ -137,33 +116,30 @@ if (_oldOwnerId isNotEqualTo "" && {_oldOwnerId isNotEqualTo _ownerId || _oldPla
     if (count _oldOwner > 0) then {
         private _oldVehicles = _oldOwner getOrDefault ["vehicles", []];
         if (_oldVehicles isEqualType []) then {
-            _oldOwner set ["vehicles", _oldVehicles - [_oldPlate]];
+            ["persons", _oldOwnerId, createHashMapFromArray [["vehicles", _oldVehicles - [_oldPlate]]]] call FUNC(patchRecordServer);
         };
-        _oldOwner set ["id", _oldOwnerId];
-        ["persons", _oldOwner] call FUNC(setRecordServer);
-        [QGVAR(recordChanged), ["persons", _oldOwnerId, "save"]] call CBA_fnc_globalEvent;
     };
 };
 
+_record set ["revision", (_previousRecord getOrDefault ["revision", 0]) + 1];
 _records set [_vehicleId, _record];
+[_table, _vehicleId, _previousRecord, _record] call FUNC(updateIndexServer);
 if (_ownerId isNotEqualTo "") then {
     private _owner = ["persons", _ownerId] call FUNC(getRecordServer);
     private _ownerVehicles = _owner getOrDefault ["vehicles", []];
     if !(_ownerVehicles isEqualType []) then {
         _ownerVehicles = [];
     };
-    _ownerVehicles pushBackUnique _plate;
-    _owner set ["vehicles", _ownerVehicles];
-    _owner set ["id", _ownerId];
-    ["persons", _owner] call FUNC(setRecordServer);
-    [QGVAR(recordChanged), ["persons", _ownerId, "save"]] call CBA_fnc_globalEvent;
+    if (_ownerVehicles pushBackUnique _plate != -1) then {
+        ["persons", _ownerId, createHashMapFromArray [["vehicles", _ownerVehicles]]] call FUNC(patchRecordServer);
+    };
 };
 
 private _vehicle = objectFromNetId _netId;
 if (!isNull _vehicle) then {
     _vehicle setVariable [QGVAR(vehicleId), _vehicleId, true];
     _vehicle setVariable [QGVAR(plate), _plate, true];
-    _vehicle setVariable [QGVAR(isWanted), _record get "isWanted", true];
+    _vehicle setVariable [QGVAR(isWanted), _record get "isWanted"];
     _vehicle setVariable [QGVAR(vehicleType), _vehicleType, true];
     _vehicle setVariable [QGVAR(isPolice), _isPolice, true];
     _vehicle setVariable [QGVAR(isEMS), _isEMS, true];

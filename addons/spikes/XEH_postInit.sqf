@@ -3,22 +3,13 @@
 
 // Register CBA events
 if (isServer) then {
-    GVAR(activeSpikes) = [];
-
-    [QGVAR(deploySpikeStripServer), {
-        call FUNC(deploySpikeStripServer);
-    }] call CBA_fnc_addEventHandler;
-
-    [QGVAR(deleteSpikeStripServer), {
-        call FUNC(deleteSpikeStripServer);
-    }] call CBA_fnc_addEventHandler;
-
-    [QGVAR(spikeHitServer), {
-        call FUNC(onSpikeHitServer);
-    }] call CBA_fnc_addEventHandler;
-
-    // Start server monitor PFH (runs every 0.05 seconds = 20 Hz)
-    [FUNC(monitorSpikesPFH), 0.05, []] call CBA_fnc_addPerFrameHandler;
+    {
+        _x call EFUNC(common,addRequestHandler);
+    } forEach [
+        [QGVAR(deploySpikeStripServer), LINKFUNC(handleDeployRequestServer)],
+        [QGVAR(deleteSpikeStripServer), LINKFUNC(handlePickupRequestServer)],
+        [QGVAR(spikeHitServer), LINKFUNC(handleSpikeHitServer)]
+    ];
 };
 
 // Target/Global event to puncture wheels on vehicle owner machine
@@ -28,8 +19,10 @@ if (isServer) then {
 
 // Client UI & Actions
 if (hasInterface) then {
-    // Client driver PFH (instant tire pop for player drivers)
-    [FUNC(clientDriverPFH), 0.05, []] call CBA_fnc_addPerFrameHandler;
+    // The server confirms a pickup before the item is returned.
+    [QGVAR(pickupConfirmed), {
+        call FUNC(receiveSpikeItem);
+    }] call CBA_fnc_addEventHandler;
 
     // ACE Self Action for deployment
     private _deployAction = [

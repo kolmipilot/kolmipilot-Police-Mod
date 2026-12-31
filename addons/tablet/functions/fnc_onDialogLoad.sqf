@@ -33,8 +33,6 @@ GVAR(currentVehicleId) = "";
 GVAR(modalWantedState) = false;
 GVAR(isSearching) = false;
 GVAR(isSaving) = false;
-GVAR(dispatchIncidents) = [];
-GVAR(dispatchRoster) = [];
 GVAR(selectedDispatchIncident) = "";
 GVAR(prisonTargetRecordId) = "";
 GVAR(isSendingPrison) = false;
@@ -68,20 +66,23 @@ private _officerText = if (_officerRank isNotEqualTo "") then {
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
 private _emptyNotice = _display displayCtrl IDC_TABLET_RECORD_EMPTY_NOTICE;
 _emptyNotice ctrlShow true;
-_emptyNotice ctrlSetStructuredText parseText "<t align='center' size='1.2' color='#657585'>Select a person from the registry list or enter a search query to view their police record.</t>";
+_emptyNotice ctrlSetStructuredText parseText format [
+    "<t align='center' size='1.2' color='#657585'>%1</t>",
+    LLSTRING(Record_Select)
+];
 
 // Populate Severity Combo in Crime Modal
 private _comboSev = _display displayCtrl IDC_TABLET_MODAL_CRIME_SEV;
 lbClear _comboSev;
-_comboSev lbAdd "Level 1 - Minor Infraction (Speeding, Noise, Parking)";
+_comboSev lbAdd LLSTRING(Severity_1);
 _comboSev lbSetValue [0, 1];
-_comboSev lbAdd "Level 2 - Misdemeanor (Trespassing, Disorderly Conduct)";
+_comboSev lbAdd LLSTRING(Severity_2);
 _comboSev lbSetValue [1, 2];
-_comboSev lbAdd "Level 3 - Offense (Resisting Arrest, Possession)";
+_comboSev lbAdd LLSTRING(Severity_3);
 _comboSev lbSetValue [2, 3];
-_comboSev lbAdd "Level 4 - Major Felony (Armed Robbery, Assault, Theft)";
+_comboSev lbAdd LLSTRING(Severity_4);
 _comboSev lbSetValue [3, 4];
-_comboSev lbAdd "Level 5 - Capital Offense (Murder, Kidnapping, Terrorism)";
+_comboSev lbAdd LLSTRING(Severity_5);
 _comboSev lbSetValue [4, 5];
 _comboSev lbSetCurSel 0;
 
@@ -100,4 +101,5 @@ _dispatchLinkType lbSetCurSel 0;
 
 // Initial query to populate registry
 [GVAR(currentTab)] call FUNC(setTab);
-call FUNC(requestDispatchSync);
+[] call FUNC(requestDispatchSync);
+[QEGVAR(database,subscribeServer), [player, true]] call EFUNC(common,sendServerRequest);

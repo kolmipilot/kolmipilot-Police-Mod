@@ -27,7 +27,7 @@ if (_ownerName isEqualTo "") then {
 (_display displayCtrl IDC_TABLET_VEHICLE_OWNER) ctrlSetText format ["%1: %2", LLSTRING(Vehicle_Owner), _ownerName];
 private _vType = _record getOrDefault ["vehicleType", "civilian"];
 private _typeBadge = switch (_vType) do {
-    case "police": { " [POLICE]" };
+    case "police": { " " + LLSTRING(Prefix_Police) };
     case "ems": { " [EMS]" };
     default { "" };
 };
@@ -39,8 +39,9 @@ private _isEMS = _record getOrDefault ["isEMS", _vType isEqualTo "ems"];
 
 private _status = switch (true) do {
     case _isWanted: { LLSTRING(Vehicle_Wanted) };
-    case _isPolice: { "POLICE VEHICLE" };
-    case _isEMS: { "EMS EMERGENCY VEHICLE" };
+    case (_record getOrDefault ["isTowed", false]): { LLSTRING(Vehicle_Towed) };
+    case _isPolice: { LLSTRING(Vehicle_PoliceVehicle) };
+    case _isEMS: { LLSTRING(Vehicle_EMSVehicle) };
     default { LLSTRING(Vehicle_Registered) };
 };
 private _statusControl = _display displayCtrl IDC_TABLET_VEHICLE_STATUS;
@@ -58,6 +59,11 @@ private _reason = _record getOrDefault ["wantedReason", ""];
     if (_reason isEqualTo "") then { "" } else { format ["<t color='#e07070'>%1: %2</t>", LLSTRING(Vehicle_WantedReason), _reason] }
 );
 private _notes = _record getOrDefault ["notes", ""];
+private _towReason = _record getOrDefault ["towReason", ""];
+if (_towReason isNotEqualTo "") then {
+    private _towText = format [LLSTRING(Vehicle_TowEntry), _record getOrDefault ["towedAt", ""], _towReason, _record getOrDefault ["towedBy", ""]];
+    _notes = [format ["%1<br/>%2", _towText, _notes], _towText] select (_notes isEqualTo "");
+};
 (_display displayCtrl IDC_TABLET_VEHICLE_NOTES) ctrlSetStructuredText parseText (
     if (_notes isEqualTo "") then { "" } else { format ["<t color='#a0b0c0'>%1: %2</t>", LLSTRING(Vehicle_Notes), _notes] }
 );

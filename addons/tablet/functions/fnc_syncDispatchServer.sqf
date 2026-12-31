@@ -12,8 +12,11 @@
  * Public: No
  */
 
-params [["_unit", objNull, [objNull]]];
-if (!isServer || {isNull _unit} || {!isPlayer _unit}) exitWith {
+params [
+    ["_unit", objNull, [objNull]],
+    ["_includeAll", false, [false]]
+];
+if (!isServer || {isNull _unit} || {!isPlayer _unit && isMultiplayer}) exitWith {
     TRACE_1("Dispatch sync rejected for invalid unit: %1",_unit);
 };
 
@@ -23,65 +26,55 @@ private _isDispatcher = [_unit] call EFUNC(database,isDispatcher);
 if (!_isPolice && {!_isEMS} && {!_isDispatcher}) exitWith {
     TRACE_1("Dispatch sync rejected by role check: %1",_unit);
 };
-TRACE_4("Building dispatch snapshot: unit=%1 police=%2 ems=%3 dispatcher=%4",_unit,_isPolice,_isEMS,_isDispatcher);
 
-private _personsTable = ["persons"] call EFUNC(database,getTableServer);
 private _incidentsTable = ["incidents"] call EFUNC(database,getTableServer);
-if (isNil "_personsTable" || {isNil "_incidentsTable"}) exitWith {
+if (isNil "_incidentsTable") exitWith {
     diag_log "[kolmip] Dispatch sync failed: required database tables are not initialized.";
 };
 
-private _personId = _unit getVariable [QEGVAR(database,personId), ""];
+private _owner = [_unit] call EFUNC(common,getOwner);
 private _incidents = [];
+private _completed = [];
 {
-    private _incident = +_y;
-    private _source = _incident getOrDefault ["source", ""];
-    private _assigned = _incident getOrDefault ["assignedUnits", []];
-    private _responders = _incident getOrDefault ["respondingUnits", []];
-    private _assignedEMS = _incident getOrDefault ["assignedEMSUnits", []];
-    private _respondingEMS = _incident getOrDefault ["respondingEMSUnits", []];
-    private _visibleToPolice = _isPolice && {
-        _source in ["dispatcher", "zeus", "system"]
-        || GVAR(sharePoliceIncidents)
-        || {_personId in _assigned}
-        || {_personId in _responders}
-        || {(_incident getOrDefault ["createdBy", ""]) isEqualTo _personId}
-    };
-    private _visibleToEMS = _isEMS && {
-        (_incident getOrDefault ["emsRequested", false])
-        || {_personId in _assignedEMS}
-        || {_personId in _respondingEMS}
-    };
-    private _visible = _isDispatcher || _visibleToPolice || _visibleToEMS;
-    if (_visible) then {
-        _incidents pushBack _incident;
+    if ([_unit, _y] call FUNC(canViewIncident)) then {
+        if ((_y getOrDefault ["status", ""]) isEqualTo "Completed") then {
+            _completed pushBack _y;
+        } else {
+            _incidents pushBack _y;
+        };
     };
 } forEach (_incidentsTable get "records");
 
-private _roster = [];
-if (_isDispatcher || _isPolice || _isEMS) then {
-    {
-        private _record = _y;
-        private _role = ["police", "ems"] select (_record getOrDefault ["isEMS", false]);
-        private _isAssignableRole = _record getOrDefault ["isPolice", false]
-            || {_record getOrDefault ["isEMS", false]};
-        if (_isAssignableRole) then {
-            private _policeUnit = objectFromNetId (_record getOrDefault ["netId", ""]);
-            if (
-                !isNull _policeUnit
-                && {isPlayer _policeUnit}
-                && {alive _policeUnit}
-                && {if (_role isEqualTo "ems") then {[_policeUnit] call EFUNC(common,isEMS)} else {[_policeUnit] call EFUNC(common,isPolice)}}
-            ) then {
-                _roster pushBack createHashMapFromArray [
-                    ["id", _record getOrDefault ["id", ""]],
-                    ["name", _record getOrDefault ["fullName", name _policeUnit]],
-                    ["role", _role]
-                ];
-            };
-        };
-    } forEach (_personsTable get "records");
+// Old completed incidents are sent only on request.
+private _hasOlder = !_includeAll && {count _completed > MAX_COMPLETED_INCIDENTS};
+if (_hasOlder) then {
+    _completed = _completed apply { [parseNumber ((_x get "id") select [4]), _x] };
+    _completed = [_completed, [], { _x select 0 }, "DESCEND"] call BIS_fnc_sortBy;
+    _completed = (_completed select [0, MAX_COMPLETED_INCIDENTS]) apply { _x select 1 };
 };
+_incidents append _completed;
 
-TRACE_3("Sending dispatch snapshot: unit=%1 incidents=%2 roster=%3",_unit,count _incidents,count _roster);
-[QGVAR(dispatchSync), [_incidents, _roster], _unit] call CBA_fnc_targetEvent;
+// Later updates for these incidents carry only the changed fields.
+{
+    [_x, [_owner]] call FUNC(markDispatchKnownServer);
+} forEach _incidents;
+
+private _roster = [];
+{
+    _x params ["_units", "_role"];
+    {
+        private _personId = _x getVariable [QEGVAR(database,personId), ""];
+        if (alive _x && {isPlayer _x} && {_personId isNotEqualTo ""}) then {
+            _roster pushBack createHashMapFromArray [
+                ["id", _personId],
+                ["name", name _x],
+                ["role", _role]
+            ];
+        };
+    } forEach _units;
+} forEach [
+    [missionNamespace getVariable [QEGVAR(common,policeUnits), []], "police"],
+    [missionNamespace getVariable [QEGVAR(common,emsUnits), []], "ems"]
+];
+
+[QGVAR(dispatchSync), [_incidents, _roster, _hasOlder], _unit] call CBA_fnc_targetEvent;

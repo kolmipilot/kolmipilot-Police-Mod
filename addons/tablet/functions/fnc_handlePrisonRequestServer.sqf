@@ -9,7 +9,8 @@
 params [
     ["_senderOwner", -1, [0]],
     ["_officer", objNull, [objNull]],
-    ["_personId", "", [""]]
+    ["_personId", "", [""]],
+    ["_sentence", "", [""]]
 ];
 if (!isServer) exitWith {};
 
@@ -20,15 +21,7 @@ private _respond = {
         [QGVAR(prisonResponse), [_success, _code, _personId], _officer] call CBA_fnc_targetEvent;
     };
 };
-private _localServerRequest = remoteExecutedOwner == 0 && {!isNull _officer} && {local _officer};
-if (
-    isNull _officer
-    || {!isPlayer _officer}
-    || {!alive _officer}
-    || {!_localServerRequest && _senderOwner <= 0}
-    || {!_localServerRequest && {owner _officer != _senderOwner}}
-    || {remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}}
-) exitWith {
+if (!([_senderOwner, _officer] call EFUNC(common,isValidSender)) || {!alive _officer}) exitWith {
     ["invalid_request"] call _respond;
 };
 
@@ -103,6 +96,7 @@ _pending set [_ticketId, createHashMapFromArray [
     ["officer", _officer],
     ["officerName", name _officer],
     ["personId", _personId],
+    ["sentence", _sentence select [0, 200]],
     ["target", _target],
     ["position", _destination]
 ]];

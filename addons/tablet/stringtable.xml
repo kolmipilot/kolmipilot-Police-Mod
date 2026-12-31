@@ -9,6 +9,22 @@
             <English>Open Police Tablet</English>
             <Polish>Otwórz tablet policyjny</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Banner_Clean">
+            <English>NO ACTIVE WARRANTS</English>
+            <Polish>OSOBA NIEPOSZUKIWANA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Banner_EMS">
+            <English>EMERGENCY MEDICAL SERVICES</English>
+            <Polish>RATOWNICTWO MEDYCZNE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Banner_Police">
+            <English>POLICE OFFICER</English>
+            <Polish>FUNKCJONARIUSZ POLICJI</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Banner_Wanted">
+            <English>ACTIVE ARREST WARRANT</English>
+            <Polish>OSOBA POSZUKIWANA</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Btn_AddCrime">
             <English>+ Add Charge</English>
             <Polish>+ Dodaj wpis</Polish>
@@ -56,6 +72,14 @@
         <Key ID="STR_KOLMIP_Tablet_Component_Name">
             <English>Police Tablet</English>
             <Polish>Tablet policyjny</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Crime_Format">
+            <English>[%1] (Level %2) %3</English>
+            <Polish>[%1] (Poziom %2) %3</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Crime_FormatNotes">
+            <English>[%1] (Level %2) %3 - %4</English>
+            <Polish>[%1] (Poziom %2) %3 - %4</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Dispatch_Assign">
             <English>Assign selected unit</English>
@@ -160,6 +184,10 @@
         <Key ID="STR_KOLMIP_Tablet_Dispatch_LinkVehicle">
             <English>Vehicle</English>
             <Polish>Pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Dispatch_LoadOlder">
+            <English>Load older incidents...</English>
+            <Polish>Wczytaj starsze zgłoszenia...</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Dispatch_LocationFormat">
             <English>Map position: %1, %2</English>
@@ -421,6 +449,10 @@
             <English>Opens the Police Mobile Data Terminal interface</English>
             <Polish>Otwiera interfejs Mobilnego Terminala Policyjnego</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_List_LoadMore">
+            <English>Load more...</English>
+            <Polish>Wczytaj więcej...</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Modal_Crime_Charge">
             <English>Charge Title / Violation:</English>
             <Polish>Tytuł zarzutu / Wykroczenie:</Polish>
@@ -436,6 +468,14 @@
         <Key ID="STR_KOLMIP_Tablet_Modal_Crime_Title">
             <English>FILE CRIMINAL CHARGE / INFRACTION</English>
             <Polish>ZAREJESTRUJ ZARZUT / WYKROCZENIE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Modal_Wanted_Off">
+            <English>NOT WANTED (click to issue)</English>
+            <Polish>NIEPOSZUKIWANY (kliknij, aby ogłosić)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Modal_Wanted_On">
+            <English>WANTED (click to clear)</English>
+            <Polish>POSZUKIWANY (kliknij, aby odwołać)</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Modal_Wanted_Reason">
             <English>Warrant Reason / Details:</English>
@@ -613,6 +653,18 @@
             <English>Police Mobile Data Terminal</English>
             <Polish>Mobilny Terminal Policyjny</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prefix_Police">
+            <English>[POLICE]</English>
+            <Polish>[POLICJA]</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prefix_Towed">
+            <English>[TOWED]</English>
+            <Polish>[ODHOLOWANY]</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prefix_Wanted">
+            <English>[WANTED]</English>
+            <Polish>[POSZUKIWANY]</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Prison_AlreadyImprisoned">
             <English>This person has already been sent to prison.</English>
             <Polish>Ta osoba została już wysłana do więzienia.</Polish>
@@ -669,6 +721,10 @@
             <English>Person sent to prison; the record now notes the responsible officer and time.</English>
             <Polish>Osoba została wysłana do więzienia; rekord zawiera teraz informację o funkcjonariuszu i czasie.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Prison_Sentence">
+            <English>Sentence</English>
+            <Polish>Wyrok</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Prison_Status">
             <English>IN PRISON - RECORD LOCKED</English>
             <Polish>W WIĘZIENIU - REKORD ZABLOKOWANY</Polish>
@@ -681,6 +737,54 @@
             <English>Only an authorized police officer can send a person to prison.</English>
             <Polish>Tylko upoważniony funkcjonariusz może wysłać osobę do więzienia.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_Civilian">
+            <English>Civilian</English>
+            <Polish>Cywil</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_DrivingSuspended">
+            <English>Driver's license: SUSPENDED</English>
+            <Polish>Prawo jazdy: ZAWIESZONE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_DrivingValid">
+            <English>Driver's license: VALID</English>
+            <Polish>Prawo jazdy: WAŻNE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_GunNone">
+            <English>Firearms permit: NONE</English>
+            <Polish>Pozwolenie na broń: BRAK</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_GunValid">
+            <English>Firearms permit: VALID</English>
+            <Polish>Pozwolenie na broń: WAŻNE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_NoCrimes">
+            <English>No offenses on record.</English>
+            <Polish>Brak wykroczeń i przestępstw w kartotece.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_NoReason">
+            <English>Reason not given</English>
+            <Polish>Nie podano powodu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_NoVehicles">
+            <English>Registered vehicles: none</English>
+            <Polish>Zarejestrowane pojazdy: brak</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_Player">
+            <English>Player (UID: %1)</English>
+            <Polish>Gracz (UID: %1)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_Select">
+            <English>Select a person from the list or search to see the record.</English>
+            <Polish>Wybierz osobę z listy albo wyszukaj ją, aby zobaczyć kartotekę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_Vehicles">
+            <English>Registered vehicles: %1</English>
+            <Polish>Zarejestrowane pojazdy: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Record_WantedSuspect">
+            <English>Wanted suspect</English>
+            <Polish>Poszukiwany</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Role_Dispatcher">
             <English>Dispatcher / 911 operator</English>
             <Polish>Dyspozytor / operator 112</Polish>
@@ -692,6 +796,18 @@
         <Key ID="STR_KOLMIP_Tablet_Role_Police">
             <English>Police officer</English>
             <Polish>Funkcjonariusz policji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Search_Count">
+            <English>%1 records found</English>
+            <Polish>Znalezione wpisy: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Search_Failed">
+            <English>Search failed</English>
+            <Polish>Wyszukiwanie nie powiodło się</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Search_None">
+            <English>No records found</English>
+            <Polish>Nie znaleziono wpisów</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Setting_DeleteRecordAfterPrison">
             <English>Delete person record after sending to prison</English>
@@ -717,9 +833,37 @@
             <English>Plays acoustic UI feedback when interacting with the police tablet</English>
             <Polish>Odtwarza efekty dźwiękowe podczas korzystania z tabletu policyjnego</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Severity_1">
+            <English>Level 1 - Minor infraction (speeding, noise, parking)</English>
+            <Polish>Poziom 1 - Drobne wykroczenie (prędkość, hałas, parkowanie)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Severity_2">
+            <English>Level 2 - Misdemeanor (trespassing, disorderly conduct)</English>
+            <Polish>Poziom 2 - Wykroczenie (wtargnięcie, zakłócanie porządku)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Severity_3">
+            <English>Level 3 - Offense (resisting arrest, possession)</English>
+            <Polish>Poziom 3 - Występek (opór przy zatrzymaniu, posiadanie)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Severity_4">
+            <English>Level 4 - Major felony (armed robbery, assault, theft)</English>
+            <Polish>Poziom 4 - Ciężkie przestępstwo (rozbój, napaść, kradzież)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Severity_5">
+            <English>Level 5 - Capital offense (murder, kidnapping, terrorism)</English>
+            <Polish>Poziom 5 - Zbrodnia (zabójstwo, porwanie, terroryzm)</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Status_CrimeAdded">
             <English>New charge successfully filed.</English>
             <Polish>Nowy zarzut został pomyślnie zarejestrowany.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_CrimeFailed">
+            <English>The charge could not be saved.</English>
+            <Polish>Nie udało się zapisać zarzutu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_CrimeTitle">
+            <English>Enter the charge.</English>
+            <Polish>Wpisz treść zarzutu.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Status_Empty">
             <English>No matching records found in database.</English>
@@ -729,9 +873,45 @@
             <English>Database communication error or access denied.</English>
             <Polish>Błąd komunikacji z bazą danych lub brak dostępu.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_LicenseFailed">
+            <English>The license could not be updated.</English>
+            <Polish>Nie udało się zmienić uprawnienia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_Loaded">
+            <English>Record %1 loaded.</English>
+            <Polish>Wczytano wpis %1.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_Loading">
+            <English>Loading record %1...</English>
+            <Polish>Wczytywanie wpisu %1...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_NotFound">
+            <English>Record %1 was not found.</English>
+            <Polish>Nie znaleziono wpisu %1.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_NotesFailed">
+            <English>The notes could not be saved.</English>
+            <Polish>Nie udało się zapisać notatek.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_QueryDone">
+            <English>Query returned %1 records</English>
+            <Polish>Zapytanie zwróciło wpisy: %1</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Status_Ready">
             <English>System Ready. Secure link established.</English>
             <Polish>System gotowy. Bezpieczne połączenie aktywne.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_RecordDeleted">
+            <English>The viewed record was deleted.</English>
+            <Polish>Przeglądana kartoteka została usunięta.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_RefreshFailed">
+            <English>The record could not be refreshed.</English>
+            <Polish>Nie udało się odświeżyć wpisu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_Refreshed">
+            <English>Record refreshed.</English>
+            <Polish>Wpis odświeżony.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Status_Saved">
             <English>Record updated successfully.</English>
@@ -744,6 +924,10 @@
         <Key ID="STR_KOLMIP_Tablet_Status_Searching">
             <English>Querying central police database...</English>
             <Polish>Wyszukiwanie w centralnej bazie policji...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Status_WarrantFailed">
+            <English>The warrant could not be updated.</English>
+            <Polish>Nie udało się zmienić statusu poszukiwania.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Tab_Dispatch">
             <English>DISPATCH</English>
@@ -769,6 +953,14 @@
             <English>Police incident</English>
             <Polish>Zdarzenie policyjne</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Unknown">
+            <English>Unknown</English>
+            <Polish>Nieznane</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Unknown_Offense">
+            <English>Unknown offense</English>
+            <Polish>Nieznane wykroczenie</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_VehicleType_Civilian">
             <English>Civilian</English>
             <Polish>Cywilny</Polish>
@@ -789,6 +981,10 @@
             <English>Class</English>
             <Polish>Klasa</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Vehicle_EMSVehicle">
+            <English>EMS EMERGENCY VEHICLE</English>
+            <Polish>POJAZD POGOTOWIA</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Vehicle_NoOwner">
             <English>Not registered</English>
             <Polish>Nie zarejestrowano</Polish>
@@ -805,6 +1001,10 @@
             <English>Plate</English>
             <Polish>Tablica</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Tablet_Vehicle_PoliceVehicle">
+            <English>POLICE VEHICLE</English>
+            <Polish>POJAZD POLICJI</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Tablet_Vehicle_Registered">
             <English>Registered</English>
             <Polish>Zarejestrowany</Polish>
@@ -816,6 +1016,14 @@
         <Key ID="STR_KOLMIP_Tablet_Vehicle_Status">
             <English>Registration status</English>
             <Polish>Status rejestracji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Vehicle_TowEntry">
+            <English>Towed on %1. Reason: %2. Officer: %3</English>
+            <Polish>Odholowano: %1. Powód: %2. Policjant: %3</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Tablet_Vehicle_Towed">
+            <English>Towed</English>
+            <Polish>Odholowany</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Tablet_Vehicle_Wanted">
             <English>WANTED</English>

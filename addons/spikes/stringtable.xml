@@ -41,6 +41,14 @@
             <English>If enabled, spike strips remain active after puncturing a vehicle's tires</English>
             <Polish>Jeśli włączone, kolczatka pozostaje aktywna po przebiciu opon pojazdu</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Spikes_Setting_TyreResistChance">
+            <English>Tyre resistance chance (%)</English>
+            <Polish>Szansa, że opona wytrzyma (%)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Spikes_Setting_TyreResistChance_Tooltip">
+            <English>Chance for each tyre that the spikes do not puncture it. Half of these tyres are only partly damaged, the other half stay intact.</English>
+            <Polish>Szansa dla każdej opony, że kolce jej nie przebiją. Połowa takich opon jest tylko częściowo uszkodzona, a druga połowa zostaje cała.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Spikes_SpikeStripDeployed_DisplayName">
             <English>Spike Strip (Deployed)</English>
             <Polish>Kolczatka drogowa (Rozłożona)</Polish>

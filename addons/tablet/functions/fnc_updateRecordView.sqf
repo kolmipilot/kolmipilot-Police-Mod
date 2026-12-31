@@ -27,7 +27,7 @@ private _group = _display displayCtrl IDC_TABLET_RECORD_GROUP;
 _group ctrlShow true;
 
 private _id = _record getOrDefault ["id", ""];
-private _fullName = _record getOrDefault ["fullName", "Unknown"];
+private _fullName = _record getOrDefault ["fullName", LLSTRING(Unknown)];
 private _isPlayer = _record getOrDefault ["isPlayer", false];
 private _uid = _record getOrDefault ["uid", ""];
 private _netId = _record getOrDefault ["netId", ""];
@@ -72,35 +72,46 @@ if (_isDispatcher) then {_roles pushBack LLSTRING(Role_Dispatcher)};
 private _roleStr = if (_roles isNotEqualTo []) then {
     _roles joinString " / "
 } else {
-    ["Civilian", "Wanted Suspect"] select _isWanted
+    [LLSTRING(Record_Civilian), LLSTRING(Record_WantedSuspect)] select _isWanted
 };
-private _entityStr = if (_isPlayer) then { format ["Player (UID: %1)", _uid] } else { "AI" };
+private _entityStr = if (_isPlayer) then { format [LLSTRING(Record_Player), _uid] } else { "AI" };
 private _netIdStr = if (_netId isNotEqualTo "") then { format [" | NetID: %1", _netId] } else { "" };
 private _prisonStatus = if (_isImprisoned) then {format [" | %1", LLSTRING(Prison_Status)]} else {""};
+private _sentence = _record getOrDefault ["sentence", ""];
+if (_isImprisoned && _sentence isNotEqualTo "") then {
+    _prisonStatus = format ["%1 (%2: %3)", _prisonStatus, LLSTRING(Prison_Sentence), _sentence];
+};
 (_group controlsGroupCtrl IDC_TABLET_RECORD_SUBTITLE) ctrlSetText (format ["ID: %1 | %2 (%3)%4%5", _id, _roleStr, _entityStr, _netIdStr, _prisonStatus]);
 
 // Wanted Status Banner
 private _ctrlBadge = _group controlsGroupCtrl IDC_TABLET_RECORD_WANTED_BADGE;
 if (_isWanted) then {
-    private _reasonText = ["Unspecified Warrant", _wantedReason] select (_wantedReason isNotEqualTo "");
+    private _reasonText = [LLSTRING(Record_NoReason), _wantedReason] select (_wantedReason isNotEqualTo "");
     _ctrlBadge ctrlSetStructuredText parseText (format [
-        "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#b02020'> [!] ACTIVE ARREST WARRANT </t></t><br/><t size='0.85' color='#ff9999'>Warrant Reason: %1</t>",
+        "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#b02020'> [!] %1 </t></t><br/><t size='0.85' color='#ff9999'>%2: %3</t>",
+        LLSTRING(Banner_Wanted),
+        LLSTRING(Vehicle_WantedReason),
         _reasonText
     ]);
 } else {
     if (_isPolice) then {
         _ctrlBadge ctrlSetStructuredText parseText (format [
-            "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1a5276'> [POLICE] AUTHORIZED LAW ENFORCEMENT OFFICER </t></t><br/><t size='0.85' color='#a9cce3'>Department Officer ID: %1</t>",
+            "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1a5276'> %1 </t></t><br/><t size='0.85' color='#a9cce3'>ID: %2</t>",
+            LLSTRING(Banner_Police),
             _id
         ]);
     } else {
         if (_isEMS) then {
             _ctrlBadge ctrlSetStructuredText parseText (format [
-                "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#b9770e'> [EMS] AUTHORIZED EMERGENCY MEDICAL SERVICES </t></t><br/><t size='0.85' color='#f9e79f'>Certified Medical Responder | ID: %1</t>",
+                "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#b9770e'> %1 </t></t><br/><t size='0.85' color='#f9e79f'>ID: %2</t>",
+                LLSTRING(Banner_EMS),
                 _id
             ]);
         } else {
-            _ctrlBadge ctrlSetStructuredText parseText "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1e6b2c'> [OK] NO ACTIVE WARRANTS </t></t><br/><t size='0.85' color='#99e6aa'>Subject has no outstanding warrants on file.</t>";
+            _ctrlBadge ctrlSetStructuredText parseText (format [
+                "<t size='1.1' font='RobotoCondensedBold' color='#ffffff' shadow='1'><t bgcolor='#1e6b2c'> %1 </t></t>",
+                LLSTRING(Banner_Clean)
+            ]);
         };
     };
 };
@@ -108,28 +119,28 @@ if (_isWanted) then {
 // Driving License
 private _ctrlLicDrive = _group controlsGroupCtrl IDC_TABLET_RECORD_LIC_DRIVE;
 if (_drivingLic) then {
-    _ctrlLicDrive ctrlSetText "Driver's License: VALID";
+    _ctrlLicDrive ctrlSetText LLSTRING(Record_DrivingValid);
     _ctrlLicDrive ctrlSetTextColor [0.3, 0.9, 0.4, 1];
 } else {
-    _ctrlLicDrive ctrlSetText "Driver's License: SUSPENDED";
+    _ctrlLicDrive ctrlSetText LLSTRING(Record_DrivingSuspended);
     _ctrlLicDrive ctrlSetTextColor [1.0, 0.35, 0.35, 1];
 };
 
 // Firearms License
 private _ctrlLicGun = _group controlsGroupCtrl IDC_TABLET_RECORD_LIC_GUN;
 if (_gunLic) then {
-    _ctrlLicGun ctrlSetText "Firearms Permit: VALID";
+    _ctrlLicGun ctrlSetText LLSTRING(Record_GunValid);
     _ctrlLicGun ctrlSetTextColor [0.3, 0.9, 0.4, 1];
 } else {
-    _ctrlLicGun ctrlSetText "Firearms Permit: REVOKED/NONE";
+    _ctrlLicGun ctrlSetText LLSTRING(Record_GunNone);
     _ctrlLicGun ctrlSetTextColor [0.75, 0.75, 0.75, 1];
 };
 
 // Vehicles
 private _vehiclesText = if (_vehicles isNotEqualTo []) then {
-    format ["Registered Vehicles: %1", _vehicles joinString ", "]
+    format [LLSTRING(Record_Vehicles), _vehicles joinString ", "]
 } else {
-    "Registered Vehicles: None on file"
+    LLSTRING(Record_NoVehicles)
 };
 (_group controlsGroupCtrl IDC_TABLET_RECORD_VEHICLES) ctrlSetText _vehiclesText;
 
@@ -141,20 +152,20 @@ private _ctrlCrimes = _group controlsGroupCtrl IDC_TABLET_RECORD_CRIMES_LIST;
 lbClear _ctrlCrimes;
 
 if (count _crimes == 0) then {
-    private _idx = _ctrlCrimes lbAdd "No criminal offenses or violations on record.";
+    private _idx = _ctrlCrimes lbAdd LLSTRING(Record_NoCrimes);
     _ctrlCrimes lbSetColor [_idx, [0.4, 0.8, 0.4, 1]];
 } else {
     {
         private _crime = _x;
-        private _title = _crime getOrDefault ["title", "Unknown Offense"];
+        private _title = _crime getOrDefault ["title", LLSTRING(Unknown_Offense)];
         private _sev = _crime getOrDefault ["severity", 1];
         private _date = _crime getOrDefault ["date", "N/A"];
         private _cNotes = _crime getOrDefault ["notes", ""];
 
         private _crimeStr = if (_cNotes isNotEqualTo "") then {
-            format ["[%1] (Lvl %2) %3 — %4", _date, _sev, _title, _cNotes]
+            format [LLSTRING(Crime_FormatNotes), _date, _sev, _title, _cNotes]
         } else {
-            format ["[%1] (Lvl %2) %3", _date, _sev, _title]
+            format [LLSTRING(Crime_Format), _date, _sev, _title]
         };
 
         private _idx = _ctrlCrimes lbAdd _crimeStr;

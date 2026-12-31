@@ -1,21 +1,10 @@
 #include "..\script_component.hpp"
 #include "..\UI\defineRes.hpp"
 
-params [["_control", controlNull, [controlNull]]];
+params [["_slotIndex", -1, [0]]];
 
-if (isNull _control || {isNull player}) exitWith {false};
+if (isNull player) exitWith {false};
 
-private _slotIds = [
-    IDC_RADIAL_SLOT_01,
-    IDC_RADIAL_SLOT_02,
-    IDC_RADIAL_SLOT_03,
-    IDC_RADIAL_SLOT_04,
-    IDC_RADIAL_SLOT_05,
-    IDC_RADIAL_SLOT_06,
-    IDC_RADIAL_SLOT_07,
-    IDC_RADIAL_SLOT_08
-];
-private _slotIndex = _slotIds find (ctrlIDC _control);
 private _displayWeapons = uiNamespace getVariable [QGVAR(displayWeapons), []];
 
 if (_slotIndex < 0 || {_slotIndex >= count _displayWeapons}) exitWith {false};

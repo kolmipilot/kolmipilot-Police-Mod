@@ -1,59 +1,47 @@
 #include "defineRes.hpp"
 
-#define RADIAL_SLOT_W QUOTE(0.16 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_H QUOTE(0.07 * safezoneH)
-
-#define RADIAL_SLOT_01_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.18 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_01_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.02 * safezoneH)
-#define RADIAL_SLOT_02_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.34 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_02_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.095 * safezoneH)
-#define RADIAL_SLOT_03_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.35 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_03_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.22 * safezoneH)
-#define RADIAL_SLOT_04_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.34 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_04_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.35 * safezoneH)
-#define RADIAL_SLOT_05_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.18 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_05_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.43 * safezoneH)
-#define RADIAL_SLOT_06_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.02 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_06_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.35 * safezoneH)
-#define RADIAL_SLOT_07_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.01 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_07_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.22 * safezoneH)
-#define RADIAL_SLOT_08_X QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + 0.02 * safezoneH * safezoneH / safezoneW)
-#define RADIAL_SLOT_08_Y QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.095 * safezoneH)
-
-class GVAR(RadialText) {
-    deletable = 0;
+class GVAR(RadialPicture) {
+    deletable = 1;
     fade = 0;
     access = 0;
     type = 0;
     idc = -1;
-    style = 2;
+    // Picture
+    style = 48;
     x = 0;
     y = 0;
     w = 0;
     h = 0;
-    colorBackground[] = {0.05, 0.08, 0.11, 0.92};
-    colorText[] = {0.94, 0.97, 1, 1};
-    colorShadow[] = {0, 0, 0, 0.8};
-    shadow = 1;
-    font = "RobotoCondensedBold";
-    sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.95)";
+    colorBackground[] = {0, 0, 0, 0};
+    colorText[] = {1, 1, 1, 1};
+    font = "RobotoCondensed";
+    sizeEx = 0;
+    lineSpacing = 0;
+    shadow = 0;
     text = "";
-    lineSpacing = 1;
 };
 
-class GVAR(RadialButton): GVAR(RadialText) {
-    type = 11;
-    style = 48;
-    color[] = {1, 1, 1, 1};
-    colorActive[] = {1, 1, 1, 1};
-    colorDisabled[] = {1, 1, 1, 0.5};
-    colorFocused[] = {1, 1, 1, 1};
-    default = 0;
-    soundEnter[] = {"\A3\ui_f\data\sound\RscButton\soundEnter", 0.09, 1};
-    soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush", 0.09, 1};
-    soundClick[] = {"\A3\ui_f\data\sound\RscButton\soundClick", 0.09, 1};
-    soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape", 0.09, 1};
-    onMouseButtonClick = QUOTE(call FUNC(selectRadialWeapon));
+class GVAR(RadialLabel) {
+    deletable = 1;
+    fade = 0;
+    access = 0;
+    type = 13;
+    idc = -1;
+    style = 0;
+    x = 0;
+    y = 0;
+    w = 0;
+    h = 0;
+    colorText[] = {1, 1, 1, 1};
+    size = QUOTE(0.019 * safeZoneH);
+    shadow = 1;
+    text = "";
+    class Attributes {
+        font = "RobotoCondensed";
+        color = "#ffffff";
+        align = "center";
+        shadow = 1;
+    };
 };
 
 class GVAR(radialMenu) {
@@ -61,204 +49,40 @@ class GVAR(radialMenu) {
     movingEnable = 0;
     enableSimulation = 1;
     onLoad = QUOTE(call FUNC(onRadialMenuLoad));
+    onMouseMoving = QUOTE([_this select 0] call FUNC(updateRadialSelection));
+    onMouseButtonDown = QUOTE(call FUNC(onRadialMenuClick));
 
     class controlsBackground {
-        class SlotBackground01: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_01;
-            x = RADIAL_SLOT_01_X;
-            y = RADIAL_SLOT_01_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
+        class Wheel: GVAR(RadialPicture) {
+            x = QUOTE(safeZoneX + (safeZoneW - RADIAL_SIZE_W) / 2);
+            y = QUOTE(safeZoneY + (safeZoneH - RADIAL_SIZE_H) / 2);
+            w = QUOTE(RADIAL_SIZE_W);
+            h = QUOTE(RADIAL_SIZE_H);
+            text = QPATHTOF(data\wheel_ca.paa);
         };
-
-        class SlotBackground02: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_02;
-            x = RADIAL_SLOT_02_X;
-            y = RADIAL_SLOT_02_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
+        class Highlight: Wheel {
+            idc = IDC_RADIAL_HIGHLIGHT;
             text = "";
-        };
-
-        class SlotBackground03: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_03;
-            x = RADIAL_SLOT_03_X;
-            y = RADIAL_SLOT_03_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class SlotBackground04: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_04;
-            x = RADIAL_SLOT_04_X;
-            y = RADIAL_SLOT_04_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class SlotBackground05: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_05;
-            x = RADIAL_SLOT_05_X;
-            y = RADIAL_SLOT_05_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class SlotBackground06: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_06;
-            x = RADIAL_SLOT_06_X;
-            y = RADIAL_SLOT_06_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class SlotBackground07: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_07;
-            x = RADIAL_SLOT_07_X;
-            y = RADIAL_SLOT_07_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class SlotBackground08: GVAR(RadialText) {
-            idc = IDC_RADIAL_FALLBACK_08;
-            x = RADIAL_SLOT_08_X;
-            y = RADIAL_SLOT_08_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class CenterHub: GVAR(RadialText) {
-            idc = IDC_RADIAL_CENTER;
-            x = QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 + (0.52 * safezoneH * safezoneH / safezoneW - 0.14 * safezoneH * safezoneH / safezoneW) / 2);
-            y = QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.195 * safezoneH);
-            w = QUOTE(0.14 * safezoneH * safezoneH / safezoneW);
-            h = QUOTE(0.07 * safezoneH);
-            colorBackground[] = {0.08, 0.19, 0.29, 0.96};
-            text = "0\nCARRIED";
         };
     };
 
     class controls {
-        class EquipmentSlot01: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_01;
-            x = RADIAL_SLOT_01_X;
-            y = RADIAL_SLOT_01_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
+        class WeaponPicture: GVAR(RadialPicture) {
+            idc = IDC_RADIAL_PICTURE;
+            // Picture that keeps its proportions
+            style = 2096;
+            x = QUOTE(safeZoneX + safeZoneW / 2 - 0.15 * RADIAL_SIZE_W);
+            y = QUOTE(safeZoneY + safeZoneH / 2 - 0.155 * RADIAL_SIZE_H);
+            w = QUOTE(0.30 * RADIAL_SIZE_W);
+            h = QUOTE(0.15 * RADIAL_SIZE_H);
         };
-
-        class EquipmentSlot02: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_02;
-            x = RADIAL_SLOT_02_X;
-            y = RADIAL_SLOT_02_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot03: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_03;
-            x = RADIAL_SLOT_03_X;
-            y = RADIAL_SLOT_03_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot04: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_04;
-            x = RADIAL_SLOT_04_X;
-            y = RADIAL_SLOT_04_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot05: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_05;
-            x = RADIAL_SLOT_05_X;
-            y = RADIAL_SLOT_05_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot06: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_06;
-            x = RADIAL_SLOT_06_X;
-            y = RADIAL_SLOT_06_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot07: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_07;
-            x = RADIAL_SLOT_07_X;
-            y = RADIAL_SLOT_07_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EquipmentSlot08: GVAR(RadialButton) {
-            idc = IDC_RADIAL_SLOT_08;
-            x = RADIAL_SLOT_08_X;
-            y = RADIAL_SLOT_08_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-        };
-
-        class EmptyNotice: GVAR(RadialText) {
-            idc = IDC_RADIAL_EMPTY;
-            x = RADIAL_SLOT_01_X;
-            y = RADIAL_SLOT_01_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class OverflowNotice: GVAR(RadialText) {
-            idc = IDC_RADIAL_OVERFLOW;
-            x = RADIAL_SLOT_08_X;
-            y = RADIAL_SLOT_08_Y;
-            w = RADIAL_SLOT_W;
-            h = RADIAL_SLOT_H;
-            text = "";
-        };
-
-        class PreviewNotice: GVAR(RadialText) {
-            style = 2;
-            colorBackground[] = {0, 0, 0, 0};
-            colorText[] = {0.78, 0.84, 0.89, 1};
-            font = "RobotoCondensed";
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.72)";
-            x = QUOTE(safezoneX + (safezoneW - 0.52 * safezoneH * safezoneH / safezoneW) / 2 - 0.10 * safezoneH * safezoneH / safezoneW);
-            y = QUOTE(safezoneY + (safezoneH - 0.52 * safezoneH) / 2 + 0.502 * safezoneH);
-            w = QUOTE(0.52 * safezoneH * safezoneH / safezoneW + 0.20 * safezoneH * safezoneH / safezoneW);
-            h = QUOTE(0.016 * safezoneH);
-            text = CSTRING(Radial_ClickToEquip);
+        class WeaponText: GVAR(RadialLabel) {
+            idc = IDC_RADIAL_TEXT;
+            x = QUOTE(safeZoneX + safeZoneW / 2 - 0.20 * RADIAL_SIZE_W);
+            y = QUOTE(safeZoneY + safeZoneH / 2);
+            w = QUOTE(0.40 * RADIAL_SIZE_W);
+            h = QUOTE(0.16 * RADIAL_SIZE_H);
+            size = QUOTE(0.022 * safeZoneH);
         };
     };
 };
-
-#undef RADIAL_SLOT_W
-#undef RADIAL_SLOT_H
-#undef RADIAL_SLOT_01_X
-#undef RADIAL_SLOT_01_Y
-#undef RADIAL_SLOT_02_X
-#undef RADIAL_SLOT_02_Y
-#undef RADIAL_SLOT_03_X
-#undef RADIAL_SLOT_03_Y
-#undef RADIAL_SLOT_04_X
-#undef RADIAL_SLOT_04_Y
-#undef RADIAL_SLOT_05_X
-#undef RADIAL_SLOT_05_Y
-#undef RADIAL_SLOT_06_X
-#undef RADIAL_SLOT_06_Y
-#undef RADIAL_SLOT_07_X
-#undef RADIAL_SLOT_07_Y
-#undef RADIAL_SLOT_08_X
-#undef RADIAL_SLOT_08_Y

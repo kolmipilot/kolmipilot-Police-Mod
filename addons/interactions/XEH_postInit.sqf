@@ -2,13 +2,8 @@
 #include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 if (isServer) then {
-    [QGVAR(encounterRequest), {
-        call FUNC(handleEncounterRequestServer);
-    }] call CBA_fnc_addEventHandler;
-
-    [QGVAR(playerDocumentRequestServer), {
-        call FUNC(handlePlayerDocumentRequestServer);
-    }] call CBA_fnc_addEventHandler;
+    [QGVAR(encounterRequest), LINKFUNC(handleEncounterRequestServer)] call EFUNC(common,addRequestHandler);
+    [QGVAR(playerDocumentRequestServer), LINKFUNC(handlePlayerDocumentRequestServer)] call EFUNC(common,addRequestHandler);
 };
 
 [QGVAR(applyEncounterAction), {
@@ -38,7 +33,7 @@ if (hasInterface) then {
         "",
         {
             params ["_target", "_player"];
-            [QGVAR(encounterRequest), [clientOwner, _player, _target, "arrest"]] call CBA_fnc_serverEvent;
+            [QGVAR(encounterRequest), [_player, _target, "arrest"]] call EFUNC(common,sendServerRequest);
         },
         {
             params ["_target", "_player"];
@@ -60,7 +55,7 @@ if (hasInterface) then {
         "",
         {
             params ["_target", "_player"];
-            [QGVAR(encounterRequest), [clientOwner, _player, _target, "release"]] call CBA_fnc_serverEvent;
+            [QGVAR(encounterRequest), [_player, _target, "release"]] call EFUNC(common,sendServerRequest);
         },
         {
             params ["_target", "_player"];
@@ -78,7 +73,7 @@ if (hasInterface) then {
         "",
         {
             params ["_target", "_player"];
-            [QGVAR(encounterRequest), [clientOwner, _player, _target, "release"]] call CBA_fnc_serverEvent;
+            [QGVAR(encounterRequest), [_player, _target, "release"]] call EFUNC(common,sendServerRequest);
         },
         {
             params ["_target", "_player"];

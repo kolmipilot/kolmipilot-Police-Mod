@@ -56,8 +56,8 @@ if (_effectiveIsEMS) then {
 private _result = ["persons", _person] call FUNC(setRecordServer);
 _result params ["_success", "_recordId"];
 if (_success) then {
-    [QGVAR(recordChanged), ["persons", _recordId, "save"]] call CBA_fnc_globalEvent;
-    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_globalEvent;
+    ["persons", _recordId, "save"] call FUNC(notifyChangeServer);
+    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_localEvent;
 };
 if (_effectiveIsEMS) then {
     [_unit, "ems"] call FUNC(registerAssignedRoleVehicle);

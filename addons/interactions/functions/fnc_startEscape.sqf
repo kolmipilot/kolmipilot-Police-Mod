@@ -108,7 +108,7 @@ private _fnc_triggerAttack = {
 
     [_unit, true, false] call _fnc_clearEscapeState;
 
-    private _group = createGroup east;
+    private _group = createGroup [east, true];
     [_unit] joinSilent _group;
     _group setBehaviour "COMBAT";
     _group setCombatMode "RED";
@@ -151,7 +151,7 @@ private _fnc_runWaypoint = {
 
     if (
         _unit getVariable [QGVAR(surrenderedForPolice), false]
-        || {_unit getVariable [QEGVAR(captives,isSurrendering), false]}
+        || {_unit getVariable ["ace_captives_isSurrendering", false]}
     ) exitWith {
         TRACE_1("runWaypoint detected external surrender",_unit);
         [_unit, _fnc_clearEscapeState] call _fnc_triggerSurrender;
@@ -181,7 +181,7 @@ private _fnc_runWaypoint = {
         [_unit, _nearestPolice, _dangerous, _escapeCount, _fnc_clearEscapeState] call _fnc_triggerAttack;
     };
 
-    // Szansa na przerwanie ucieczki rośnie wraz ze zmęczeniem (_escapeCount) i bliskością policji
+    // Fatigue and nearby police raise the chance that the escape ends.
     private _corneredBonus = [0, 30] select (_distToPolice < 20);
     private _breakChance = if (_dangerous >= 10) then {
         0

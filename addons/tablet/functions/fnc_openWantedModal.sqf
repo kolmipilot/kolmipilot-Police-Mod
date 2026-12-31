@@ -28,10 +28,10 @@ GVAR(modalWantedState) = _isWanted;
 
 private _ctrlToggle = _display displayCtrl IDC_TABLET_MODAL_WANTED_CHECK;
 if (_isWanted) then {
-    _ctrlToggle ctrlSetText "STATUS: WANTED (Click to clear warrant)";
+    _ctrlToggle ctrlSetText LLSTRING(Modal_Wanted_On);
     _ctrlToggle ctrlSetBackgroundColor [0.65, 0.15, 0.15, 1];
 } else {
-    _ctrlToggle ctrlSetText "STATUS: NOT WANTED (Click to issue warrant)";
+    _ctrlToggle ctrlSetText LLSTRING(Modal_Wanted_Off);
     _ctrlToggle ctrlSetBackgroundColor [0.15, 0.45, 0.25, 1];
 };
 
@@ -41,3 +41,4 @@ _ctrlReason ctrlSetText _reason;
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_BG) ctrlShow true;
 (_display displayCtrl IDC_TABLET_MODAL_WANTED_GROUP) ctrlShow true;
+ctrlSetFocus (_display displayCtrl IDC_TABLET_MODAL_WANTED_REASON);

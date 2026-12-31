@@ -22,9 +22,9 @@ if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {_dangerLe
 };
 
 if (_dangerLevel < 0) then {
-    _unit setVariable [QGVAR(dangerLevel), -1, true];
+    _unit setVariable [QGVAR(dangerLevel), -1];
 } else {
-    _unit setVariable [QGVAR(dangerLevel), round _dangerLevel, true];
+    _unit setVariable [QGVAR(dangerLevel), round _dangerLevel];
 };
 
 true

@@ -17,6 +17,4 @@
 
 params [["_spike", objNull, [objNull]]];
 
-if (isServer) then {
-    [_spike] call FUNC(unregisterSpikeStripServer);
-};
+GVAR(activeSpikes) = GVAR(activeSpikes) - [_spike, objNull];

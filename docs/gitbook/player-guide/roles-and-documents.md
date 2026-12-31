@@ -6,7 +6,7 @@
 - **Dispatcher (`isDispatcher`)** — Access to Dispatch incident creation and unit/EMS assignment. Can be combined with `isPolice`.
 - **EMS (`isEMS`)** — Access to the tablet Dispatch tab to view and respond to EMS support requests without police database tools.
 
-<!-- TODO: Explain how roles interact when combined and how mission makers assign them. -->
+Roles can be combined, and the unit gets the access of every role it has. Mission makers assign roles with Eden attributes, the **Configure Person Status** module or Zeus. A player keeps the roles after respawn.
 
 ## Player Documents & Identification
 

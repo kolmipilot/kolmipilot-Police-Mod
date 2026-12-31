@@ -11,6 +11,7 @@ class CfgPatches {
             "kolmip_main",
             "kolmip_common",
             "kolmip_database",
+            "kolmip_interactions",
             "kolmip_tablet",
             "A3_Modules_F",
             "cba_xeh",
@@ -18,6 +19,8 @@ class CfgPatches {
             "cba_events"
         };
         units[] = {
+            QGVAR(moduleCustomMission),
+            QGVAR(moduleMissionDirector),
             QGVAR(moduleMissionSpawnPoint)
         };
         weapons[] = {};

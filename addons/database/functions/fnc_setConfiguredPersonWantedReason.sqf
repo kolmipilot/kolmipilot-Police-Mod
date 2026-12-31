@@ -19,5 +19,5 @@ params [
 ];
 if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")}) exitWith { false };
 
-_unit setVariable [QGVAR(wantedReason), _wantedReason, true];
+_unit setVariable [QGVAR(wantedReason), _wantedReason];
 [_unit] call FUNC(registerConfiguredPersonEden)

@@ -22,12 +22,13 @@ if (
 ) exitWith {};
 
 GVAR(prisonTargetRecordId) = GVAR(currentRecordId);
-private _name = _record getOrDefault ["fullName", "Unknown"];
-(_display displayCtrl IDC_TABLET_MODAL_PRISON_QUESTION) ctrlSetText format [
+private _name = _record getOrDefault ["fullName", LLSTRING(Unknown)];
+(_display displayCtrl IDC_TABLET_MODAL_PRISON_QUESTION) ctrlSetStructuredText parseText format [
     LLSTRING(Prison_ConfirmText),
-    _name
+    (_name splitString "<>&") joinString ""
 ];
 
+(_display displayCtrl IDC_TABLET_MODAL_PRISON_SENTENCE) ctrlSetText "";
 private _chargesControl = _display displayCtrl IDC_TABLET_MODAL_PRISON_CHARGES;
 lbClear _chargesControl;
 private _crimes = _record getOrDefault ["criminalRecord", []];
@@ -36,14 +37,14 @@ if (_crimes isEqualTo []) then {
 } else {
     {
         private _crime = _x;
-        private _title = _crime getOrDefault ["title", "Unknown offense"];
+        private _title = _crime getOrDefault ["title", LLSTRING(Unknown_Offense)];
         private _severity = _crime getOrDefault ["severity", 1];
         private _date = _crime getOrDefault ["date", "N/A"];
         private _notes = _crime getOrDefault ["notes", ""];
         private _chargeText = if (_notes isEqualTo "") then {
-            format ["[%1] (Level %2) %3", _date, _severity, _title]
+            format [LLSTRING(Crime_Format), _date, _severity, _title]
         } else {
-            format ["[%1] (Level %2) %3 - %4", _date, _severity, _title, _notes]
+            format [LLSTRING(Crime_FormatNotes), _date, _severity, _title, _notes]
         };
         _chargesControl lbAdd _chargeText;
     } forEach _crimes;
@@ -52,3 +53,4 @@ if (_crimes isEqualTo []) then {
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_PRISON_BG) ctrlShow true;
 (_display displayCtrl IDC_TABLET_MODAL_PRISON_GROUP) ctrlShow true;
+ctrlSetFocus (_display displayCtrl IDC_TABLET_MODAL_PRISON_SENTENCE);

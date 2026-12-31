@@ -26,8 +26,5 @@ if (!isServer || _tableName isEqualTo "" || _recordId isEqualTo "") exitWith { c
 private _table = [_tableName] call FUNC(getTableServer);
 if (isNil "_table") exitWith { createHashMap };
 
-private _records = _table get "records";
-private _idStr = if (_recordId isEqualType 0) then { str _recordId } else { _recordId };
-
-private _record = _records getOrDefault [_idStr, _records getOrDefault [_recordId, createHashMap]];
-+_record
+if (_recordId isEqualType 0) then { _recordId = str _recordId };
++((_table get "records") getOrDefault [_recordId, createHashMap])

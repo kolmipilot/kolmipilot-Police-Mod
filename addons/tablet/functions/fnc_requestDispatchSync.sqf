@@ -4,7 +4,7 @@
  * Description: Requests the server's current dispatch incident and assignable-unit snapshot.
  *
  * Arguments:
- * None
+ * 0: "all" to include old completed incidents <STRING> (Default: "")
  *
  * Return Value:
  * None
@@ -12,5 +12,6 @@
  * Public: No
  */
 
+params [["_scope", "", [""]]];
 if (!hasInterface || {isNull player}) exitWith {};
-[QGVAR(dispatchRequestServer), [clientOwner, player, "sync", createHashMap]] call CBA_fnc_serverEvent;
+[QGVAR(dispatchRequestServer), [player, "sync", _scope]] call EFUNC(common,sendServerRequest);

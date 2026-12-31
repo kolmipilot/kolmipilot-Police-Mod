@@ -27,7 +27,8 @@ params [
     ["_criteria", createHashMap, [createHashMap]],
     ["_callback", {}, [{}]],
     ["_customArgs", []],
-    ["_maxResults", -1, [0]]
+    ["_maxResults", -1, [0]],
+    ["_offset", 0, [0]]
 ];
 
 if (_tableName isEqualTo "") exitWith { "" };
@@ -36,32 +37,10 @@ if (_maxResults <= 0) then {
     _maxResults = GVAR(maxSearchResults);
 };
 
-if (isServer && !hasInterface) exitWith {
-    private _results = [_tableName, _criteria, _maxResults] call FUNC(queryServer);
-    if (_callback isNotEqualTo {}) then {
-        [_results, _customArgs, true] call _callback;
-    };
-    _results
-};
-
-if (isServer && hasInterface) exitWith {
-    if (GVAR(requirePoliceAuth) && {!([player] call EFUNC(common,isPolice))}) exitWith {
-        if (_callback isNotEqualTo {}) then {
-            [{
-                params ["_cb", "_args"];
-                [[], _args, false] call _cb;
-            }, [_callback, _customArgs]] call CBA_fnc_execNextFrame;
-        };
-        "UNAUTHORIZED"
-    };
-    private _results = [_tableName, _criteria, _maxResults] call FUNC(queryServer);
-    if (_callback isNotEqualTo {}) then {
-        [{
-            params ["_cb", "_res", "_args"];
-            [_res, _args, true] call _cb;
-        }, [_callback, _results, _customArgs]] call CBA_fnc_execNextFrame;
-    };
-    "LOCAL_SYNC"
-};
-
-[QGVAR(queryServer), [clientOwner, player, _tableName, _criteria, _maxResults], _callback, _customArgs] call FUNC(requestServer)
+[
+    QGVAR(queryServer),
+    [player, _tableName, _criteria, _maxResults, _offset],
+    _callback,
+    _customArgs,
+    [[], false]
+] call FUNC(requestServer)

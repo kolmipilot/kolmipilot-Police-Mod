@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="Towing">
+        <Key ID="STR_KOLMIP_Towing_Action_Release">
+            <English>Release from the car park</English>
+            <Polish>Wydaj z parkingu policyjnego</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Action_Tow">
+            <English>Have the vehicle towed</English>
+            <Polish>Odholuj pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Module_Impound">
+            <English>Police Car Park</English>
+            <Polish>Parking policyjny</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Module_Impound_Description">
+            <English>Towed vehicles are parked here, facing the direction of the module. Without this module they are removed.</English>
+            <Polish>Tutaj trafiają odholowane pojazdy, ustawione w kierunku modułu. Bez tego modułu są usuwane.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Module_Radius">
+            <English>Radius (meters)</English>
+            <Polish>Promień (metry)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Module_Radius_Description">
+            <English>Free places are searched within this distance.</English>
+            <Polish>W tej odległości szukane jest wolne miejsce.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Cancelled">
+            <English>Towing was cancelled because somebody is in the vehicle.</English>
+            <Polish>Odholowanie przerwano, bo ktoś jest w pojeździe.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Ordered">
+            <English>The tow truck will take the vehicle in %1 seconds.</English>
+            <Polish>Laweta zabierze pojazd za %1 s.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Owner">
+            <English>Your vehicle %1 was towed. Reason: %2</English>
+            <Polish>Twój pojazd %1 odholowano. Powód: %2</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Parked">
+            <English>%1 was towed to the police car park.</English>
+            <Polish>%1: pojazd stoi na parkingu policyjnym.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Released">
+            <English>The vehicle was released.</English>
+            <Polish>Pojazd wydano.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Msg_Removed">
+            <English>%1 was towed away.</English>
+            <Polish>%1: pojazd odholowano.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Progress_Report">
+            <English>Calling a tow truck...</English>
+            <Polish>Wzywanie lawety...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Abandoned">
+            <English>Abandoned vehicle</English>
+            <Polish>Pojazd porzucony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Arrest">
+            <English>Driver arrested</English>
+            <Polish>Kierowca zatrzymany</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Damaged">
+            <English>Wrecked or not roadworthy</English>
+            <Polish>Pojazd rozbity lub niesprawny</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Documents">
+            <English>No valid documents</English>
+            <Polish>Brak ważnych dokumentów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Evidence">
+            <English>Secured as evidence</English>
+            <Polish>Zabezpieczony jako dowód</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Reason_Parking">
+            <English>Illegal parking</English>
+            <Polish>Nieprawidłowe parkowanie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Setting_Delay">
+            <English>Tow truck arrival time (s)</English>
+            <Polish>Czas przyjazdu lawety (s)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Setting_Delay_Tooltip">
+            <English>Time between the report and the removal of the vehicle. The vehicle is locked during that time.</English>
+            <Polish>Czas od zgłoszenia do zabrania pojazdu. W tym czasie pojazd jest zamknięty.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Setting_Enabled">
+            <English>Enable towing</English>
+            <Polish>Włącz odholowywanie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Towing_Setting_Enabled_Tooltip">
+            <English>Police officers can have empty vehicles and wrecks towed.</English>
+            <Polish>Policjanci mogą odholować puste pojazdy i wraki.</Polish>
+        </Key>
+    </Package>
+</Project>

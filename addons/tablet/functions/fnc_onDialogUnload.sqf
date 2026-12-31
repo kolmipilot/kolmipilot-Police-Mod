@@ -20,3 +20,4 @@ GVAR(currentRecord) = createHashMap;
 GVAR(currentRecordId) = "";
 GVAR(isSearching) = false;
 GVAR(isSaving) = false;
+[QEGVAR(database,subscribeServer), [player, false]] call EFUNC(common,sendServerRequest);

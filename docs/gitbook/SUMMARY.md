@@ -20,6 +20,7 @@
 
 * [Eden 3DEN Attributes](mission-makers/eden-attributes.md)
 * [Eden Modules](mission-makers/eden-modules.md)
+* [Dynamic Interventions](mission-makers/dynamic-interventions.md)
 * [Zeus Modules](mission-makers/zeus-modules.md)
 * [Multiplayer & Performance](mission-makers/multiplayer-and-performance.md)
 

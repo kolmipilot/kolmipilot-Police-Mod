@@ -31,14 +31,14 @@ GVAR(currentRecord) set ["notes", _newNotes];
 GVAR(isSaving) = true;
 [LLSTRING(Status_Saving), "loading"] call FUNC(setStatus);
 
-[GVAR(currentRecord), {
+["persons", GVAR(currentRecordId), createHashMapFromArray [["notes", _newNotes]], {
     params ["_res", "_args", "_success"];
 
     GVAR(isSaving) = false;
 
     if (!_success) exitWith {
-        ["Failed to save notes on server.", "error"] call FUNC(setStatus);
+        [LLSTRING(Status_NotesFailed), "error"] call FUNC(setStatus);
     };
 
     [LLSTRING(Status_Saved), "success"] call FUNC(setStatus);
-}] call EFUNC(database,savePerson);
+}] call EFUNC(database,patchRecord);

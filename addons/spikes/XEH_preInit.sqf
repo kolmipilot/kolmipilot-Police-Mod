@@ -6,6 +6,9 @@ PREP_RECOMPILE_START;
 #include "XEH_PREP.hpp"
 PREP_RECOMPILE_END;
 
+GVAR(activeSpikes) = [];
+GVAR(monitorHandle) = -1;
+
 // Register CBA settings
 [
     QGVAR(enableSpikes),
@@ -30,7 +33,16 @@ PREP_RECOMPILE_END;
     "CHECKBOX",
     [LLSTRING(Setting_PunctureAllWheels), LLSTRING(Setting_PunctureAllWheels_Tooltip)],
     [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
-    true,
+    false,
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(tyreResistChance),
+    "SLIDER",
+    [LLSTRING(Setting_TyreResistChance), LLSTRING(Setting_TyreResistChance_Tooltip)],
+    [QUOTE(MOD_NAME), QUOTE(COMPONENT_BEAUTIFIED)],
+    [0, 100, 10, 0],
     1
 ] call CBA_fnc_addSetting;
 

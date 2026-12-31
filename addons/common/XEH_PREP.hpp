@@ -1,6 +1,12 @@
+PREP(addRequestHandler);
 PREP(empty);
 PREP(findNearestPatrol);
-PREP(isPolice);
-PREP(setPolice);
+PREP(getOwner);
 PREP(isEMS);
+PREP(isPolice);
+PREP(isValidSender);
+PREP(receiveServerRequest);
+PREP(sendServerRequest);
 PREP(setEMS);
+PREP(setPolice);
+PREP(transferRoles);

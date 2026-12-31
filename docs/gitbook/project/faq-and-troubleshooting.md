@@ -4,11 +4,11 @@
 
 ### Why can't a player open the Police Tablet even though it is in their inventory?
 
-<!-- TODO: Explain `kolmip_database_requirePoliceAuth` and assigning `Police`, `Dispatcher`, or `EMS` role in Eden/Zeus. -->
+The tablet requires a role when `kolmip_database_requirePoliceAuth` is enabled. Give the unit the police, dispatcher or EMS role in Eden or Zeus.
 
 ### Why aren't all AI civilians visible in the Police Tablet?
 
-<!-- TODO: Explain on-demand registration vs pre-configured units to avoid server/network lag. -->
+Records are created on demand to keep the server fast. A civilian appears after a check or when a mission maker configures the person. With encounter registration disabled, only configured people appear.
 
 ## Diagnostics & Bug Reports
 

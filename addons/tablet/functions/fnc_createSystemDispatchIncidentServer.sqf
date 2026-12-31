@@ -14,8 +14,7 @@ if (isNil "_table") exitWith {
 private _data = _mission getOrDefault ["data", createHashMap];
 private _title = _data getOrDefault ["title", ""];
 private _description = _data getOrDefault ["description", ""];
-if (toUpper (_title select [0, 4]) isEqualTo "STR_") then { _title = localize _title; };
-if (toUpper (_description select [0, 4]) isEqualTo "STR_") then { _description = localize _description; };
+// Stringtable keys are localized by each client.
 private _position = _data getOrDefault ["pos", [0, 0, 0]];
 private _nextId = _table getOrDefault ["nextId", 1000];
 _table set ["nextId", _nextId + 1];
@@ -27,6 +26,7 @@ private _incident = createHashMapFromArray [
     ["position", [_position select 0, _position select 1, 0]],
     ["status", "Open"],
     ["source", "system"],
+    ["locationName", _data getOrDefault ["districtName", ""]],
     ["missionId", _missionId],
     ["missionType", _mission getOrDefault ["type", ""]],
     ["createdBy", ""],

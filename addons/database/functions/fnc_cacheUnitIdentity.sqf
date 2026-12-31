@@ -20,5 +20,5 @@ if (_identityName isNotEqualTo "" && _identityName isNotEqualTo "Error: No unit"
     _unit setVariable [QGVAR(cachedIdentityName), _identityName, true];
 };
 if (isPlayer _unit) then {
-    _unit setVariable [QGVAR(cachedIdentityUid), getPlayerUID _unit, true];
+    _unit setVariable [QGVAR(cachedIdentityUid), getPlayerUID _unit];
 };

@@ -33,7 +33,7 @@ call FUNC(closeWantedModal);
     _args params ["_wantedState", "_wantedReason"];
 
     if (!_success) exitWith {
-        ["Failed to update warrant status on server.", "error"] call FUNC(setStatus);
+        [LLSTRING(Status_WarrantFailed), "error"] call FUNC(setStatus);
     };
 
     // Update local record and view
@@ -44,5 +44,5 @@ call FUNC(closeWantedModal);
     [LLSTRING(Status_Saved), "success"] call FUNC(setStatus);
 
     // Refresh search list to update wanted tags / filter
-    call FUNC(searchPersons);
+    [] call FUNC(searchPersons);
 }, [GVAR(modalWantedState), _reason]] call EFUNC(database,setWantedStatus);

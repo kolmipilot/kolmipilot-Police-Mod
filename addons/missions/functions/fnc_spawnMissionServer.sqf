@@ -53,18 +53,22 @@ private _missionData = createHashMapFromArray [
     ["description", _description],
     ["districtName", _spawnPoint getOrDefault ["districtName", ""]],
     ["autoDispatch", _missionDef getOrDefault ["autoDispatch", true]],
+    ["onArrivalFn", _missionDef getOrDefault ["onArrivalFn", {}]],
+    ["tickFn", _missionDef getOrDefault ["tickFn", {}]],
     ["extra", _extraData]
 ];
 
 private _cleanupFn = _missionDef getOrDefault ["cleanupFn", {}];
-private _missionId = [_id, "default", _spawnPointId, _objects, _groups, _cleanupFn, _missionData] call FUNC(registerMissionServer);
+private _missionId = [_id, _missionDef getOrDefault ["source", "default"], _spawnPointId, _objects, _groups, _cleanupFn, _missionData] call FUNC(registerMissionServer);
 if (_missionId isEqualTo "") exitWith { "" };
 
 private _mission = GVAR(activeMissions) get _missionId;
+_missionDef set ["lastUsed", CBA_missionTime];
 if (_missionData getOrDefault ["autoDispatch", true]) then {
     private _incidentId = [_missionId, _mission] call EFUNC(tablet,createSystemDispatchIncidentServer);
     _mission set ["incidentId", _incidentId];
 };
+[_missionId, _mission, _missionDef, _spawnPoint] call FUNC(runSpawnCodeServer);
 [QGVAR(missionReady), [_missionId, _mission, _missionDef, _spawnPoint]] call CBA_fnc_localEvent;
 
 _missionId

@@ -48,7 +48,7 @@ if (count _record == 0 || {(_record getOrDefault ["netId", ""]) isNotEqualTo net
 private _responseCode = "";
 if (missionNamespace getVariable [QGVAR(deleteRecordAfterPrison), false]) then {
     if (["persons", _personId] call EFUNC(database,deleteRecordServer)) then {
-        [QEGVAR(database,recordChanged), ["persons", _personId, "delete"]] call CBA_fnc_globalEvent;
+        ["persons", _personId, "delete"] call EFUNC(database,notifyChangeServer);
         _responseCode = "sent_deleted";
     };
 } else {
@@ -59,11 +59,14 @@ if (missionNamespace getVariable [QGVAR(deleteRecordAfterPrison), false]) then {
         _request get "officerName",
         systemTime
     ];
-    _record set ["notes", format ["%1%2%3", _oldNotes, _separator, _prisonNote]];
-    _record set ["isImprisoned", true];
-    private _saveResult = ["persons", _record] call EFUNC(database,setRecordServer);
+    private _saveResult = ["persons", _personId, createHashMapFromArray [
+        ["notes", format ["%1%2%3", _oldNotes, _separator, _prisonNote]],
+        ["isImprisoned", true],
+        ["sentence", _request getOrDefault ["sentence", ""]],
+        ["isWanted", false],
+        ["wantedReason", ""]
+    ], true] call EFUNC(database,patchRecordServer);
     if (_saveResult select 0) then {
-        [QEGVAR(database,recordChanged), ["persons", _personId, "save"]] call CBA_fnc_globalEvent;
         _responseCode = "sent_retained";
     };
 };

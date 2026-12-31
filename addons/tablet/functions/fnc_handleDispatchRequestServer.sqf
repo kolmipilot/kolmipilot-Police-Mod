@@ -26,18 +26,8 @@ private _sendResponse = {
     params ["_success", "_code"];
     [QGVAR(dispatchResponse), [_success, _code], _unit] call CBA_fnc_targetEvent;
 };
-private _isLocalServerRequest = isServer && {remoteExecutedOwner == 0} && {!isNull _unit} && {local _unit};
-TRACE_1("Dispatch request is local server request: %1",_isLocalServerRequest);
-if (
-    !isServer
-    || {isNull _unit}
-    || {!isPlayer _unit}
-    || {!alive _unit}
-    || {!_isLocalServerRequest && _senderOwner <= 0}
-    || {!_isLocalServerRequest && {owner _unit != _senderOwner}}
-    || {remoteExecutedOwner > 0 && {remoteExecutedOwner != _senderOwner}}
-) exitWith {
-    TRACE_4("Dispatch request rejected by sender validation: sender=%1 unit=%2 action=%3 remoteOwner=%4",_senderOwner,_unit,_action,remoteExecutedOwner);
+if (!([_senderOwner, _unit] call EFUNC(common,isValidSender)) || {!alive _unit}) exitWith {
+    TRACE_3("Dispatch request rejected by sender validation: sender=%1 unit=%2 action=%3",_senderOwner,_unit,_action);
 };
 
 private _isPolice = [_unit] call EFUNC(common,isPolice);
@@ -51,7 +41,7 @@ if (!_isPolice && {!_isEMS} && {!_isDispatcher} && {!_isZeusCreate}) exitWith {
 if (_isZeusCreate) then {_action = "create"};
 
 if (_action isEqualTo "sync") exitWith {
-    [_unit] call FUNC(syncDispatchServer);
+    [_unit, _data isEqualTo "all"] call FUNC(syncDispatchServer);
     [true, "synced"] call _sendResponse;
 };
 
@@ -330,15 +320,8 @@ switch (_action) do {
         };
 
         private _personId = _unit getVariable [QEGVAR(database,personId), ""];
-        private _source = _incident getOrDefault ["source", ""];
-        private _assignedUnits = _incident getOrDefault ["assignedUnits", []];
         private _respondingUnits = _incident getOrDefault ["respondingUnits", []];
-        private _canView = _source in ["dispatcher", "zeus"]
-            || GVAR(sharePoliceIncidents)
-            || {_personId in _assignedUnits}
-            || {_personId in _respondingUnits}
-            || {(_incident getOrDefault ["createdBy", ""]) isEqualTo _personId};
-        if (!_canView) exitWith {
+        if !([_unit, _incident] call FUNC(canViewIncident)) exitWith {
             [false, "unauthorized"] call _sendResponse;
         };
 
@@ -464,7 +447,7 @@ switch (_action) do {
             private _notes = _incident getOrDefault ["notes", []];
             _notes pushBack createHashMapFromArray [
                 ["author", name _unit],
-                ["date", str (systemTime)],
+                ["date", call EFUNC(database,getDateText)],
                 ["text", _noteText],
                 ["linkedRecordType", _linkType],
                 ["linkedRecordId", _linkId],

@@ -29,10 +29,22 @@ if (_cleanupFn isEqualType {} && {_cleanupFn isNotEqualTo {}}) then {
 
 private _objects = _mission getOrDefault ["objects", []];
 {
-    if (!isNull _x && {!isPlayer _x}) then {
+    // A vehicle that a player took over or that stands on the police car park stays in the world.
+    if (!isNull _x && {!isPlayer _x} && {!(_x getVariable [QEGVAR(towing,isTowed), false])} && {(crew _x) findIf { isPlayer _x } == -1}) then {
         deleteVehicle _x;
     };
 } forEach _objects;
+
+// Records created for this mission are removed unless an officer edited them.
+{
+    _x params ["_tableName", "_recordId"];
+    private _record = [_tableName, _recordId] call EFUNC(database,getRecordServer);
+    private _entity = objectFromNetId (_record getOrDefault ["netId", ""]);
+    if (count _record > 0 && {!(_record getOrDefault ["edited", false])} && {isNull _entity || {_entity in _objects && {(crew _entity) findIf { isPlayer _x } == -1}}}) then {
+        [_tableName, _recordId] call EFUNC(database,deleteRecordServer);
+        [_tableName, _recordId, "delete"] call EFUNC(database,notifyChangeServer);
+    };
+} forEach (_mission getOrDefault ["recordIds", []]);
 
 private _groups = _mission getOrDefault ["groups", []];
 {

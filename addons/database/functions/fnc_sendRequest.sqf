@@ -18,17 +18,20 @@
 
 params [
     ["_callback", {}, [{}]],
-    ["_customArgs", []]
+    ["_customArgs", []],
+    ["_failureData", createHashMap]
 ];
 
-if (isNil QGVAR(pendingRequests)) then {
-    GVAR(pendingRequests) = createHashMap;
-    GVAR(requestCounter) = 0;
-};
-
 GVAR(requestCounter) = GVAR(requestCounter) + 1;
-private _requestId = format ["REQ_%1_%2_%3", clientOwner, round (diag_tickTime * 100), GVAR(requestCounter)];
+private _requestId = format ["REQ_%1", GVAR(requestCounter)];
+GVAR(pendingRequests) set [_requestId, [_callback, _customArgs]];
 
-GVAR(pendingRequests) set [_requestId, [_callback, _customArgs, diag_tickTime]];
+// A lost reply must not leave the caller waiting forever.
+[{
+    params ["_requestId", "_failureData"];
+    if (_requestId in GVAR(pendingRequests)) then {
+        [_requestId, false, _failureData] call FUNC(handleResponse);
+    };
+}, [_requestId, _failureData], REQUEST_TIMEOUT] call CBA_fnc_waitAndExecute;
 
 _requestId

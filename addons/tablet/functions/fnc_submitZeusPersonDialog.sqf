@@ -21,5 +21,5 @@ private _data = createHashMapFromArray [
     ["wantedReason", ctrlText (_display displayCtrl IDC_ZEUS_PERSON_WANTED_REASON)]
 ];
 TRACE_2("Submitting Zeus person registration: target=%1 data=%2",_target,_data);
-[QGVAR(zeusRegistrationRequest), [clientOwner, player, "person", _data]] call CBA_fnc_serverEvent;
+[QGVAR(zeusRegistrationRequest), [player, "person", _data]] call EFUNC(common,sendServerRequest);
 closeDialog 0;

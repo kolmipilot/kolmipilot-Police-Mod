@@ -33,7 +33,7 @@ _pos set [2, 0];
 private _dir = getDir _unit + 90;
 
 // Tell server to spawn and register the deployed spike strip
-[QGVAR(deploySpikeStripServer), [_unit, _pos, _dir]] call CBA_fnc_serverEvent;
+[QGVAR(deploySpikeStripServer), [_unit, _pos, _dir]] call EFUNC(common,sendServerRequest);
 
 // Clear deploying cooldown flag after a brief animation pause
 [

@@ -1,101 +1,79 @@
 #include "..\script_component.hpp"
 #include "..\UI\defineRes.hpp"
+/*
+ * Author: kolmipilot
+ * Description: Fills the equipment wheel with the carried weapons.
+ *
+ * Arguments:
+ * 0: Display <DISPLAY>
+ *
+ * Return Value:
+ * None
+ *
+ * Public: No
+ */
 
 params [["_display", displayNull, [displayNull]]];
-
 if (isNull _display || {isNull player}) exitWith {};
 
-TRACE_2("Refreshing radial inventory for display=%1 player=%2",_display,player);
+{ ctrlDelete _x } forEach (_display getVariable [QGVAR(segmentControls), []]);
 
-private _radialWeapons = [player] call FUNC(getRadialWeapons);
-private _weaponClasses = _radialWeapons apply {_x select 0};
-private _currentWeaponIndex = _weaponClasses find (currentWeapon player);
-uiNamespace setVariable [QGVAR(displayWeapons), _weaponClasses];
-
-private _slotIds = [
-    IDC_RADIAL_SLOT_01,
-    IDC_RADIAL_SLOT_02,
-    IDC_RADIAL_SLOT_03,
-    IDC_RADIAL_SLOT_04,
-    IDC_RADIAL_SLOT_05,
-    IDC_RADIAL_SLOT_06,
-    IDC_RADIAL_SLOT_07,
-    IDC_RADIAL_SLOT_08
-];
-private _fallbackIds = [
-    IDC_RADIAL_FALLBACK_01,
-    IDC_RADIAL_FALLBACK_02,
-    IDC_RADIAL_FALLBACK_03,
-    IDC_RADIAL_FALLBACK_04,
-    IDC_RADIAL_FALLBACK_05,
-    IDC_RADIAL_FALLBACK_06,
-    IDC_RADIAL_FALLBACK_07,
-    IDC_RADIAL_FALLBACK_08
-];
-private _slotCount = count _slotIds;
+private _weaponClasses = ([player] call FUNC(getRadialWeapons)) apply { _x select 0 };
 private _weaponCount = count _weaponClasses;
+// The last segment shows how many weapons did not fit.
+private _displayCount = [_weaponCount, RADIAL_MAX_SEGMENTS - 1] select (_weaponCount > RADIAL_MAX_SEGMENTS);
+private _segmentCount = (_weaponCount max RADIAL_MIN_SEGMENTS) min RADIAL_MAX_SEGMENTS;
+TRACE_3("Refreshing radial menu: weapons=%1 shown=%2 segments=%3",_weaponClasses,_displayCount,_segmentCount);
 
-{
-    private _control = _display displayCtrl _x;
-    TRACE_2("Radial slot idc=%1 missing=%2",_x,isNull _control);
-    _control ctrlShow false;
-    _control ctrlEnable false;
-    (_display displayCtrl (_fallbackIds select _forEachIndex)) ctrlSetText "";
-} forEach _slotIds;
-
-private _center = _display displayCtrl IDC_RADIAL_CENTER;
-TRACE_1("Radial center control missing=%1",isNull _center);
-_center ctrlSetText format ["%1\n%2",_weaponCount,LLSTRING(Radial_Carried)];
-TRACE_2("Radial controls=%1 carried handgun count=%2",_slotIds,_weaponCount);
-
-private _emptyNotice = _display displayCtrl IDC_RADIAL_EMPTY;
-private _overflowNotice = _display displayCtrl IDC_RADIAL_OVERFLOW;
-_emptyNotice ctrlShow false;
-_overflowNotice ctrlShow false;
-
-if (_weaponCount isEqualTo 0) exitWith {
-    private _emptyControl = _display displayCtrl (_slotIds select 0);
-    _emptyControl ctrlShow false;
-    _emptyNotice ctrlSetText LLSTRING(Radial_Empty);
-    _emptyNotice ctrlShow true;
+private _centerX = safeZoneX + safeZoneW / 2;
+private _centerY = safeZoneY + safeZoneH / 2;
+private _controls = [];
+private _fnc_create = {
+    params ["_class", "_position"];
+    private _control = _display ctrlCreate [_class, -1];
+    _control ctrlSetPosition _position;
+    _control ctrlCommit 0;
+    _controls pushBack _control;
+    _control
 };
 
-private _displayCount = _weaponCount min _slotCount;
-if (_weaponCount > _slotCount) then {
-    _displayCount = _slotCount - 1;
-};
+private _step = 360 / _segmentCount;
+for "_index" from 0 to (_segmentCount - 1) do {
+    // The first segment is at the top. Its borders are half a segment away.
+    private _separator = [QGVAR(RadialPicture), [
+        _centerX - RADIAL_SIZE_W / 2, _centerY - RADIAL_SIZE_H / 2, RADIAL_SIZE_W, RADIAL_SIZE_H
+    ]] call _fnc_create;
+    _separator ctrlSetText QPATHTOF(data\separator_ca.paa);
+    _separator ctrlSetAngle [(_index + 0.5) * _step, 0.5, 0.5];
 
-for "_index" from 0 to (_displayCount - 1) do {
-    private _weaponClass = _weaponClasses select _index;
-    private _displayName = getText (configFile >> "CfgWeapons" >> _weaponClass >> "displayName");
-
-    if (_displayName isEqualTo "") then {
-        _displayName = _weaponClass;
+    private _x = _centerX + 0.372 * sin (_index * _step) * RADIAL_SIZE_W;
+    private _y = _centerY - 0.372 * cos (_index * _step) * RADIAL_SIZE_H;
+    private _label = "";
+    if (_index < _displayCount) then {
+        private _weaponClass = _weaponClasses select _index;
+        private _icon = [QGVAR(RadialPicture), [
+            _x - 0.090 * RADIAL_SIZE_W, _y - 0.063 * RADIAL_SIZE_H, 0.180 * RADIAL_SIZE_W, 0.090 * RADIAL_SIZE_H
+        ]] call _fnc_create;
+        _icon ctrlSetText ([_weaponClass] call FUNC(getRadialIcon));
+        if (_weaponClass isEqualTo currentWeapon player) then {
+            _icon ctrlSetTextColor [0.55, 0.80, 1, 1];
+        };
+        _label = [_weaponClass] call FUNC(getRadialName);
+    } else {
+        if (_index == RADIAL_MAX_SEGMENTS - 1) then {
+            _label = format [LLSTRING(Radial_More), _weaponCount - _displayCount];
+        };
     };
-
-    private _picture = getText (configFile >> "CfgWeapons" >> _weaponClass >> "picture");
-    private _control = _display displayCtrl (_slotIds select _index);
-    private _fallbackControl = _display displayCtrl (_fallbackIds select _index);
-    _control ctrlSetText _picture;
-    if (_picture isEqualTo "") then {
-        _fallbackControl ctrlSetText _displayName;
+    if (_label isNotEqualTo "") then {
+        private _text = [QGVAR(RadialLabel), [
+            _x - 0.095 * RADIAL_SIZE_W, _y + 0.030 * RADIAL_SIZE_H, 0.190 * RADIAL_SIZE_W, 0.065 * RADIAL_SIZE_H
+        ]] call _fnc_create;
+        _text ctrlSetStructuredText parseText _label;
     };
-    _control ctrlSetTooltip _displayName;
-    _control ctrlShow true;
-    _control ctrlEnable true;
-    TRACE_4("Showing equipment slot %1 class=%2 displayName=%3 picture=%4",_index,_weaponClass,_displayName,_picture);
 };
 
-if (_currentWeaponIndex >= 0 && _currentWeaponIndex < _displayCount) then {
-    private _currentWeaponControl = _display displayCtrl (_slotIds select _currentWeaponIndex);
-    ctrlSetFocus _currentWeaponControl;
-};
-
-if (_weaponCount > _slotCount) then {
-    private _overflowControl = _display displayCtrl (_slotIds select (_slotCount - 1));
-    _overflowControl ctrlSetText "";
-    _overflowControl ctrlShow true;
-    _overflowControl ctrlEnable false;
-    _overflowNotice ctrlSetText format [LLSTRING(Radial_More),_weaponCount - _displayCount];
-    _overflowNotice ctrlShow true;
-};
+_display setVariable [QGVAR(segmentControls), _controls];
+_display setVariable [QGVAR(segmentCount), _segmentCount];
+_display setVariable [QGVAR(selectedSegment), -2];
+uiNamespace setVariable [QGVAR(displayWeapons), _weaponClasses select [0, _displayCount]];
+[_display] call FUNC(updateRadialSelection);

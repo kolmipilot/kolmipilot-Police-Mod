@@ -19,7 +19,8 @@ params [
     ["_criteria", createHashMap, [createHashMap]],
     ["_callback", {}, [{}]],
     ["_customArgs", []],
-    ["_maxResults", -1, [0]]
+    ["_maxResults", -1, [0]],
+    ["_offset", 0, [0]]
 ];
 
-["vehicles", _criteria, _callback, _customArgs, _maxResults] call FUNC(query)
+["vehicles", _criteria, _callback, _customArgs, _maxResults, _offset] call FUNC(query)

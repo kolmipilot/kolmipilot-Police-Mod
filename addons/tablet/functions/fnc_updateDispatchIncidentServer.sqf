@@ -15,46 +15,43 @@
 params [["_incident", createHashMap, [createHashMap]]];
 if (!isServer || {count _incident == 0}) exitWith {};
 
-private _source = _incident getOrDefault ["source", ""];
-private _assigned = _incident getOrDefault ["assignedUnits", []];
-private _responders = _incident getOrDefault ["respondingUnits", []];
-private _assignedEMS = _incident getOrDefault ["assignedEMSUnits", []];
-private _respondingEMS = _incident getOrDefault ["respondingEMSUnits", []];
-private _emsRequested = _incident getOrDefault ["emsRequested", false];
-private _creatorId = _incident getOrDefault ["createdBy", ""];
-private _recipients = allPlayers;
-if (!isMultiplayer && {hasInterface} && {!isNull player}) then {
-    _recipients pushBackUnique player;
-};
+private _incidentId = _incident getOrDefault ["id", ""];
+private _snapshot = GVAR(dispatchSnapshots) getOrDefault [_incidentId, [createHashMap, []]];
+_snapshot params ["_previous", "_knownOwners"];
+
+private _changes = createHashMap;
 {
-    private _unit = _x;
-    if (alive _unit) then {
-        private _personId = _unit getVariable [QEGVAR(database,personId), ""];
-        private _isDispatcher = [_unit] call EFUNC(database,isDispatcher);
-        private _isPolice = [_unit] call EFUNC(common,isPolice);
-        private _isEMS = [_unit] call EFUNC(common,isEMS);
-        private _visibleToPolice = _isPolice && {
-            _source in ["dispatcher", "zeus", "system"]
-            || GVAR(sharePoliceIncidents)
-            || {_personId in _assigned}
-            || {_personId in _responders}
-            || _personId isEqualTo _creatorId
-        };
-        private _visibleToEMS = _isEMS && {
-            _emsRequested
-            || {_personId in _assignedEMS}
-            || {_personId in _respondingEMS}
-        };
-        if (_isDispatcher || _visibleToPolice || _visibleToEMS) then {
-            #ifdef DEBUG_MODE_FULL
-            private _incidentId = _incident getOrDefault ["id", ""];
-            TRACE_2("Sending incident update: id=%1 recipient=%2",_incidentId,_unit);
-            #endif
-            [
-                QGVAR(dispatchUpdate),
-                [_incident],
-                _unit
-            ] call CBA_fnc_targetEvent;
+    if !(_x in _previous && {(_previous get _x) isEqualTo _y}) then {
+        _changes set [_x, _y];
+    };
+} forEach _incident;
+
+private _fullOwners = [];
+private _deltaOwners = [];
+private _recipients = [allPlayers, [player]] select (!isMultiplayer);
+{
+    if (alive _x && {[_x, _incident] call FUNC(canViewIncident)}) then {
+        private _owner = [_x] call EFUNC(common,getOwner);
+        if (_owner in _knownOwners) then {
+            _deltaOwners pushBackUnique _owner;
+        } else {
+            _fullOwners pushBackUnique _owner;
         };
     };
 } forEach _recipients;
+
+{
+    [QGVAR(dispatchUpdate), [_incidentId, _incident, true], _x] call CBA_fnc_ownerEvent;
+} forEach _fullOwners;
+if (count _changes > 0) then {
+    {
+        [QGVAR(dispatchUpdate), [_incidentId, _changes, false], _x] call CBA_fnc_ownerEvent;
+    } forEach _deltaOwners;
+};
+
+// A client that missed this update gets the full incident next time.
+GVAR(dispatchSnapshots) set [_incidentId, [+_incident, _fullOwners + _deltaOwners]];
+
+if ((_previous getOrDefault ["status", ""]) isNotEqualTo (_incident getOrDefault ["status", ""])) then {
+    [QGVAR(incidentStatusChanged), [_incidentId, _incident]] call CBA_fnc_localEvent;
+};

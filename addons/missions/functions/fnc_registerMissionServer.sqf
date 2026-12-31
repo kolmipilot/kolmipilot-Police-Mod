@@ -63,6 +63,13 @@ private _mission = createHashMapFromArray [
     ["objects", _objects],
     ["groups", _groups],
     ["cleanupFn", _cleanupFn],
+    ["onArrivalFn", _data getOrDefault ["onArrivalFn", {}]],
+    ["tickFn", _data getOrDefault ["tickFn", {}]],
+    ["arrived", false],
+    ["hasPeople", _objects findIf { _x isKindOf "CAManBase" } != -1],
+    ["center", _data getOrDefault ["pos", [0, 0, 0]]],
+    ["recordIds", []],
+    ["nextDispatchTry", 0],
     ["data", _data]
 ];
 

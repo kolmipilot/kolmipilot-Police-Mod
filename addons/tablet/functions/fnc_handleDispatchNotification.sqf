@@ -27,4 +27,6 @@ private _message = if (_notificationType isEqualTo "ems_requested") then {
 } else {
     LLSTRING(Dispatch_Notification_Assigned)
 };
-systemChat format [_message, _title, _description];
+private _incident = createHashMapFromArray [["title", _title], ["description", _description]];
+[_incident] call FUNC(localizeIncident);
+systemChat format [_message, _incident get "title", _incident get "description"];
