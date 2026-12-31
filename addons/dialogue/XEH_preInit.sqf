@@ -8,6 +8,7 @@ PREP_RECOMPILE_END;
 
 GVAR(overheadTexts) = [];
 GVAR(sessionId) = -1;
+GVAR(person) = objNull;
 
 if (isServer) then {
     GVAR(sessions) = createHashMap;

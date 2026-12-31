@@ -35,7 +35,13 @@ if (_icon isEqualTo "") then {
         case "Shotgun": { "shotgun" };
         case "SniperRifle": { "sniper" };
         case "MachineGun": { "machinegun" };
-        default { ["rifle", "pistol"] select (getNumber (_config >> "type") == TYPE_WEAPON_HANDGUN) };
+        default {
+            switch (getNumber (_config >> "type")) do {
+                case TYPE_WEAPON_HANDGUN: { "pistol" };
+                case TYPE_WEAPON_SECONDARY: { "launcher" };
+                default { "rifle" };
+            }
+        };
     };
 };
 format [QPATHTOF(data\icon_%1_ca.paa), _icon]

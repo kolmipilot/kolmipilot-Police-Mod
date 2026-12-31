@@ -113,39 +113,42 @@ switch (_choice) do {
             _facts set ["name", _name];
             [_session, "identity_provided"] call FUNC(setStateServer);
             ["id_give"] call _fnc_reply;
-            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_Identity), [_name]];
+            private _number = _record getOrDefault ["id", ""];
+            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_Identity), [_name, [_number, LSTRING(System_NoNumber)] select (_number isEqualTo "")]];
         } else {
             [_session, "uncooperative"] call FUNC(setStateServer);
             ["id_refuse"] call _fnc_reply;
             if (_insisted) then { [_session] call FUNC(tryEscapeServer) };
         };
     };
+    // The database is checked outside the conversation, so nothing from the record is shown here.
     case "check": {
-        [_session, "database_check"] call FUNC(setStateServer);
+        _session set ["menu", "check"];
+        _lines = [];
+    };
+    case "check_back": {
+        _session set ["menu", ""];
+        _lines = [];
+    };
+    // The officer's computer does these and closes the window.
+    case "radio_id";
+    case "radio_license";
+    case "tablet": {
+        _lines = [];
+    };
+    case "wanted": {
+        _session set ["menu", ""];
         private _record = [_person] call EFUNC(database,registerEncounterServer);
-        _facts set ["checked", true];
-        if ((_record getOrDefault ["id", ""]) isEqualTo "") exitWith {
-            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_NoRecord)];
-            [_session, "cooperative"] call FUNC(setStateServer);
-        };
-        if (!(_record getOrDefault ["drivingLicense", true])) then {
-            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_NoLicense)];
-        };
-        private _crimes = count (_record getOrDefault ["criminalRecord", []]);
-        if (_crimes > 0) then { _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_Crimes), [_crimes]] };
-
         if (_record getOrDefault ["isWanted", false]) then {
             _facts set ["wanted", true];
             [_session, "wanted_revealed"] call FUNC(setStateServer);
-            private _reason = _record getOrDefault ["wantedReason", ""];
-            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_Wanted), [[_reason, LSTRING(System_NoReason)] select (_reason isEqualTo "")]];
             [["wanted_unaware", "wanted_aware"] select (_profile get "knowsWantedStatus")] call _fnc_reply;
             [_session, 30] call FUNC(changeStressServer);
             [_session] call FUNC(tryEscapeServer);
         } else {
-            // A clean result says nothing about crimes that are not in the database.
-            [_session, "cooperative"] call FUNC(setStateServer);
-            _lines pushBack [SPEAKER_SYSTEM, LSTRING(System_Clean)];
+            ["wanted_deny"] call _fnc_reply;
+            [_session, 15] call FUNC(changeStressServer);
+            [TRUST_PRESSURE] call FUNC(changeTrustServer);
         };
     };
     case "search";

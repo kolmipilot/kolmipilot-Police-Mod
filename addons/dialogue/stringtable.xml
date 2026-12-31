@@ -238,12 +238,12 @@
             <Polish>Proszę się uspokoić.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_Check">
-            <English>Check the person in the database</English>
-            <Polish>Sprawdź osobę w bazie</Polish>
+            <English>Check the data from the ID...</English>
+            <Polish>Sprawdź dane z dokumentu...</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_End">
-            <English>End the conversation</English>
-            <Polish>Zakończ rozmowę</Polish>
+            <English>Leave, you can come back later (Esc)</English>
+            <Polish>Odejdź, możesz wrócić później (Esc)</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_Explain">
             <English>Explain the reason for the stop</English>
@@ -269,6 +269,14 @@
             <English>What are you doing here?</English>
             <Polish>Co pan tutaj robi?</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_RadioId">
+            <English>Radio check: identity</English>
+            <Polish>Sprawdź przez radio: tożsamość</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_RadioLicense">
+            <English>Radio check: driving license</English>
+            <Polish>Sprawdź przez radio: prawo jazdy</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_Release">
             <English>You are free to go.</English>
             <Polish>Jest pan wolny.</Polish>
@@ -276,6 +284,10 @@
         <Key ID="STR_KOLMIP_Dialogue_Choice_Search">
             <English>May I check your things?</English>
             <Polish>Czy mogę sprawdzić pana rzeczy?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Tablet">
+            <English>Check on the tablet</English>
+            <Polish>Sprawdź na tablecie</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_TicketDisorder">
             <English>Ticket: disturbing the peace</English>
@@ -292,6 +304,10 @@
         <Key ID="STR_KOLMIP_Dialogue_Choice_TicketSpeeding">
             <English>Ticket: speeding</English>
             <Polish>Mandat: przekroczenie prędkości</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Wanted">
+            <English>You are wanted by the police.</English>
+            <Polish>Jest pan osobą poszukiwaną.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_Choice_Warning">
             <English>I am giving you a warning this time.</English>
@@ -501,6 +517,14 @@
             <English>It is old business. Please, let me go.</English>
             <Polish>To stara sprawa. Proszę mnie puścić.</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedDeny_1">
+            <English>Me? You have the wrong person.</English>
+            <Polish>Ja? To nie o mnie chodzi.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedDeny_2">
+            <English>That is not true. Please check it again.</English>
+            <Polish>To nieprawda. Proszę sprawdzić jeszcze raz.</Polish>
+        </Key>
         <Key ID="STR_KOLMIP_Dialogue_Line_WantedUnaware_1">
             <English>Wanted? There must be a mistake.</English>
             <Polish>Poszukiwany? To musi być pomyłka.</Polish>
@@ -689,33 +713,13 @@
             <English>Uncooperative</English>
             <Polish>Nie współpracuje</Polish>
         </Key>
-        <Key ID="STR_KOLMIP_Dialogue_Status_Wanted">
-            <English>Wanted</English>
-            <Polish>Osoba poszukiwana</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_Clean">
-            <English>No wanted record found.</English>
-            <Polish>Osoba nie jest poszukiwana.</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_Crimes">
-            <English>Charges on record: %1</English>
-            <Polish>Zarzuty w kartotece: %1</Polish>
-        </Key>
         <Key ID="STR_KOLMIP_Dialogue_System_Identity">
-            <English>Name on the ID: %1</English>
-            <Polish>Dane z dokumentu: %1</Polish>
+            <English>ID shown. Name: %1, number: %2</English>
+            <Polish>Okazano dokument. Dane: %1, numer: %2</Polish>
         </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_NoLicense">
-            <English>The driving license is not valid.</English>
-            <Polish>Prawo jazdy jest nieważne.</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_NoReason">
-            <English>not given</English>
-            <Polish>nie podano</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_NoRecord">
-            <English>No record for this person.</English>
-            <Polish>Brak kartoteki tej osoby.</Polish>
+        <Key ID="STR_KOLMIP_Dialogue_System_NoNumber">
+            <English>none</English>
+            <Polish>brak</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_System_SearchEmpty">
             <English>Nothing was found.</English>
@@ -732,10 +736,6 @@
         <Key ID="STR_KOLMIP_Dialogue_System_TicketSaved">
             <English>Saved in the record: %1</English>
             <Polish>Zapisano w kartotece: %1</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Dialogue_System_Wanted">
-            <English>WANTED. Reason: %1</English>
-            <Polish>POSZUKIWANY. Powód: %1</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Dialogue_System_WeaponFear">
             <English>The person is staring at your weapon.</English>

@@ -22,7 +22,7 @@ private _weaponClasses = ([player] call FUNC(getRadialWeapons)) apply { _x selec
 private _weaponCount = count _weaponClasses;
 // The last segment shows how many weapons did not fit.
 private _displayCount = [_weaponCount, RADIAL_MAX_SEGMENTS - 1] select (_weaponCount > RADIAL_MAX_SEGMENTS);
-private _segmentCount = (_weaponCount max RADIAL_MIN_SEGMENTS) min RADIAL_MAX_SEGMENTS;
+private _segmentCount = (_weaponCount max 1) min RADIAL_MAX_SEGMENTS;
 TRACE_3("Refreshing radial menu: weapons=%1 shown=%2 segments=%3",_weaponClasses,_displayCount,_segmentCount);
 
 private _centerX = safeZoneX + safeZoneW / 2;
@@ -40,11 +40,13 @@ private _fnc_create = {
 private _step = 360 / _segmentCount;
 for "_index" from 0 to (_segmentCount - 1) do {
     // The first segment is at the top. Its borders are half a segment away.
-    private _separator = [QGVAR(RadialPicture), [
-        _centerX - RADIAL_SIZE_W / 2, _centerY - RADIAL_SIZE_H / 2, RADIAL_SIZE_W, RADIAL_SIZE_H
-    ]] call _fnc_create;
-    _separator ctrlSetText QPATHTOF(data\separator_ca.paa);
-    _separator ctrlSetAngle [(_index + 0.5) * _step, 0.5, 0.5];
+    if (_segmentCount > 1) then {
+        private _separator = [QGVAR(RadialPicture), [
+            _centerX - RADIAL_SIZE_W / 2, _centerY - RADIAL_SIZE_H / 2, RADIAL_SIZE_W, RADIAL_SIZE_H
+        ]] call _fnc_create;
+        _separator ctrlSetText QPATHTOF(data\separator_ca.paa);
+        _separator ctrlSetAngle [(_index + 0.5) * _step, 0.5, 0.5];
+    };
 
     private _x = _centerX + 0.372 * sin (_index * _step) * RADIAL_SIZE_W;
     private _y = _centerY - 0.372 * cos (_index * _step) * RADIAL_SIZE_H;

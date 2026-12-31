@@ -16,9 +16,28 @@ private _unit = [call _near, [["category", "clean"], ["compliance", 300], ["stre
 ["person stops", _unit getVariable ["kolmip_interactions_stoppedForPolice", false]] call T_check;
 ["name is hidden before the ID is shown", (ctrlText ((uiNamespace getVariable ["kolmip_dialogue_display", displayNull]) displayCtrl 78901)) isEqualTo localize "STR_KOLMIP_Dialogue_Speaker_Unknown"] call T_check;
 { [_x] call T_choose } forEach ["explain", "witness", "calm", "id"];
-["database check is offered after the ID", ["check"] call T_hasChoice] call T_check;
-["check"] call T_choose;
+["check is offered after the ID", ["check"] call T_hasChoice] call T_check;
 ["dialog_dokument"] call T_shot;
+["check"] call T_choose;
+["dialog_sprawdzenie"] call T_shot;
+private _historyCount = count kolmip_dialogue_history;
+private _state = [{ ((_this select 0) getVariable "kolmip_dialogue_session") get "state" }, [_unit]] call T_onServer;
+["radio_id"] call T_choose;
+["radio check closes the window", [{ !dialog }, 3] call T_wait] call T_check;
+["dialog_radio"] call T_shot;
+["conversation opens again after the radio check", [_unit] call _start] call T_check;
+["conversation continues in the same place", count kolmip_dialogue_history == _historyCount
+    && {!(["id"] call T_hasChoice)} && {!(["explain"] call T_hasChoice)}
+    && {_state isEqualTo ([{ ((_this select 0) getVariable "kolmip_dialogue_session") get "state" }, [_unit]] call T_onServer)}] call T_check;
+["check"] call T_choose;
+player addItem "kolmip_tablet_policeTablet";
+["tablet"] call T_choose;
+["tablet opens from the conversation", [{ !isNull (uiNamespace getVariable ["kolmip_tablet_display", displayNull]) }, 5] call T_wait] call T_check;
+["dialog_tablet"] call T_shot;
+closeDialog 0;
+uiSleep 0.5;
+["conversation opens again after the tablet", [_unit] call _start] call T_check;
+["dialog_powrot"] call T_shot;
 ["search"] call T_choose;
 ["apology is offered after an empty search", ["apologise"] call T_hasChoice] call T_check;
 ["apologise"] call T_choose;
@@ -51,7 +70,9 @@ _unit = [call _near, [["compliance", 300], ["stress", 0]]] call T_civilian;
 [{ [_this select 0, 2, "Test"] call kolmip_database_fnc_registerConfiguredPerson }, [_unit]] call T_onServer;
 [_unit] call _start;
 ["id"] call T_choose;
+["window does not show the warrant", (kolmip_dialogue_history joinString " ") find "Test" == -1] call T_check;
 ["check"] call T_choose;
+["wanted"] call T_choose;
 ["dialog_poszukiwany"] call T_shot;
 [{
     private _profile = [_this select 0] call kolmip_interactions_fnc_getCivilianProfileServer;

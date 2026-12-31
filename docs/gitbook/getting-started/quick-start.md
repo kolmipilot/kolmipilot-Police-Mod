@@ -24,6 +24,6 @@ Enable **Dispatcher Status** or **EMS Status** on playable units. A unit can hav
 
 1. Open the tablet with `Ctrl + T` and search for a person.
 2. Walk up to a civilian and choose **Talk** in the ACE menu.
-3. Ask for an ID, then check the person in the database.
+3. Ask for an ID, then check the data over the radio or on the tablet. Choose **Talk** again to continue.
 4. Stop a vehicle with `Shift + Ctrl + S` and check its plate.
 5. Deploy a spike strip with `Ctrl + K` and drive over it.

@@ -13,7 +13,7 @@
  */
 
 // Allowed conversation states. Every change goes through FUNC(setStateServer).
-private _active = ["awaiting_identity", "identity_provided", "database_check", "wanted_revealed", "cooperative", "uncooperative", "compliant", "flight", "hostile_escalation", "ended"];
+private _active = ["awaiting_identity", "identity_provided", "wanted_revealed", "cooperative", "uncooperative", "compliant", "flight", "hostile_escalation", "ended"];
 GVAR(transitions) = createHashMapFromArray [
     ["created", ["pre_dialogue_check", "initial_contact", "ended"]],
     ["pre_dialogue_check", ["pre_dialogue_flight", "hostile_escalation", "initial_contact", "ended"]],
@@ -21,7 +21,6 @@ GVAR(transitions) = createHashMapFromArray [
     ["initial_contact", _active],
     ["awaiting_identity", ["identity_provided", "uncooperative", "ended"]],
     ["identity_provided", _active],
-    ["database_check", ["wanted_revealed", "cooperative", "ended"]],
     ["wanted_revealed", _active],
     ["cooperative", _active],
     ["uncooperative", _active],
@@ -32,7 +31,6 @@ GVAR(transitions) = createHashMapFromArray [
 ];
 
 GVAR(statusKeys) = createHashMapFromArray [
-    ["wanted_revealed", LSTRING(Status_Wanted)],
     ["cooperative", LSTRING(Status_Cooperative)],
     ["uncooperative", LSTRING(Status_Uncooperative)],
     ["identity_provided", LSTRING(Status_Identified)]
@@ -108,6 +106,10 @@ GVAR(lines) = createHashMapFromArray [
         LSTRING(Line_IdRefuse_1),
         LSTRING(Line_IdRefuse_2),
         LSTRING(Line_IdRefuse_3)
+    ]],
+    ["wanted_deny", [
+        LSTRING(Line_WantedDeny_1),
+        LSTRING(Line_WantedDeny_2)
     ]],
     ["wanted_unaware", [
         LSTRING(Line_WantedUnaware_1),

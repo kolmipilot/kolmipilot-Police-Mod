@@ -78,7 +78,16 @@ if (GVAR(monitorHandle) == -1) then {
 };
 
 [_session, "initial_contact"] call FUNC(setStateServer);
-_session set ["menu", ""];
+if (_isNew) then {
+    _session set ["menu", ""];
+} else {
+    // The officer comes back to the place where the conversation stopped.
+    if ((_session get "menu") isEqualTo "check") then { _session set ["menu", ""] };
+    private _resumeState = _session getOrDefault ["resumeState", ""];
+    if (_resumeState in ["identity_provided", "wanted_revealed", "cooperative", "uncooperative"]) then {
+        [_session, _resumeState] call FUNC(setStateServer);
+    };
+};
 private _isAimed = _isNew && {[_officer] call FUNC(isWeaponAimed)};
 if (_isAimed) then {
     [_session, 20] call FUNC(changeStressServer);

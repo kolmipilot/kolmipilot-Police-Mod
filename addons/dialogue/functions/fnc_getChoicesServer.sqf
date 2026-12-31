@@ -29,6 +29,17 @@ if ((_session getOrDefault ["menu", ""]) isEqualTo "penalty") exitWith {
     ]
 };
 
+if ((_session getOrDefault ["menu", ""]) isEqualTo "check") exitWith {
+    if (EGVAR(interactions,enableRadioCheck)) then {
+        _choices pushBack ["radio_id", LSTRING(Choice_RadioId)];
+        _choices pushBack ["radio_license", LSTRING(Choice_RadioLicense)];
+    };
+    _choices pushBack ["tablet", LSTRING(Choice_Tablet)];
+    if !("wanted" in _asked) then { _choices pushBack ["wanted", LSTRING(Choice_Wanted)] };
+    _choices pushBack ["check_back", LSTRING(Choice_Back)];
+    _choices
+};
+
 if !("explain" in _asked) then { _choices pushBack ["explain", LSTRING(Choice_Explain)] };
 if !("purpose" in _asked) then { _choices pushBack ["purpose", LSTRING(Choice_Purpose)] };
 if !("witness" in _asked || {(_person getVariable [QEGVAR(interactions,scenario), ""]) isNotEqualTo ""}) then {
@@ -42,7 +53,7 @@ if !("witness" in _asked || {(_person getVariable [QEGVAR(interactions,scenario)
 if !("identity" in _facts) then {
     _choices pushBack ([["id", LSTRING(Choice_Id)], ["insist_id", LSTRING(Choice_InsistId)]] select ("id" in _asked));
 };
-if ("identity" in _facts && {!("checked" in _facts)}) then { _choices pushBack ["check", LSTRING(Choice_Check)] };
+if ("identity" in _facts) then { _choices pushBack ["check", LSTRING(Choice_Check)] };
 if !("searched" in _facts) then {
     _choices pushBack ([["search", LSTRING(Choice_Search)], ["insist_search", LSTRING(Choice_InsistSearch)]] select ("search" in _asked));
 };

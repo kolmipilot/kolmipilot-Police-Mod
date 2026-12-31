@@ -16,6 +16,8 @@
 
 ### Changed
 
+- The dialogue window no longer shows the police record. The person shows an ID, and the officer checks it over the radio or on the tablet and comes back to the same conversation.
+- The equipment wheel has segments only for carried weapons.
 - New look of the radial equipment menu: round wheel, icons for each kind of weapon and a preview in the middle.
 - New model of the spike strip.
 - The database uses indexes, sends only changed fields and answers in pages.

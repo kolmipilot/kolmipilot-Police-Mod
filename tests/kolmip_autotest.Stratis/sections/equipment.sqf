@@ -6,6 +6,10 @@ player addWeapon "arifle_MX_F";
 player selectWeapon "hgun_P07_F";
 uiSleep 1;
 [{ [] call kolmip_equipment_fnc_openRadialMenu }] call T_do;
+["wheel has one segment for each weapon", [{
+    private _count = count ([player] call kolmip_equipment_fnc_getRadialWeapons);
+    _count > 0 && {(findDisplay 78500 getVariable ["kolmip_equipment_segmentCount", 0]) == _count}
+}, 3] call T_wait] call T_check;
 ["radial menu opens", [{ !isNull findDisplay 78500 }, 3] call T_wait] call T_check;
 ["radial menu shows every weapon", count (uiNamespace getVariable ["kolmip_equipment_displayWeapons", []]) == 6, str (uiNamespace getVariable ["kolmip_equipment_displayWeapons", []])] call T_check;
 setMousePosition [safeZoneX + safeZoneW / 2, safeZoneY + safeZoneH / 2];

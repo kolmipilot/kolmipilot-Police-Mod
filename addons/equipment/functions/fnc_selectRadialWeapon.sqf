@@ -23,13 +23,15 @@ private _weaponData = _availableWeapons select _weaponIndex;
 private _sourceContainer = _weaponData select 1;
 private _weaponState = _weaponData select 2;
 private _unit = player;
-private _isHandgun = getNumber (configFile >> "CfgWeapons" >> _weaponClass >> "type")
-    isEqualTo TYPE_WEAPON_HANDGUN;
-private _currentWeapon = if (_isHandgun) then {
-    handgunWeapon _unit
-} else {
-    primaryWeapon _unit
+private _weaponType = getNumber (configFile >> "CfgWeapons" >> _weaponClass >> "type");
+private _getSlotWeapon = {
+    switch (_weaponType) do {
+        case TYPE_WEAPON_HANDGUN: { handgunWeapon _unit };
+        case TYPE_WEAPON_SECONDARY: { secondaryWeapon _unit };
+        default { primaryWeapon _unit };
+    }
 };
+private _currentWeapon = call _getSlotWeapon;
 private _selectWeapon = {
     params ["_unit", "_weaponClass"];
 
@@ -126,11 +128,7 @@ if (_currentWeapon isNotEqualTo "") then {
         _swapCompleted = false;
     } else {
         _unit removeWeapon _currentWeapon;
-        private _equippedWeapon = if (_isHandgun) then {
-            handgunWeapon _unit
-        } else {
-            primaryWeapon _unit
-        };
+        private _equippedWeapon = call _getSlotWeapon;
         if (_equippedWeapon isEqualTo _currentWeapon) then {
             [_sourceContainer, _currentWeapon, 1, false] call CBA_fnc_removeWeaponCargo;
             _sourceContainer addWeaponWithAttachmentsCargoGlobal [_weaponState, 1];

@@ -2,8 +2,13 @@
 
 ## Radial equipment menu, new look (implemented 2026-12-31, not tested in-game)
 
-- [x] Round wheel with 4 to 8 segments, own weapon icons, highlight and weapon preview in the middle (`addons/equipment/data`, generated textures).
+- [x] Round wheel with one segment for each carried weapon (up to 8), own weapon icons, highlight and weapon preview in the middle (`addons/equipment/data`, generated textures).
 - [ ] Run `tests/run-tests.bat -Sections "equipment"` and check the look on 16:9 and other screen ratios.
+
+## Dialogue without the police record (implemented 2026-12-31)
+
+- [x] The window shows only the name and number from the ID. Radio check and tablet are opened from the conversation, which then continues in the same place.
+- [ ] Check it in multiplayer with two officers.
 
 ## Stage 3 (implemented 2026-12-28, tested automatically once)
 

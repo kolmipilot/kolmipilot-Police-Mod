@@ -12,6 +12,7 @@ class CfgPatches {
             "kolmip_common",
             "kolmip_database",
             "kolmip_interactions",
+            "kolmip_tablet",
             "A3_Ui_F",
             "cba_xeh",
             "cba_settings",

@@ -4,8 +4,7 @@
 #define IDC_RADIAL_PICTURE 78502
 #define IDC_RADIAL_TEXT 78503
 
-// The wheel is drawn for 4 to 8 segments.
-#define RADIAL_MIN_SEGMENTS 4
+// One segment for each carried weapon. The highlight is drawn for 1 to 8 segments.
 #define RADIAL_MAX_SEGMENTS 8
 
 // Sizes. The ring is measured in parts of the wheel size, as drawn in wheel_ca.paa.

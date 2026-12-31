@@ -30,6 +30,13 @@ if (isNull _display) then {
 };
 if (isNull _display) exitWith {};
 GVAR(sessionId) = _sessionId;
+GVAR(person) = _person;
+// The radio needs the data from the ID.
+if (_name isNotEqualTo "") then {
+    private _requests = (player getVariable [QEGVAR(interactions,requestedDocuments), []]) select { !isNull (_x select 0) };
+    { _requests pushBackUnique [_person, _x] } forEach ["id", "license"];
+    player setVariable [QEGVAR(interactions,requestedDocuments), _requests];
+};
 if (_isFull) then { GVAR(history) = [] };
 
 {
@@ -54,7 +61,7 @@ private _group = _display displayCtrl IDC_DIALOGUE_HISTORY_GROUP;
 private _text = _group controlsGroupCtrl IDC_DIALOGUE_HISTORY;
 _text ctrlSetStructuredText parseText (GVAR(history) joinString "<br/>");
 private _position = ctrlPosition _text;
-_position set [3, (ctrlTextHeight _text) max (0.312 * safeZoneH)];
+_position set [3, (ctrlTextHeight _text) max (0.320 * safeZoneH)];
 _text ctrlSetPosition _position;
 _text ctrlCommit 0;
 // The scroll range is updated in the next frame.

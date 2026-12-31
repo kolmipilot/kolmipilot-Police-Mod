@@ -13,7 +13,7 @@ private _isSupportedWeapon = {
     && {isClass (configFile >> "CfgWeapons" >> _weaponClass)}
     && {
         getNumber (configFile >> "CfgWeapons" >> _weaponClass >> "type")
-            in [TYPE_WEAPON_PRIMARY, TYPE_WEAPON_HANDGUN]
+            in [TYPE_WEAPON_PRIMARY, TYPE_WEAPON_HANDGUN, TYPE_WEAPON_SECONDARY]
     }
 };
 

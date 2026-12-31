@@ -16,6 +16,8 @@
 params ["_session", ["_message", ""]];
 if !(_session getOrDefault ["active", false]) exitWith {};
 _session set ["active", false];
+// The next conversation starts from here.
+_session set ["resumeState", _session get "state"];
 [_session, "ended"] call FUNC(setStateServer);
 GVAR(sessions) deleteAt (_session get "id");
 private _person = _session get "person";

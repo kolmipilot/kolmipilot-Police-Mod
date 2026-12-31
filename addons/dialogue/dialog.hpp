@@ -75,14 +75,14 @@ class GVAR(dialog) {
             x = QUOTE(safezoneX + 0.248 * safezoneW);
             y = QUOTE(safezoneY + 0.625 * safezoneH);
             w = QUOTE(0.27 * safezoneW);
-            h = QUOTE(0.312 * safezoneH);
+            h = QUOTE(0.320 * safezoneH);
             class Controls {
                 class History: RscStructuredText {
                     idc = IDC_DIALOGUE_HISTORY;
                     x = 0;
                     y = 0;
                     w = QUOTE(0.258 * safezoneW);
-                    h = QUOTE(0.312 * safezoneH);
+                    h = QUOTE(0.320 * safezoneH);
                     size = QUOTE(0.020 * safezoneH);
                     text = "";
                 };

@@ -17,7 +17,8 @@ Look at a person or an occupied vehicle and press `Shift + Ctrl + S`, or use the
 Choose **Talk** in the ACE menu of a person, or of a vehicle to pick somebody inside. The person has to be within 10 m. The window shows the conversation and what you can say now.
 
 - Explaining the reason and calming the person lowers stress. Orders and searches raise it.
-- The name is unknown until the person shows an ID. Then you can check the database.
+- The name is unknown until the person shows an ID. The window shows only the data from the ID. Choose **Check the data from the ID** for a radio check or the tablet.
+- Press `Esc` to leave. Choose **Talk** again and the conversation continues where it stopped.
 - A person can refuse an ID or a search. You can insist, but a guilty person may run or attack.
 - Interventions add their own questions, for example about an argument or a bag.
 - After an ID you can give a warning or a ticket. A ticket is saved as a minor charge.

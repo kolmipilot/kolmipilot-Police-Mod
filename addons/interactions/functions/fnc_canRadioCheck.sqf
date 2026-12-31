@@ -23,7 +23,7 @@ GVAR(enableRadioCheck)
     && {side group _target isEqualTo civilian}
     && {!([_target] call EFUNC(common,isPolice))}
     && {!([_target] call EFUNC(common,isEMS))}
-    && {_officer distance _target <= 8}
+    && {_officer distance _target <= 15}
     && {_type isEqualTo "" || {
         _type in ["id", "license"]
             && {[_target, _type] in (_officer getVariable [QGVAR(requestedDocuments), []])}
