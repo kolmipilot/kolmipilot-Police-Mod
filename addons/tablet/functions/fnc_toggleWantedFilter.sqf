@@ -30,4 +30,4 @@ if (GVAR(filterWantedOnly)) then {
     _btnFilter ctrlSetBackgroundColor [0.12, 0.15, 0.20, 1];
 };
 
-call FUNC(searchPersons);
+[] call FUNC(searchPersons);

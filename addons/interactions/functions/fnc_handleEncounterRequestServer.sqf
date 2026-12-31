@@ -22,7 +22,7 @@ params [
     ["_requestType", "", [""]]
 ];
 if (!isServer || {isNull _officer} || {isNull _target} || {!alive _officer} || {!alive _target}) exitWith {};
-if (owner _officer != _senderOwner) exitWith {};
+if !([_senderOwner, _officer] call EFUNC(common,isValidSender)) exitWith {};
 if (EGVAR(database,requirePoliceAuth) && {!([_officer] call EFUNC(common,isPolice))}) exitWith {};
 private _observer = vehicle _officer;
 private _maxDistance = [GVAR(maxStopDistanceInVehicle), GVAR(maxStopDistanceOnFoot)] select (_observer isEqualTo _officer);
@@ -46,23 +46,7 @@ switch (_requestType) do {
         if (isNull _personUnit || {isPlayer _personUnit}) exitWith {};
         if (_personUnit getVariable [QGVAR(escapeActive), false]) exitWith {};
 
-        private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
-        private _dangerous = _profile getOrDefault ["dangerous", 0];
-        private _isWantedAndAware = (_profile getOrDefault ["isWanted", false])
-            && {_profile getOrDefault ["knowsWantedStatus", false]};
-        private _action = if (_isWantedAndAware && _dangerous >= 7) then {
-            ["flee", "attack"] select (_dangerous >= 10 && {random 2 < 1})
-        } else {
-            "stop"
-        };
-
-        if (_action in ["flee", "attack"]) then {
-            _target setVariable [QGVAR(stoppedForPolice), false, true];
-            [QGVAR(applyEncounterAction), [_action, _personUnit, _dangerous, _officer]] call CBA_fnc_globalEvent;
-        } else {
-            _target setVariable [QGVAR(stoppedForPolice), true, true];
-            [QGVAR(applyEncounterAction), ["stop", _target]] call CBA_fnc_globalEvent;
-        };
+        [[_personUnit] call FUNC(decideStopServer), _target, _officer] call FUNC(performActionServer);
     };
     case "arrest": {
         private _personUnit = [_target] call FUNC(getEncounterPerson);
@@ -75,34 +59,14 @@ switch (_requestType) do {
             || {_personUnit getVariable [QGVAR(surrenderedForPolice), false]}
         ) exitWith {};
 
-        private _profile = [_personUnit] call FUNC(getCivilianProfileServer);
-        private _dangerous = _profile getOrDefault ["dangerous", 0];
-        private _action = if (_dangerous <= 0) then {
-            "surrender"
-        } else {
-            if (_dangerous >= 10 && {random 2 < 1}) then {
-                "attack"
-            } else {
-                ["surrender", "flee"] select (random 10 < _dangerous)
-            }
-        };
-        private _actionArgs = [_action, _personUnit, _dangerous];
-        if (_action in ["flee", "attack"]) then {
-            _actionArgs pushBack _officer;
-        };
-        [QGVAR(applyEncounterAction), _actionArgs] call CBA_fnc_globalEvent;
+        [[_personUnit] call FUNC(decideArrestServer), _target, _officer] call FUNC(performActionServer);
     };
     case "release": {
         private _personUnit = [_target] call FUNC(getEncounterPerson);
         if (!isNull _personUnit && {_personUnit getVariable [QGVAR(escapeActive), false]}) exitWith {};
         if !(_target getVariable [QGVAR(stoppedForPolice), false]) exitWith {};
 
-        _target setVariable [QGVAR(stoppedForPolice), false, true];
-        if (!isNull _personUnit) then {
-            _personUnit setVariable [QGVAR(escapeActive), false, true];
-            _personUnit setVariable [QGVAR(surrenderedForPolice), false, true];
-        };
-        [QGVAR(applyEncounterAction), ["release", _target]] call CBA_fnc_globalEvent;
+        ["release", _target, _officer] call FUNC(performActionServer);
     };
     case "purpose": {
         private _personUnit = [_target] call FUNC(getEncounterPerson);

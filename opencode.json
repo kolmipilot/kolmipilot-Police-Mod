@@ -4,7 +4,11 @@
     "servers": {
       "a3ref": {
         "type": "local",
-        "command": ["npx", "-y", "a3ref-mcp"]
+        "command": [
+          "npx",
+          "-y",
+          "a3ref-mcp"
+        ]
       },
       "graphify-obsidian": {
         "type": "local",
@@ -17,7 +21,11 @@
       },
       "blender": {
         "type": "local",
-        "command": ["uvx", "mcp-for-blender", "run"]
+        "command": [
+          "uvx",
+          "mcp-for-blender",
+          "run"
+        ]
       }
     }
   }

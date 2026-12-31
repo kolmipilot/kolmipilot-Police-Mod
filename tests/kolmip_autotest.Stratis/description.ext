@@ -1,0 +1,15 @@
+author = "kolmipilot";
+onLoadName = "kolmip autotest";
+briefing = 0;
+debriefing = 0;
+skipLobby = 1;
+respawn = 3;
+respawnDelay = 3;
+respawnOnStart = -1;
+disabledAI = 1;
+
+class Header {
+    gameType = Coop;
+    minPlayers = 1;
+    maxPlayers = 2;
+};

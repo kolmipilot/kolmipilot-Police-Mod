@@ -7,3 +7,7 @@
 // #define ENABLE_PERFORMANCE_COUNTERS
 
 #include "\z\kolmip\addons\main\script_macros.hpp"
+
+#define CHANGE_FLUSH_DELAY 0.25
+#define REQUEST_TIMEOUT 15
+#define MAX_ENCOUNTER_DISTANCE 350

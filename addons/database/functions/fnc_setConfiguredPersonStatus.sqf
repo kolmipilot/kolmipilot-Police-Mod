@@ -19,7 +19,7 @@ params [
 ];
 if (!isServer || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {!(_status in [0, 1, 2, 3, 4])}) exitWith { false };
 
-_unit setVariable [QGVAR(personStatusValue), _status, true];
+_unit setVariable [QGVAR(personStatusValue), _status];
 if (_status == 0) exitWith { true };
 
 private _wantedReason = _unit getVariable [QGVAR(wantedReason), ""];

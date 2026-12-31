@@ -47,7 +47,7 @@ private _registerDocumentAction = {
                 _documentUnit getVariable [QEGVAR(database,personId), ""],
                 true
             ] call FUNC(displayPlayerDocument);
-            [QGVAR(playerDocumentRequestServer), [clientOwner, _player, _documentUnit, _documentType]] call CBA_fnc_serverEvent;
+            [QGVAR(playerDocumentRequestServer), [_player, _documentUnit, _documentType]] call EFUNC(common,sendServerRequest);
         },
         _condition,
         {},

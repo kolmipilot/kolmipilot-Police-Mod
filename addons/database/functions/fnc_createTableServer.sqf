@@ -18,7 +18,10 @@
 
 params [
     ["_tableName", "", [""]],
-    ["_primaryKey", "id", [""]]
+    ["_primaryKey", "id", [""]],
+    ["_indexedFields", [], [[]]],
+    ["_searchFields", ["id", "name"], [[]]],
+    ["_summaryFields", [], [[]]]
 ];
 
 if (!isServer || _tableName isEqualTo "") exitWith { createHashMap };
@@ -26,17 +29,21 @@ if (!isServer || _tableName isEqualTo "") exitWith { createHashMap };
 if (isNil QGVAR(tables)) then {
     GVAR(tables) = createHashMap;
 };
+if (_tableName in GVAR(tables)) exitWith { GVAR(tables) get _tableName };
 
-private _table = GVAR(tables) getOrDefault [_tableName, nil];
-if (!isNil "_table") exitWith { _table };
+private _indexes = createHashMap;
+{ _indexes set [_x, createHashMap] } forEach _indexedFields;
 
-_table = createHashMapFromArray [
+private _table = createHashMapFromArray [
     ["name", _tableName],
     ["primaryKey", _primaryKey],
     ["records", createHashMap],
+    ["indexes", _indexes],
+    ["searchFields", _searchFields],
+    ["summaryFields", _summaryFields],
+    ["searchText", createHashMap],
     ["nextId", 1000]
 ];
-
 GVAR(tables) set [_tableName, _table];
 
 if (GVAR(debug)) then {

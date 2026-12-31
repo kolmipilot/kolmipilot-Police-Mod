@@ -16,6 +16,10 @@
   python tools/release.py
   ```
 
+## Automated Tests
+
+`tests/run-tests.bat` starts Arma 3 with a test mission and makes a report with screenshots. See `tests/README.md`.
+
 ## Localization
 
 All user-facing strings use `stringtable.xml` with `<Project name="KOLMIP">` and `STR_KOLMIP_{Component}_{Key}` identifiers in both **English** and **Polish**.

@@ -59,3 +59,9 @@ extends = "default"
 workshop = [
     "2020940806", # expansion mod police
 ]
+
+[taser]
+extends = "default"
+workshop = [
+    "2515852876", # taser
+]

@@ -28,3 +28,4 @@ if (isNull _display) exitWith {};
 (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_CRIME_BG) ctrlShow true;
 (_display displayCtrl IDC_TABLET_MODAL_CRIME_GROUP) ctrlShow true;
+ctrlSetFocus (_display displayCtrl IDC_TABLET_MODAL_CRIME_TITLE);

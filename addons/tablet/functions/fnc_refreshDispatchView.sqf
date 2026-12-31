@@ -14,7 +14,7 @@
  */
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-if (isNull _display) exitWith {};
+if (isNull _display || GVAR(currentTab) != 3) exitWith {};
 
 private _list = _display displayCtrl IDC_TABLET_LIST_PERSONS;
 private _selectedId = GVAR(selectedDispatchIncident);
@@ -34,8 +34,13 @@ private _selectedIndex = -1;
         _selectedIndex = _row;
     };
 } forEach GVAR(dispatchIncidents);
+if (GVAR(dispatchHasOlder)) then {
+    private _olderRow = _list lbAdd LLSTRING(Dispatch_LoadOlder);
+    _list lbSetData [_olderRow, ROW_LOAD_OLDER];
+    _list lbSetColor [_olderRow, [0.45, 0.75, 1, 1]];
+};
 
-if (_selectedIndex < 0 && {lbSize _list > 0}) then {
+if (_selectedIndex < 0 && {GVAR(dispatchIncidents) isNotEqualTo []}) then {
     _selectedIndex = 0;
     _selectedId = _list lbData _selectedIndex;
     GVAR(selectedDispatchIncident) = _selectedId;

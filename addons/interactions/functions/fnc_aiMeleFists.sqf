@@ -31,13 +31,13 @@ _unitWithSword setSpeaker "NoVoice";
 _unitWithSword setUnitFreefallHeight 6000;
 
 
-deleteVehicleBlood = {
+GVAR(deleteBlood) = {
 private _veh = _this select 0;
 sleep 500;
 deleteVehicle _veh;
 };
 
-WBK_AiDyingSimpleScriptFists = {
+GVAR(fistsDeath) = {
 private _unit = _this select 0;
 sleep 0.3;
 private _excludedAnimations = [
@@ -76,19 +76,19 @@ if (
 private _deathPos = "Land_HelipadEmpty_F" createVehicle [0,0,0];
 _deathPos attachTo [_unit, [0, 0, 0], "head"];
 sleep 4;
-waitUntil {(isTouchingGround _unit)};
+waitUntil {sleep 0.1; isTouchingGround _unit};
 private _rndBlood = selectRandom ["BloodPool_01_Medium_New_F","BloodSplatter_01_Medium_New_F","BloodSplatter_01_Small_New_F","BloodSpray_01_New_F"];
 private _deathBlood = _rndBlood createVehicle getPosATL _unit;
 _deathBlood setPosATL [(getPosATL _deathPos select 0), (getPosATL _deathPos select 1),0];
 _deathBlood setDir (random 360);
-[_deathBlood] spawn deleteVehicleBlood;
+[_deathBlood] spawn GVAR(deleteBlood);
 };
 
 _unitWithSword addEventHandler ["Killed", {
-_this spawn WBK_AiDyingSimpleScriptFists;
+_this spawn GVAR(fistsDeath);
 }];
 
-animPush_FistsAI = {
+GVAR(fistsPush) = {
 private _unit = _this select 0;
 private _anim = _this select 1;
 private _myNearestEnemy = _unit findNearestEnemy _unit;
@@ -116,7 +116,7 @@ if (
     (alive _unit) &&
     (_unit getVariable "canMakeAttack" == 0) &&
     (isTouchingGround _unit) &&
-    (count _ifInter == 0) &&
+    (_ifInter isEqualTo []) &&
     !(animationState _unit in _excludedAnimations)
 ) then {
     _unit setVariable ["IMS_IsAnimPlayed", 1, true];
@@ -150,7 +150,7 @@ _unitWithSword addEventHandler ["HandleDamage", {
     if (!isNull _hitter && _objHit isNotEqualTo _hitter) then {
 
         if (_damage >= 1 && _selection == "") then {
-            _objHit removeAllEventHandlers "HandleDamage";
+            _objHit removeEventHandler ["HandleDamage", _thisEventHandler];
 
             private _rndAnim = selectRandom [
                 "lightsaber_death_1",
@@ -260,7 +260,7 @@ private _loopPathfind = [{
       if (
     (_unit getVariable "AI_CanTurn" == 0) &&
     (isTouchingGround _unit) &&
-    (count _ifInter == 0) &&
+    (_ifInter isEqualTo []) &&
     (_unit distance _nearEnemy < 15) &&
     (_result1 < 1.45) &&
     (_result1 > -1.45) &&
@@ -270,10 +270,12 @@ private _loopPathfind = [{
         _unit disableAI "PATH";
         _unit disableAI "ANIM";
         doStop _unit;
-        if ((_unit getVariable "concentrationParam" < 0.15)) then {
-            [_unit, selectRandom ["AM_Kulak_runB","AM_Kulak_runBL","AM_Kulak_runBR","AM_Kulak_walkB","AM_Kulak_walkBR","AM_Kulak_walkBL"]] spawn animPush_FistsAI;
-        }else{
-            [_unit, selectRandom ["AM_Kulak_runF","AM_Kulak_runFL","AM_Kulak_runFR","AM_Kulak_runL","AM_Kulak_runR","AM_Kulak_SprintF","AM_Kulak_walkF","AM_Kulak_walkFl","AM_Kulak_walkFr","AM_Kulak_walkL","AM_Kulak_walkR"]] spawn animPush_FistsAI;
+        if (_unit getVariable "IMS_IsAnimPlayed" == 0) then {
+            if ((_unit getVariable "concentrationParam" < 0.15)) then {
+                [_unit, selectRandom ["AM_Kulak_runB","AM_Kulak_runBL","AM_Kulak_runBR","AM_Kulak_walkB","AM_Kulak_walkBR","AM_Kulak_walkBL"]] spawn GVAR(fistsPush);
+            }else{
+                [_unit, selectRandom ["AM_Kulak_runF","AM_Kulak_runFL","AM_Kulak_runFR","AM_Kulak_runL","AM_Kulak_runR","AM_Kulak_SprintF","AM_Kulak_walkF","AM_Kulak_walkFl","AM_Kulak_walkFr","AM_Kulak_walkL","AM_Kulak_walkR"]] spawn GVAR(fistsPush);
+            };
         };
         private _dir = [[0,1,0], -([_unit, _nearEnemy] call BIS_fnc_dirTo)] call BIS_fnc_rotateVector2D;
         _unit setVelocityTransformation [
@@ -285,11 +287,11 @@ private _loopPathfind = [{
           _dir,
           vectorUp _unit,
           vectorUp _unit,
-          0.1
+          0.4
         ];
       };
     };
-}, 0.01, [_unitWithSword]] call CBA_fnc_addPerFrameHandler;
+}, 0.05, [_unitWithSword]] call CBA_fnc_addPerFrameHandler;
 
 
 private _loopPathfindDoMove = [{
@@ -311,7 +313,7 @@ private _loopPathfindDoMove = [{
      private _pos1 = (getPosATL _unit select 2);
      private _pos2 = (getPosATL _nearEnemy select 2);
      private _result1 = _pos1 - _pos2;
-     if ((_result1 < -1.45) || (_result1 > 1.45) || (_unit distance _nearEnemy > 15) || (count _ifInter != 0)) exitWith {
+     if ((_result1 < -1.45) || (_result1 > 1.45) || (_unit distance _nearEnemy > 15) || (_ifInter isNotEqualTo [])) exitWith {
         _unit enableAI "ALL";
         _unit enableAI "PATH";
         _unit enableAI "ANIM";
@@ -339,13 +341,9 @@ private _loopPathfindDoMove = [{
 
 [{! alive (_this select 0)}, {
 
-    params["_unitWithSword", "_actFr", "_loopPathfind", "_loopPathfindDoMove"];
+    params ["", "_actFr", "_loopPathfind", "_loopPathfindDoMove"];
 
     [_actFr] call CBA_fnc_removePerFrameHandler;
     [_loopPathfind] call CBA_fnc_removePerFrameHandler;
     [_loopPathfindDoMove] call CBA_fnc_removePerFrameHandler;
-    [_unitWithSword, {
-        _this removeAllEventHandlers "HitPart";
-    }] remoteExec ["spawn", [0,-2] select isDedicated,true];
-
 }, [_unitWithSword, _actFr, _loopPathfind, _loopPathfindDoMove]] call CBA_fnc_waitUntilAndExecute;

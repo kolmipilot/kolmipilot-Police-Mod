@@ -31,6 +31,7 @@ if (_reqData isEqualTo []) exitWith {};
 GVAR(pendingRequests) deleteAt _requestId;
 
 _reqData params ["_callback", "_customArgs"];
+[_data] call FUNC(localizeRecord);
 
 if (!isNil "_callback" && {_callback isNotEqualTo {}}) then {
     [_data, _customArgs, _success] call _callback;

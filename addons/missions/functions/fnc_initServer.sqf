@@ -35,11 +35,13 @@ if (isNil QGVAR(missionCounter)) then {
     GVAR(missionCounter) = 0;
 };
 
-call FUNC(getClassPoolsServer);
+[] call FUNC(getClassPoolsServer);
+call FUNC(registerDefaultScenariosServer);
 
 if (isNil QGVAR(spawnAttemptEH)) then {
     GVAR(spawnAttemptEH) = [QGVAR(spawnAttempt), {
-        private _selection = call FUNC(selectMissionDefServer);
+        params ["", "_freeSpawnPoints"];
+        private _selection = [_freeSpawnPoints] call FUNC(selectMissionDefServer);
         if (_selection isNotEqualTo []) then {
             _selection params ["_missionDef", "_spawnPoint"];
             [_missionDef, _spawnPoint] call FUNC(spawnMissionServer);
@@ -50,7 +52,7 @@ if (isNil QGVAR(spawnAttemptEH)) then {
 // Hook for registering concrete default mission definitions
 [QGVAR(registerDefaultMissions), []] call CBA_fnc_localEvent;
 
-private _interval = (missionNamespace getVariable [QGVAR(spawnInterval), 60]) max MIN_SPAWN_INTERVAL;
+private _interval = (["spawnInterval", 60] call FUNC(getSettingServer)) max MIN_SPAWN_INTERVAL;
 GVAR(nextSpawnTime) = CBA_missionTime + _interval;
 GVAR(initialized) = true;
 
@@ -64,6 +66,5 @@ if (missionNamespace getVariable [QGVAR(debug), false]) then {
     ]] call FUNC(log);
 };
 
-if (missionNamespace getVariable [QGVAR(enabled), true]) then {
-    call FUNC(startSchedulerServer);
-};
+// Runs even when generation is disabled, because existing missions still need monitoring and cleanup.
+call FUNC(startSchedulerServer);

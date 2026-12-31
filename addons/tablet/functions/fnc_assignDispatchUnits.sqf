@@ -23,6 +23,6 @@ if (_selected < 0) exitWith {
 private _personId = _roster lbData _selected;
 [
     QGVAR(dispatchRequestServer),
-    [clientOwner, player, "assign", [GVAR(selectedDispatchIncident), [_personId]]]
-] call CBA_fnc_serverEvent;
+    [player, "assign", [GVAR(selectedDispatchIncident), [_personId]]]
+] call EFUNC(common,sendServerRequest);
 [LLSTRING(Dispatch_AssignmentSent), "info"] call FUNC(setStatus);

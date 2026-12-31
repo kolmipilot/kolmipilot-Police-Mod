@@ -20,6 +20,10 @@ if (isNil QGVAR(classPools)) then {
     GVAR(classPools) = createHashMapFromArray [
         ["civilians", [
             "C_man_1",
+            "C_man_p_beggar_F",
+            "C_Man_casual_9_F",
+            "C_Man_casual_5_v2_F",
+            "C_man_p_fugitive_F",
             "C_man_polo_1_F",
             "C_man_polo_2_F",
             "C_man_polo_3_F",
@@ -33,15 +37,33 @@ if (isNil QGVAR(classPools)) then {
             "C_Hatchback_01_sport_F",
             "C_SUV_01_F",
             "C_Offroad_01_F",
-            "C_Van_01_transport_F"
+            "C_Van_02_transport_F"
         ]],
-        ["armedUnits", [
-            "O_G_Soldier_F",
-            "O_G_Soldier_lite_F",
-            "I_G_Soldier_F",
-            "I_G_Soldier_lite_F"
+        ["fastVehicles", [
+            "C_Hatchback_01_sport_F",
+            "C_SUV_01_F",
+            // Used only when the Ivory car mod is loaded.
+            "ivory_supra",
+            "ivory_rs4",
+            "ivory_e36",
+            "ivory_m3",
+            "ivory_challenger",
+            "ivory_charger",
+            "ivory_lfa",
+            "ivory_evox",
+            "ivory_r34",
+            "ivory_wrx"
         ]],
-        ["props", []]
+        ["drugs", [
+            ["kolmip_props_bag_weed", 4],
+            ["kolmip_props_bag_powder", 3],
+            ["kolmip_props_roll_1", 3],
+            ["kolmip_props_roll_3", 1],
+            ["kolmip_props_roll_6", 1],
+            ["kolmip_props_brick_1", 1],
+            ["kolmip_props_brick_3", 1]
+        ]],
+        ["loot", ["ItemWatch", "ItemGPS", "ItemRadio", "Binocular", "Rangefinder"]]
     ];
 };
 

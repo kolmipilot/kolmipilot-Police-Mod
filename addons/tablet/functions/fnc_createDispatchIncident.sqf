@@ -47,7 +47,6 @@ TRACE_2("Dispatch incident description and position: %1 | %2",_description,_posi
 [
     QGVAR(dispatchRequestServer),
     [
-        clientOwner,
         player,
         "create",
         createHashMapFromArray [
@@ -56,4 +55,4 @@ TRACE_2("Dispatch incident description and position: %1 | %2",_description,_posi
             ["position", _position]
         ]
     ]
-] call CBA_fnc_serverEvent;
+] call EFUNC(common,sendServerRequest);

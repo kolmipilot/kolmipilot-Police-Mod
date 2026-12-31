@@ -29,8 +29,8 @@ if ((_linkType isNotEqualTo "" || _linkId isNotEqualTo "") && _note isEqualTo ""
 };
 [
     QGVAR(dispatchRequestServer),
-    [clientOwner, player, "complete", [GVAR(selectedDispatchIncident), _reason, _note, _linkType, _linkId]]
-] call CBA_fnc_serverEvent;
+    [player, "complete", [GVAR(selectedDispatchIncident), _reason, _note, _linkType, _linkId]]
+] call EFUNC(common,sendServerRequest);
 (_display displayCtrl IDC_TABLET_DISPATCH_REASON) ctrlSetText "";
 (_display displayCtrl IDC_TABLET_DISPATCH_NOTE) ctrlSetText "";
 (_display displayCtrl IDC_TABLET_DISPATCH_LINK_ID) ctrlSetText "";

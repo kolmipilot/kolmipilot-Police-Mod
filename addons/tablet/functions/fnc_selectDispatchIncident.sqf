@@ -17,6 +17,10 @@
 params [["_control", controlNull, [controlNull]], ["_selectedIndex", -1, [0]]];
 if (isNull _control || _selectedIndex < 0) exitWith {};
 private _incidentId = _control lbData _selectedIndex;
+if (_incidentId isEqualTo ROW_LOAD_OLDER) exitWith {
+    [LLSTRING(Status_Searching), "loading"] call FUNC(setStatus);
+    ["all"] call FUNC(requestDispatchSync);
+};
 GVAR(selectedDispatchIncident) = _incidentId;
 private _incidentIndex = GVAR(dispatchIncidents) findIf {(_x getOrDefault ["id", ""]) isEqualTo _incidentId};
 if (_incidentIndex < 0) exitWith {};
@@ -37,11 +41,16 @@ if (isNull _display) exitWith {};
     }
 ];
 private _position = _incident getOrDefault ["position", [0, 0, 0]];
-(_display displayCtrl IDC_TABLET_DISPATCH_LOCATION) ctrlSetText format [
+private _locationText = format [
     LLSTRING(Dispatch_LocationFormat),
     round (_position select 0),
     round (_position select 1)
 ];
+private _locationName = _incident getOrDefault ["locationName", ""];
+if (_locationName isNotEqualTo "") then {
+    _locationText = format ["%1, %2", _locationText, _locationName];
+};
+(_display displayCtrl IDC_TABLET_DISPATCH_LOCATION) ctrlSetText _locationText;
 
 private _formatUnitNames = {
     params ["_personIds"];
@@ -54,14 +63,15 @@ private _formatUnitNames = {
     if (_names isEqualTo []) then { LLSTRING(Dispatch_None) } else { _names joinString ", " }
 };
 (_display displayCtrl IDC_TABLET_DISPATCH_ASSIGNED) ctrlSetText format [
-    "%1: %2\n%3: %4",
+    "%1: %2%5%3: %4",
     LLSTRING(Dispatch_AssignedUnits),
     [_incident getOrDefault ["assignedUnits", []]] call _formatUnitNames,
     LLSTRING(Dispatch_AssignedEMS),
-    [_incident getOrDefault ["assignedEMSUnits", []]] call _formatUnitNames
+    [_incident getOrDefault ["assignedEMSUnits", []]] call _formatUnitNames,
+    endl
 ];
 (_display displayCtrl IDC_TABLET_DISPATCH_RESPONDERS) ctrlSetText format [
-    "%1: %2\n%3 (%4): %5",
+    "%1: %2%6%3 (%4): %5",
     LLSTRING(Dispatch_RespondingUnits),
     [_incident getOrDefault ["respondingUnits", []]] call _formatUnitNames,
     LLSTRING(Dispatch_RespondingEMS),
@@ -71,11 +81,13 @@ private _formatUnitNames = {
         case "Completed": { LLSTRING(Dispatch_EMSCompleted) };
         default { LLSTRING(Dispatch_EMSNotRequested) };
     },
-    [_incident getOrDefault ["respondingEMSUnits", []]] call _formatUnitNames
+    [_incident getOrDefault ["respondingEMSUnits", []]] call _formatUnitNames,
+    endl
 ];
 
 private _history = [];
 private _closingReason = _incident getOrDefault ["closingReason", ""];
+if ((toUpper (_closingReason select [0, 4])) isEqualTo "STR_") then { _closingReason = localize _closingReason };
 if (_closingReason isNotEqualTo "") then {
     _history pushBack format ["%1: %2", LLSTRING(Dispatch_ClosingReason), _closingReason];
 };

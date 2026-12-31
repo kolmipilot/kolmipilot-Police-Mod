@@ -36,7 +36,7 @@ _terminal addAction [
     {
         params ["_terminal", "_caller", "_actionId", "_arguments"];
         _arguments params ["_module", "_template"];
-        [QGVAR(spawnRequestServer), [clientOwner, _caller, _terminal, _module, _template]] call CBA_fnc_serverEvent;
+        [QGVAR(spawnRequestServer), [_caller, _terminal, _module, _template]] call EFUNC(common,sendServerRequest);
     },
     [_logic, _template],
     10,

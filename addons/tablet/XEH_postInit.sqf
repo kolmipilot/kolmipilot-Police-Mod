@@ -2,20 +2,19 @@
 #include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 if (isServer) then {
-    [QGVAR(zeusRegistrationRequest), {
-        params ["_senderOwner", "_unit", "_action", "_data"];
-        [_senderOwner, _unit, _action, _data] call FUNC(handleZeusRegistrationServer);
-    }] call CBA_fnc_addEventHandler;
+    GVAR(dispatchSnapshots) = createHashMap;
+    {
+        _x call EFUNC(common,addRequestHandler);
+    } forEach [
+        [QGVAR(zeusRegistrationRequest), LINKFUNC(handleZeusRegistrationServer)],
+        [QGVAR(dispatchRequestServer), LINKFUNC(handleDispatchRequestServer)],
+        [QGVAR(prisonRequest), LINKFUNC(handlePrisonRequestServer)]
+    ];
 
-    [QGVAR(dispatchRequestServer), {
-        params ["_senderOwner", "_unit", "_action", "_data"];
-        [_senderOwner, _unit, _action, _data] call FUNC(handleDispatchRequestServer);
-    }] call CBA_fnc_addEventHandler;
-
-    [QGVAR(prisonRequest), {
-        params ["_senderOwner", "_unit", "_personId"];
-        [_senderOwner, _unit, _personId] call FUNC(handlePrisonRequestServer);
-    }] call CBA_fnc_addEventHandler;
+    addMissionEventHandler ["PlayerDisconnected", {
+        params ["", "", "", "", "_owner"];
+        [_owner] call FUNC(forgetDispatchClientServer);
+    }];
 
     [QGVAR(prisonMoveResult), {
         params ["_senderOwner", "_ticketId", "_unit", "_success"];
@@ -28,7 +27,8 @@ if (isServer) then {
             if (([_unit] call EFUNC(common,isPolice)) || {[_unit] call EFUNC(common,isEMS)} || {[_unit] call EFUNC(database,isDispatcher)}) then {
                 [_unit] call FUNC(syncDispatchServer);
             } else {
-                [QGVAR(dispatchSync), [[], []], _unit] call CBA_fnc_targetEvent;
+                [[_unit] call EFUNC(common,getOwner)] call FUNC(forgetDispatchClientServer);
+                [QGVAR(dispatchSync), [[], [], false], _unit] call CBA_fnc_targetEvent;
             };
         };
     }] call CBA_fnc_addEventHandler;
@@ -59,13 +59,11 @@ if (hasInterface) then {
     }] call CBA_fnc_addEventHandler;
 
     [QGVAR(dispatchSync), {
-        params ["_incidents", "_roster"];
-        [_incidents, _roster] call FUNC(receiveDispatchSync);
+        call FUNC(receiveDispatchSync);
     }] call CBA_fnc_addEventHandler;
 
     [QGVAR(dispatchUpdate), {
-        params ["_incident"];
-        [_incident] call FUNC(receiveDispatchUpdate);
+        call FUNC(receiveDispatchUpdate);
     }] call CBA_fnc_addEventHandler;
 
     [QGVAR(dispatchNotification), {
@@ -90,32 +88,23 @@ if (hasInterface) then {
         };
     }] call CBA_fnc_addEventHandler;
 
-    [QEGVAR(database,personRoleChanged), {
-        params ["_unit"];
-        if (
-            !isNull _unit
-            && {_unit isEqualTo player}
-            && {([_unit] call EFUNC(common,isPolice)) || {[_unit] call EFUNC(common,isEMS)} || {[_unit] call EFUNC(database,isDispatcher)}}
-        ) then {
-            call FUNC(requestDispatchSync);
-        };
-    }] call CBA_fnc_addEventHandler;
-
-    [] spawn {
-        waitUntil {
-            uiSleep 0.25;
-            !isNull player
-        };
-        uiSleep 3;
-        if (([player] call EFUNC(common,isPolice)) || {[player] call EFUNC(common,isEMS)} || {[player] call EFUNC(database,isDispatcher)}) then {
-            call FUNC(requestDispatchSync);
-        };
-    };
+    GVAR(dispatchIncidents) = [];
+    GVAR(dispatchRoster) = [];
+    GVAR(dispatchHasOlder) = false;
+    GVAR(dispatchMarkers) = createHashMap;
+    [{
+        !isNull player
+    }, {
+        [{
+            if (([player] call EFUNC(common,isPolice)) || {[player] call EFUNC(common,isEMS)} || {[player] call EFUNC(database,isDispatcher)}) then {
+                [] call FUNC(requestDispatchSync);
+            };
+        }, [], 3] call CBA_fnc_waitAndExecute;
+    }] call CBA_fnc_waitUntilAndExecute;
 
     // Listen for database changes to update tablet in real-time
-    [QEGVAR(database,recordChanged), {
-        params ["_tableName", "_recordId", "_action"];
-        [_tableName, _recordId, _action] call FUNC(onRecordChanged);
+    [QEGVAR(database,recordsChanged), {
+        call FUNC(onRecordsChanged);
     }] call CBA_fnc_addEventHandler;
 
     [QEGVAR(interactions,showEncounterVehicleRecord), {

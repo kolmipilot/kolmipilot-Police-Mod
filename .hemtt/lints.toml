@@ -31,3 +31,6 @@ options.allow_no_extension = false
 
 [stringtables.usage]
 options.ignore_unused = true
+
+[sqf.cognitive_complexity]
+options.max = 60

@@ -24,39 +24,17 @@ params [
     ["_tableName", "", [""]],
     ["_recordId", "", ["", 0]],
     ["_callback", {}, [{}]],
-    ["_customArgs", []]
+    ["_customArgs", []],
+    ["_lookupField", "", [""]]
 ];
 
 if (_tableName isEqualTo "" || _recordId isEqualTo "") exitWith { "" };
+if (_recordId isEqualType 0) then { _recordId = str _recordId };
 
-if (isServer && !hasInterface) exitWith {
-    private _record = [_tableName, _recordId] call FUNC(getRecordServer);
-    private _found = (count _record > 0);
-    if (_callback isNotEqualTo {}) then {
-        [_record, _customArgs, _found] call _callback;
-    };
-    _record
-};
-
-if (isServer && hasInterface) exitWith {
-    if (GVAR(requirePoliceAuth) && {!([player] call EFUNC(common,isPolice))}) exitWith {
-        if (_callback isNotEqualTo {}) then {
-            [{
-                params ["_cb", "_args"];
-                [createHashMap, _args, false] call _cb;
-            }, [_callback, _customArgs]] call CBA_fnc_execNextFrame;
-        };
-        "UNAUTHORIZED"
-    };
-    private _record = [_tableName, _recordId] call FUNC(getRecordServer);
-    private _found = (count _record > 0);
-    if (_callback isNotEqualTo {}) then {
-        [{
-            params ["_cb", "_rec", "_args", "_f"];
-            [_rec, _args, _f] call _cb;
-        }, [_callback, _record, _customArgs, _found]] call CBA_fnc_execNextFrame;
-    };
-    "LOCAL_SYNC"
-};
-
-[QGVAR(getRecordServer), [clientOwner, player, _tableName, _recordId], _callback, _customArgs] call FUNC(requestServer)
+[
+    QGVAR(getRecordServer),
+    [player, _tableName, _recordId, _lookupField],
+    _callback,
+    _customArgs,
+    createHashMap
+] call FUNC(requestServer)

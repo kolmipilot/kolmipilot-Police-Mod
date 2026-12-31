@@ -37,6 +37,4 @@ if (hasInterface) then {
     ];
 };
 
-if (isServer) then {
-    [_spike] call FUNC(registerSpikeStripServer);
-};
+[_spike] call FUNC(registerSpikeStrip);

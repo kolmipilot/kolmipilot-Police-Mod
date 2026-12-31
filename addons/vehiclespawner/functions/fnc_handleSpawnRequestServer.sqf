@@ -29,8 +29,7 @@ if (
     || {isNull _terminal}
     || {isNull _logic}
     || {isNull _template}
-    || {!isPlayer _player}
-    || {owner _player != _senderOwner}
+    || {!([_senderOwner, _player] call EFUNC(common,isValidSender))}
     || {!([_player] call EFUNC(common,isPolice))}
     || {_player distance _terminal > 5.5}
     || {!(_template isKindOf "Car")}

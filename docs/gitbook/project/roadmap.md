@@ -12,10 +12,11 @@
 - Basic Dynamic Interactions & Danger Profiles (`interactions`)
 - Dispatch & EMS Incident Management (`tablet`)
 - Ambient Civilian Spawner (`civilianspawner`)
+- Dynamic Interventions, Custom Missions & Automatic Dispatch (`missions`)
+- Dialogue System (`dialogue`)
 
 ## Planned Milestones
 
-- **Dynamic Civilian & Suspect Interaction System** (Full state-machine & dialogue system)
-- **Dynamic Mission Generator** (Randomized incidents)
+- **Multiplayer verification** of the dialogue system and dynamic interventions
 - **Documentation** (GitBook completion)
 - **Custom Map** (Planned)

@@ -17,7 +17,6 @@ if (
 [
     QGVAR(dispatchRequestServer),
     [
-        clientOwner,
         player,
         "createZeus",
         createHashMapFromArray [
@@ -26,5 +25,5 @@ if (
             ["position", _position]
         ]
     ]
-] call CBA_fnc_serverEvent;
+] call EFUNC(common,sendServerRequest);
 closeDialog 0;

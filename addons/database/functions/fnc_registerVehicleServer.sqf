@@ -44,7 +44,18 @@ if (isNil QGVAR(tables)) exitWith {
     [true, "PENDING"]
 };
 if (_plate isEqualTo "") then {
-    _plate = getPlateNumber _vehicle;
+    _plate = toUpper getPlateNumber _vehicle;
+    // The engine plate can break the plate rules or repeat. An empty plate makes the server create one.
+    private _allowed = toArray "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-";
+    private _plateOwner = ["vehicles", "plate", _plate] call FUNC(findRecordIdServer);
+    if (
+        count _plate < 3
+        || {count _plate > 10}
+        || {(toArray _plate) findIf { !(_x in _allowed) } != -1}
+        || {!(_plateOwner in ["", _vehicle getVariable [QGVAR(vehicleId), ""]])}
+    ) then {
+        _plate = "";
+    };
 };
 private _vehicleId = _vehicle getVariable [QGVAR(vehicleId), ""];
 private _record = createHashMapFromArray [
@@ -64,6 +75,11 @@ private _record = createHashMapFromArray [
 
 private _result = [_record] call FUNC(saveVehicleRecordServer);
 if (_result select 0) then {
-    [QGVAR(recordChanged), ["vehicles", _result select 1, "save"]] call CBA_fnc_globalEvent;
+    // The supplied object is available even when objectFromNetId cannot resolve it.
+    private _saved = ["vehicles", _result select 1] call FUNC(getRecordServer);
+    _vehicle setVariable [QGVAR(vehicleId), _result select 1, true];
+    _vehicle setVariable [QGVAR(plate), _saved getOrDefault ["plate", toUpper _plate], true];
+    _vehicle setVariable [QGVAR(isWanted), _isWanted];
+    ["vehicles", _result select 1, "save"] call FUNC(notifyChangeServer);
 };
 _result

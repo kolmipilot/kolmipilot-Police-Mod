@@ -32,31 +32,22 @@ private _currentVal = GVAR(currentRecord) getOrDefault [_licKey, false];
 private _newVal = !_currentVal;
 GVAR(currentRecord) set [_licKey, _newVal];
 
-// If person has an active unit in the world, update its local variable too
-private _netId = GVAR(currentRecord) getOrDefault ["netId", ""];
-if (_netId isNotEqualTo "") then {
-    private _unit = objectFromNetId _netId;
-    if (!isNull _unit) then {
-        _unit setVariable [format ["kolmip_database_%1", _licKey], _newVal, true];
-    };
-};
-
 GVAR(isSaving) = true;
 [LLSTRING(Status_Saving), "loading"] call FUNC(setStatus);
 
 // Update view optimistically
 [GVAR(currentRecord)] call FUNC(updateRecordView);
 
-[GVAR(currentRecord), {
+["persons", GVAR(currentRecordId), createHashMapFromArray [[_licKey, _newVal]], {
     params ["_res", "_args", "_success"];
     _args params ["_key"];
 
     GVAR(isSaving) = false;
 
     if (!_success) exitWith {
-        ["Failed to update license on server.", "error"] call FUNC(setStatus);
+        [LLSTRING(Status_LicenseFailed), "error"] call FUNC(setStatus);
         call FUNC(refreshCurrentRecord);
     };
 
     [LLSTRING(Status_Saved), "success"] call FUNC(setStatus);
-}, [_licKey]] call EFUNC(database,savePerson);
+}, [_licKey]] call EFUNC(database,patchRecord);

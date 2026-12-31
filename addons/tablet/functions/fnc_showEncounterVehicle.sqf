@@ -18,7 +18,7 @@ if (count _record == 0) exitWith {
 };
 
 [
-    format ["%1: %2", LLSTRING(Vehicle_Plate), _record getOrDefault ["plate", "Unknown"]],
+    format ["%1: %2", LLSTRING(Vehicle_Plate), _record getOrDefault ["plate", LLSTRING(Unknown)]],
     3.3,
     player,
     12

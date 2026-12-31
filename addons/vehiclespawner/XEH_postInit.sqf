@@ -5,7 +5,5 @@
 }] call CBA_fnc_addEventHandler;
 
 if (isServer) then {
-    [QGVAR(spawnRequestServer), {
-        call FUNC(handleSpawnRequestServer);
-    }] call CBA_fnc_addEventHandler;
+    [QGVAR(spawnRequestServer), LINKFUNC(handleSpawnRequestServer)] call EFUNC(common,addRequestHandler);
 };

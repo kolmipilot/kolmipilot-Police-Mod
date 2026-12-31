@@ -16,6 +16,7 @@ if (!isServer) exitWith {};
 if (!isNil QGVAR(schedulerPFH) && {GVAR(schedulerPFH) >= 0}) exitWith {};
 
 GVAR(schedulerPFH) = [{
+    call FUNC(monitorMissionsServer);
     call FUNC(schedulerTickServer);
 }, SCHEDULER_INTERVAL, []] call CBA_fnc_addPerFrameHandler;
 

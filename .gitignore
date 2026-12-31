@@ -12,6 +12,7 @@ releases/
 # Tools
 __pycache__
 tools/output
+tests/results/
 .idea
 .venv
 

@@ -27,15 +27,7 @@ if (_personId isNotEqualTo "") then {
 };
 
 if (count _person == 0) then {
-    private _personsTable = ["persons"] call EFUNC(database,getTableServer);
-    if (!isNil "_personsTable") then {
-        private _records = _personsTable getOrDefault ["records", createHashMap];
-        {
-            if ((_y getOrDefault ["netId", ""]) isEqualTo (netId _unit)) exitWith {
-                _person = _y;
-            };
-        } forEach _records;
-    };
+    _person = ["persons", ["persons", "netId", netId _unit] call EFUNC(database,findRecordIdServer)] call EFUNC(database,getRecordServer);
 };
 
 private _isWanted = _person getOrDefault [
@@ -64,7 +56,22 @@ private _purpose = if (_knowsWantedStatus) then {
     selectRandom ["home", "work"]
 };
 
+private _isOffender = _unit getVariable [QGVAR(isOffender), false];
+private _category = switch (true) do {
+    case _isWanted: { "wanted" };
+    // Offender without a database record. Only behaviour can reveal it.
+    case (_isOffender || {_configuredDanger < 0 && {random 1 < 0.1}}): { "unregistered" };
+    default { "clean" };
+};
+private _scenario = _unit getVariable [QGVAR(scenario), ""];
+private _stress = 10 + random 20
+    + ([0, 20] select (_category isEqualTo "unregistered" || _knowsWantedStatus))
+    + ([0, 40] select ((_scenario select [0, 11]) isEqualTo "disturbance"));
+
 _profile = createHashMapFromArray [
+    ["category", _category],
+    ["compliance", ((random [20, 75, 100]) - _dangerous * 2) max 5],
+    ["stress", _stress],
     ["isWanted", _isWanted],
     ["knowsWantedStatus", _knowsWantedStatus],
     ["dangerous", _dangerous],

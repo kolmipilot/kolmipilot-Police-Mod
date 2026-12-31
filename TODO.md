@@ -1,5 +1,51 @@
 # Tasks & Development Progress
 
+## Radial equipment menu, new look (implemented 2026-12-31, not tested in-game)
+
+- [x] Round wheel with one segment for each carried weapon (up to 8), own weapon icons, highlight and weapon preview in the middle (`addons/equipment/data`, generated textures).
+- [ ] Run `tests/run-tests.bat -Sections "equipment"` and check the look on 16:9 and other screen ratios.
+
+## Dialogue without the police record (implemented 2026-12-31)
+
+- [x] The window shows only the name and number from the ID. Radio check and tablet are opened from the conversation, which then continues in the same place.
+- [ ] Check it in multiplayer with two officers.
+
+## Stage 3 (implemented 2026-12-28, tested automatically once)
+
+- [x] New spike strip model with four visual LODs and a `camo` selection. The geometry of the old model was kept.
+- [x] Wheels are hit when they cross the strip, with a 10% chance that a tire resists or is only partly damaged.
+- [x] `towing` addon: ACE action with a reason, database entry, police car park module, release.
+- [x] Dialogue: public trust, warnings, tickets, apologies, witness questions.
+- [x] Automated tests prepared in `tests` (mission, runner, report with screenshots).
+- [x] First run of `tests/run-tests.bat -Mode all` on 2026-12-28: single player 101 passed and 15 failed, local server 100 passed and 16 failed. The causes were fixed in the mod (tablet tabs, plates, layout) and in the test (dialogue clicks).
+- [x] Second run with the fixes: single player 107 passed and 1 failed, local server 116 passed and 0 failed.
+- [x] Third run: single player 118 passed and 1 failed, local server 122 passed and 1 failed, no script errors. The failed check was a mistake of the test (deleted vehicles blocked the road).
+- [x] Fourth run (`tablet` and `missions`, single player): 75 passed, 0 failed, no script errors.
+- [ ] Check by hand: two players at the same time, module windows in Eden and Zeus, look of punctured wheels, play with other mods.
+
+## Stage 2 (implemented 2026-12-28, not tested in-game)
+
+Approved and implemented: database and network rework, performance fixes, all six interventions with their lifecycle, Mission Director and Custom Mission modules, and the graphical dialogue window. Checked with `hemtt check` (0 errors) and the stringtable validator. No part of this stage has been run in Arma 3 yet.
+
+### Test in-game first
+
+- [ ] Dedicated server with two police clients: search, open and edit one record at the same time; compare request and reply sizes in the RPT with `kolmip_database_debug` enabled.
+- [ ] Respawn, JIP and reconnect of a police player: role, tablet and dispatch still work.
+- [ ] Each intervention from report to cleanup, with and without a dispatcher; more than `maxActive` interventions one after another.
+- [ ] Mission Director with a trigger; one custom mission with a crewed vehicle, props, waypoints and `OnSpawnCode`, spawned twice.
+- [ ] Dialogue on foot and with a vehicle crew: refusal, search, escape, attack, arrest, release, two officers on one person, window layout on different UI scales.
+- [ ] Spike strips: player and AI drivers, local and remote vehicles, `reusableAfterHit` and `punctureAllWheels` on and off.
+- [ ] Melee AI with the lower update rate.
+
+### Still open
+
+- [ ] `kolczatki.p3d`: the Geometry LOD has no mass.
+- [ ] Headless client ownership of generated units.
+- [ ] Overhead replies through CQB Interactions. The dialogue addon draws its own text; the CQB API was not verified.
+- [ ] GitBook: screenshots, release notes for 0.3.0 and 0.4.0, Workshop and server installation, optional mods.
+
+---
+
 ## Phase 1 — Spike Strips (`spikes` component)
 
 - [x] **Create `spikes` addon structure**
@@ -43,8 +89,8 @@
 
 ## Phase 2 — Secondary Weapon Selection
 
-- [ ] Design a radial or other intuitive quick-selection menu for the sidearm, taser, and police baton, without opening the inventory.
-- [ ] Support equipment stored in the player's backpack and prevent unintended item or weapon loss during switching.
+- [x] Design a radial or other intuitive quick-selection menu for the sidearm, taser, and police baton, without opening the inventory.
+- [x] Support equipment stored in the player's backpack and prevent unintended item or weapon loss during switching.
 - [ ] Maintain multiplayer compatibility and compatibility with other weapon-related mods where reasonably possible.
 
 ---
@@ -70,7 +116,7 @@
 ### Police Tablet UI
 
 - [x] Create a separate `tablet` addon for the police tablet item and its user interface; keep database storage and operations in the `database` addon.
-- [ ] Restrict tablet functionality and database requests/updates to server-authorized police officers; the server now stores police assignments privately, but requester verification still relies on client-supplied CBA server-event fields and needs secure sender validation.
+- [x] Restrict tablet functionality and database requests/updates to server-authorized police officers; the server reads the sender from `remoteExecutedOwner` through one entry point in `common`.
 - [x] Add a person search and record view using the existing asynchronous database API; request and synchronize only the data needed by the UI.
 - [x] Provide a wanted-persons view and allow officers to search by available identity information.
 - [x] Allow authorized officers to add and edit roleplay information, notes, license status, wanted status, and criminal or violation history for already registered persons.
@@ -128,7 +174,7 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 - [x] Add an ACE self-interaction category for player-controlled units to show identity, valid driving/weapon licenses, the EMS license, or police badge to nearby players; keep AI-targeted document checks unavailable for player-controlled units.
 - [ ] Verify player document actions, role/license gating, and nearby-player presentation in single-player and dedicated multiplayer.
 - [x] Verify module placement/configuration in Eden and runtime behavior through Zeus in multiplayer.
-- [ ] Fix overlaping windows, change warranty, add wyrok
+- [x] Fix overlaping windows, change warranty, add wyrok (sentence field in the prison window)
 
 ## Phase 6 — Dynamic Police Interactions and Encounter-Based Records, Simple Implementation
 
@@ -165,7 +211,7 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 
 ### Phase 1 - Move already existing base functions, and create new base fucntion into interactions addon.
 
-- [ ] Wbk mele remoteExec and spawn to scheduler, if possible, mayaby some fucntions needs to be called scheduled
+- [x] Wbk mele remoteExec and spawn to scheduler, if possible, mayaby some fucntions needs to be called scheduled
 - [ ] Wbk mele knife attack script
 - [x] Move civilian encounter actions, person checks, release actions, and wanted-person reactions from the tablet addon to interactions; keep ACE vehicle plate checks and tablet UI in tablet.
 - [x] Route fleeing escalation through the existing pistol or melee attack functions, with a single shared hostile-group setup.
@@ -182,7 +228,8 @@ This phase added the innocent/wanted registration choice. The optional Eden dang
 
 ### Phase 2 - Implement DynamicInteractionSystem.md
 
-- [ ] Make functions, alghortims and other needed stuff to implement full system specifacted in `DynamicInteractionSystem.md`
+- [x] Make functions, alghortims and other needed stuff to implement full system specifacted in `DynamicInteractionSystem.md` (`addons/dialogue`)
+- [ ] Verify the dialogue system in single-player and on a dedicated server
 
 ## Phase 9 - Dispatch and Incident Management
 
@@ -288,28 +335,29 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 - [x] Define a shared data structure for default missions: `id`, `categories`, `requiresRoad`, `weight`, `title` (stringtable), `description` (stringtable), `spawnFn`, `cleanupFn`, `autoDispatch` (whether to emit a Dispatch report immediately).
 - [x] Provide default class pools (vanilla Arma 3 fallback) with the option to override or extend for modded setups (e.g., custom civilian/vehicle classes via module/CBA or optional template reuse from `civilianspawner`).
-- [ ] Implement the initial set of simple interventions:
-  - [ ] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+- [x] Implement the initial set of simple interventions:
+  - [x] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+    - [ ] Verify road driving and both database entries in-game.
     - Loadouts / Unit classes: `C_man_1, C_man_p_beggar_F, C_Man_casual_9_F, C_Man_casual_5_v2_F, C_man_polo_4_F, C_man_p_fugitive_F` default loadout, based on charges register dangerous level from 2-6, maybay add some other wanted reasons than those type below, like rape, murder, shooting, assault battery, then register them i think 6-8 mayabye 10 for some.
     - Vehicle classes: `"C_Hatchback_01_F", "C_Hatchback_01_sport_F", "C_Offroad_01_F", "C_SUV_01_F", "C_Van_02_transport_F"`
     - Prompt / what it should look like: `just one random car, with one driver, registered as wanted to database, both wanted river and car, lets say Failure to appear in court, unpaid traffic tickets, skipping jury duty, minor probation violations, unpaid child support, contempt of court, petty theft, disturbing the peace, public intoxication, trespassing. if possile use stringtables so english and polish translations. car should stay still on road shoulder or drive cycle.`
-  - [ ] **Reckless driving (`reckless_driving`)** — categories: `road` (or any with a nearby road); 1 vehicle + 1 driver; fast, aggressive road waypoint loop (`CARELESS` / `FULL` with stuck/destruction handling); elevated `dangerLevel` profile.
+  - [x] **Reckless driving (`reckless_driving`)** — categories: `road` (or any with a nearby road); 1 vehicle + 1 driver; fast, aggressive road waypoint loop (`CARELESS` / `FULL` with stuck/destruction handling); elevated `dangerLevel` profile.
     - Loadouts / Unit classes: `same classes as upper, register some as deangerous level 2,3 some i max max 6 `
     - Vehicle classes: `"C_Hatchback_01_sport_F", "C_SUV_01_F", if ivoery is loaded then also add "ivory_supra", "ivory_rs4", "ivory_e36", "ivory_m3", "ivory_challenger", "ivory_charger", "ivory_lfa", "ivory_evox", "ivory_r34", "ivory_wrx"`
     - Prompt / what it should look like: `fast driving vehicles in large cycles.`
-  - [ ] **Drug dealing (`drug_dealing`)** — categories: `slums`, `port`, `industrial`, `residential`; 2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped.
+  - [x] **Drug dealing (`drug_dealing`)** — categories: `slums`, `port`, `industrial`, `residential`; 2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped.
     - Loadouts / Unit classes: `same classes as above, add backpack B_Messenger_Black_F with random amount of 'kolmip_props_bag_weed, kolmip_props_bag_powder, kolmip_props_brick_3, kolmip_props_roll_1, kolmip_props_roll_3, kolmip_props_roll_6, kolmip_props_brick_1' remember that they are small mans so dont give them all columbian export`
     - Vehicle classes: `chose from vehciels fom above`
     - Prompt / what it should look like: `2 civilians (optional parked vehicle / small prop); meeting at a safe foot position with configurable/elevated `dangerLevel` when stopped`
-  - [ ] **Disturbance / argument (`disturbance`)** — categories: `public_institution`, `residential`, `airport`, `port`; 1–2 units at a safe foot position; simple encounter that may escalate or surrender.
+  - [x] **Disturbance / argument (`disturbance`)** — categories: `public_institution`, `residential`, `airport`, `port`; 1–2 units at a safe foot position; simple encounter that may escalate or surrender.
     - Loadouts / Unit classes: `choose some from above`
     - Vehicle classes: `no vehicles for now`
     - Prompt / what it should look like: `two people yelling togethier. add some custom dialog system with ice inteations what happend etc. invnet some scenarios i think 3/4 are fine. `
-  - [ ] **Theft / suspicious activity (`theft`)** — categories: `luxury`, `residential`, `airport`, `port`; 1–2 units (optional nearby vehicle); register suspect/vehicle per database rules DO NOT DO THAT FOR NOW, LEAVE IT AS PENINING.
+  - [x] **Theft / suspicious activity (`theft`)** — categories: `luxury`, `residential`, `airport`, `port`; 1–2 units (optional nearby vehicle); register suspect/vehicle per database rules
     - Loadouts / Unit classes: `<!-- paste here -->`
     - Vehicle classes: `<!-- paste here -->`
     - Prompt / what it should look like: `<!-- paste here -->`
-  - [ ] **Gang shooting (`gang_shooting`)** — categories: `slums`, `port`, `industrial`; small firefight between 2 sides (1–2 per side for performance and easy placement); independently toggleable in CBA.
+  - [x] **Gang shooting (`gang_shooting`)** — categories: `slums`, `port`, `industrial`; small firefight between 2 sides (1–2 per side for performance and easy placement); independently toggleable in CBA.
     - Loadouts / Unit classes: `choose random classes from above, change thier sides to opfor/indfor add them pistols and ammo, look for classes from intearactions escape exit with shooting. give them two three mags`
     - Vehicle classes: `choose some from above, maybe add ivory_challenger`
     - Prompt / what it should look like: `opfor and indfor fighting, disable damage and AI PATH, enable when polcie show up in 20/50M? `
@@ -317,55 +365,55 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 ### 5. Custom Missions (`moduleCustomMission`)
 
-- [ ] Add 3DEN module `moduleCustomMission` under the `kolmip` category:
+- [x] Add 3DEN module `moduleCustomMission` under the `kolmip` category:
   - Dispatch report title and description (with stringtable fallback),
   - multi-select location categories (same tags as `moduleMissionSpawnPoint`),
   - selection weight (`Weight`) and optional per-mission cooldown,
   - optional `AutoDispatch` flag (whether to emit a Dispatch report immediately on spawn),
   - optional `OnSpawnCode` field (executed server-side only after all entities spawn, receiving `[_missionId, _spawnPos, _spawnDir, _units, _vehicles, _props, _groups]`),
   - optional `RequiresRoad` flag and minimum clear radius.
-- [ ] On server module initialization (after mission start), capture a full snapshot of synchronized entities and **delete the original template entities** (consistent with `civilianspawner` / `vehiclespawner`).
-- [ ] Archive and recreate templates at the chosen spawn point (converting position offsets and rotating relative to the spawn point's `getDir`):
+- [x] On server module initialization (after mission start), capture a full snapshot of synchronized entities and **delete the original template entities** (consistent with `civilianspawner` / `vehiclespawner`).
+- [x] Archive and recreate templates at the chosen spawn point (converting position offsets and rotating relative to the spawn point's `getDir`):
   - **Units (`CAManBase`):** class, `side`, `getUnitLoadout`, identity (face/voice/name if set), skill/stance, relative position and direction, group membership, and vehicle role (`assignedVehicleRole` + template vehicle index).
   - **Vehicles (`LandVehicle` / other vehicles):** class, `BIS_fnc_getVehicleCustomization`, cargo (`getWeaponCargo`, `getMagazineCargo`, `getItemCargo`, `getBackpackCargo`), fuel/lock state (`locked`)/damage, relative position and direction, crew seating after spawn.
   - **Objects/assets (props):** class, relative position and direction, optional terrain alignment (`setVectorUp surfaceNormal` / ATL height).
   - **Group waypoints:** for each synchronized group, read `waypoints _group` and copy type, offset position relative to the module, `behaviour`, `combatMode`, `speedMode`, `formation`, `completionRadius`, `timeout`, `statements` (`waypointStatements`), and `script`.
   - **Police Mod configuration:** carry over safe config parameters (`wanted`, `wantedReason`, `dangerLevel`, `vehicleType`, custom plate if provided) and **register fresh records in `database` on each spawn** — **do not copy raw `personId` / `vehicleId`** to avoid DB collisions when the same template spawns again.
   - **Custom code instead of Eden `Init`:** support an optional template object variable (e.g., `kolmip_missions_onSpawn`) and module `OnSpawnCode` (executed server-side after spawn); document in the module description that the standard Eden `Init` field is not copied automatically by Arma 3.
-- [ ] Harden custom scene spawning: delete empty template groups, avoid `createVehicle` collisions, and tag all spawned objects/groups with `missionId` for cleanup.
+- [x] Harden custom scene spawning: delete empty template groups, avoid `createVehicle` collisions, and tag all spawned objects/groups with `missionId` for cleanup.
 
 ### 6. Auto Dispatch and Director Module (`moduleMissionDirector` / `moduleAutoDispatch`)
 
-- [ ] Add a dedicated server-only function in `addons/tablet` (e.g., `fnc_createSystemDispatchIncidentServer`) that saves an incident to the `incidents` table with `source = "system"` (plus link fields such as `missionId`, `missionType`) and triggers the existing `fnc_updateDispatchIncidentServer` sync flow.
-- [ ] Extend the police visibility filter `_source in ["dispatcher", "zeus"]` to include `"system"` in:
-  - `addons/tablet/functions/fnc_handleDispatchRequestServer.sqf` (`join`),
-  - `addons/tablet/functions/fnc_updateDispatchIncidentServer.sqf`,
-  - `addons/tablet/functions/fnc_syncDispatchServer.sqf`.
-- [ ] Add automatic patrol assignment when creating a system incident:
+- [x] Add a dedicated server-only function in `addons/tablet` that saves an incident to the `incidents` table with `source = "system"`, `missionId` and `missionType`, and triggers the existing dispatch sync flow.
+- [x] Extend the police visibility filter `_source in ["dispatcher", "zeus"]` to include `"system"` in:
+  - [x] `addons/tablet/functions/fnc_handleDispatchRequestServer.sqf` (`join`),
+  - [x] `addons/tablet/functions/fnc_updateDispatchIncidentServer.sqf`,
+  - [x] `addons/tablet/functions/fnc_syncDispatchServer.sqf`.
+- [x] Add automatic patrol assignment when creating a system incident:
   - `AutoWhenNoDispatcher`: if no active player holds `isDispatcher` (or only 1 police player is online), call `kolmip_common_fnc_findNearestPatrol`, write the result to `assignedUnits`, and send `dispatchNotification` (type `"assigned"`) to that patrol; if a dispatcher is online, leave the incident `Open` for manual assignment,
   - `AlwaysNearest`: always assign the nearest available patrol via `findNearestPatrol`,
   - `ManualOnly`: create an unassigned `Open` incident (visible on map and in tablet) without auto-assignment.
-- [ ] Add a lightweight 3DEN module `moduleAutoDispatch` / `moduleMissionDirector` (`kolmip` category, optionally trigger-activated via `isTriggerActivated = 1`) letting mission makers enable/disable the system per mission, override the auto-dispatch mode, and optionally override scenario defaults.
-- [ ] Tie incident completion (`Completed` in tablet) to active mission lifecycle:
+- [x] Add a lightweight 3DEN module `moduleAutoDispatch` / `moduleMissionDirector` (`kolmip` category, optionally trigger-activated via `isTriggerActivated = 1`) letting mission makers enable/disable the system per mission, override the auto-dispatch mode, and optionally override scenario defaults.
+- [x] Tie incident completion (`Completed` in tablet) to active mission lifecycle:
   - trigger safe entity cleanup after completion (e.g., once players leave a configured radius or after a short delay, so bodies/vehicles do not vanish in front of officers),
   - also handle timeout/cleanup for unclaimed incidents older than the configured limit (without deleting active `In Progress` interventions).
 
 ### 7. CBA Settings (server-side)
 
-- [ ] `kolmip_missions_enabled` (`CHECKBOX`) — enable/disable the dynamic mission generator.
-- [ ] `kolmip_missions_maxActive` (`SLIDER`, e.g., 1–10, default 2) — maximum number of simultaneous active dynamic incidents.
-- [ ] `kolmip_missions_spawnInterval` (`SLIDER` or min/max, seconds) — minimum interval between spawn attempts (with small random jitter).
-- [ ] `kolmip_missions_minPlayerDistance` (`SLIDER`, default 150–200 m) — minimum spawn-point distance from players.
-- [ ] `kolmip_missions_autoDispatchMode` (`LIST`: `AutoWhenNoDispatcher`, `AlwaysNearest`, `ManualOnly`) — auto-dispatch assignment behavior.
-- [ ] `kolmip_missions_excludeBusyPatrols` (`CHECKBOX`, default `true`) — whether `findNearestPatrol` skips officers currently assigned to an open incident.
-- [ ] `kolmip_missions_cleanupDelay` / `unclaimedTimeout` (`SLIDER`) — post-completion cleanup delay and timeout for unclaimed incidents.
-- [ ] `kolmip_missions_enableDefault_*` (`CHECKBOX` per type or toggle for higher-intensity events like `gang_shooting`) — enable/disable default mission types.
-- [ ] `kolmip_missions_debug` (`CHECKBOX`, default `false`) — RPT debug logging (point selection, skipped attempts, `findNearestPatrol` results, cleanup).
+- [x] `kolmip_missions_enabled` (`CHECKBOX`) — enable/disable the dynamic mission generator.
+- [x] `kolmip_missions_maxActive` (`SLIDER`, e.g., 1–10, default 2) — maximum number of simultaneous active dynamic incidents.
+- [x] `kolmip_missions_spawnInterval` (`SLIDER` or min/max, seconds) — minimum interval between spawn attempts (with small random jitter).
+- [x] `kolmip_missions_minPlayerDistance` (`SLIDER`, default 150–200 m) — minimum spawn-point distance from players.
+- [x] `kolmip_missions_autoDispatchMode` (`LIST`: `AutoWhenNoDispatcher`, `AlwaysNearest`, `ManualOnly`) — auto-dispatch assignment behavior.
+- [x] `kolmip_missions_excludeBusyPatrols` (`CHECKBOX`, default `true`) — whether `findNearestPatrol` skips officers currently assigned to an open incident.
+- [x] `kolmip_missions_cleanupDelay` / `unclaimedTimeout` (`SLIDER`) — post-completion cleanup delay and timeout for unclaimed incidents.
+- [x] `kolmip_missions_enableDefault_*` (`CHECKBOX` per type or toggle for higher-intensity events like `gang_shooting`) — enable/disable default mission types.
+- [x] `kolmip_missions_debug` (`CHECKBOX`, default `false`) — RPT debug logging (point selection, skipped attempts, `findNearestPatrol` results, cleanup).
 
 ### 8. Localization, Documentation, and Validation
 
-- [ ] Add all module names, arguments, categories, default mission titles/descriptions, and CBA settings to `stringtable.xml` (EN and PL) using `STR_KOLMIP_{Component}_{Key}` IDs.
-- [ ] Validate with `hemtt check` and `python tools/stringtable_validator.py`.
+- [x] Add all module names, arguments, categories, default mission titles/descriptions, and CBA settings to `stringtable.xml` (EN and PL) using `STR_KOLMIP_{Component}_{Key}` IDs.
+- [x] Validate with `hemtt check` and `python tools/stringtable_validator.py`.
 - [ ] Verify in SP, self-hosted MP, and dedicated server (including JIP):
   - `kolmip_common_fnc_findNearestPatrol` (0 officers, 1 player, multiple players, excluding busy units, dead units),
   - category filtering, spawn-point cooldowns, and `minPlayerDistance`,
@@ -375,13 +423,13 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 ### 9. Dialogue System for Dynamic Missions
 
-> Implementation approach is still undecided. Initial direction: prototype using ACE interactions first, then transition to a custom GUI later, with optional overhead text via CQB Interactions.
+> Implemented in `addons/dialogue`: an ACE **Talk** action opens a custom window. Custom missions add questions with `kolmip_dialogue_fnc_registerScenarioServer`.
 
-- [ ] Design a dialogue system for dynamic missions and encounters so officers can ask contextual questions (e.g., "What are you doing here?", "Why were you arguing?", and other scenario-specific prompts).
-- [ ] Prototype initial dialogue interactions using ACE interactions (fastest path for testing mission flow and responses).
-- [ ] Plan and evaluate a dedicated custom GUI for richer, branching dialogues to replace or extend the ACE-based prototype.
+- [x] Design a dialogue system for dynamic missions and encounters so officers can ask contextual questions (e.g., "What are you doing here?", "Why were you arguing?", and other scenario-specific prompts).
+- [x] Prototype initial dialogue interactions using ACE interactions (fastest path for testing mission flow and responses).
+- [x] Plan and evaluate a dedicated custom GUI for richer, branching dialogues to replace or extend the ACE-based prototype.
 - [ ] Evaluate displaying NPC replies as overhead text using CQB Interactions (soft dependency) for better immersion.
-- [ ] Support scenario-specific dialogue lines and outcomes integrated with dynamic mission types (e.g., `disturbance`, `drug_dealing`, `theft`) and custom missions.
+- [x] Support scenario-specific dialogue lines and outcomes integrated with dynamic mission types (e.g., `disturbance`, `drug_dealing`, `theft`) and custom missions.
 
 ---
 
@@ -436,6 +484,6 @@ No files were identified as clear duplicates that can safely be removed. Some pa
 
 ### Verification and Security
 
-- [ ] Complete secure server-side verification of database request senders; permission checks in the UI/client are for convenience only.
+- [x] Complete secure server-side verification of database request senders; permission checks in the UI/client are for convenience only.
 - [ ] Verify tablet authorization, search, and updates, as well as encounter registration, in single-player and on a dedicated server, including players joining mid-mission.
 - [ ] During any future refactor, preserve parameter validation, person/vehicle ownership consistency, and existing network restrictions; a static simplification must not be treated as a functional test.

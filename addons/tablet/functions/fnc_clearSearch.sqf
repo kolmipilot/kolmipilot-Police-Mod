@@ -17,4 +17,4 @@ private _display = uiNamespace getVariable [QGVAR(display), displayNull];
 if (isNull _display) exitWith {};
 
 (_display displayCtrl IDC_TABLET_SEARCH_INPUT) ctrlSetText "";
-call FUNC(searchPersons);
+[] call FUNC(searchPersons);

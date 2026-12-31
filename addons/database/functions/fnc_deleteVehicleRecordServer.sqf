@@ -29,13 +29,11 @@ if (_ownerId isNotEqualTo "") then {
     if (count _owner > 0) then {
         private _vehicles = _owner getOrDefault ["vehicles", []];
         if (_vehicles isEqualType []) then {
-            _owner set ["vehicles", _vehicles - [_plate]];
+            ["persons", _ownerId, createHashMapFromArray [["vehicles", _vehicles - [_plate]]]] call FUNC(patchRecordServer);
         };
-        _owner set ["id", _ownerId];
-        ["persons", _owner] call FUNC(setRecordServer);
-        [QGVAR(recordChanged), ["persons", _ownerId, "save"]] call CBA_fnc_globalEvent;
     };
 };
 
 _records deleteAt _vehicleIdString;
+[_table, _vehicleIdString, _record, createHashMap] call FUNC(updateIndexServer);
 true

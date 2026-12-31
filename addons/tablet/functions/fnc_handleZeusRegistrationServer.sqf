@@ -70,7 +70,7 @@ switch (_action) do {
         if (!_personRegistered) exitWith { ["person_save_failed"] call _reject; };
 
         [_target, _danger] call EFUNC(database,setConfiguredPersonDanger);
-        _target setVariable [QEGVAR(database,personStatusValue), _status, true];
+        _target setVariable [QEGVAR(database,personStatusValue), _status];
         [_target, _isDispatcher] call EFUNC(database,setConfiguredDispatcher);
         [_target, _isEMS || _status == 4] call EFUNC(database,setConfiguredEMS);
 

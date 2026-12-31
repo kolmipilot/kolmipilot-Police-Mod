@@ -23,14 +23,4 @@ if (dialog) exitWith {
 private _opened = createDialog QGVAR(radialMenu);
 TRACE_1("createDialog result for radial menu: %1",_opened);
 
-if (_opened) then {
-    private _radialDisplay = findDisplay IDD_RADIAL_MENU;
-    if (!isNull _radialDisplay) then {
-        TRACE_1("Refreshing newly created radial display: %1",_radialDisplay);
-        [_radialDisplay] call FUNC(onRadialMenuLoad);
-    } else {
-        TRACE_1("Radial display not found immediately after createDialog, idd=%1",IDD_RADIAL_MENU);
-    };
-};
-
 _opened

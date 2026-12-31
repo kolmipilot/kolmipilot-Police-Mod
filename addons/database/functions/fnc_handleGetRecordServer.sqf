@@ -20,32 +20,28 @@
  */
 
 params [
+    ["_senderOwner", -1, [0]],
     ["_requestId", "", [""]],
-    ["_senderOwner", 2, [0]],
     ["_clientUnit", objNull, [objNull]],
     ["_tableName", "", [""]],
-    ["_recordId", "", ["", 0]]
+    ["_recordId", "", [""]],
+    ["_lookupField", "", [""]]
 ];
 
-if (!isServer || _requestId isEqualTo "" || _tableName isEqualTo "") exitWith {};
+if (!isServer || _requestId isEqualTo "") exitWith {};
 
-// Enforce server-authoritative police authorization
-if (GVAR(requirePoliceAuth) && {
-    isNull _clientUnit
-    || {owner _clientUnit != _senderOwner}
-    || {!([_clientUnit] call EFUNC(common,isPolice))}
-}) exitWith {
+if (
+    !(_tableName in ["persons", "vehicles"])
+    || {!([_senderOwner, _clientUnit] call FUNC(isAuthorizedServer))}
+) exitWith {
     if (GVAR(debug)) then {
-        [format ["handleGetRecordServer: Rejected unauthorized get request '%1' from client %2 (unit: %3)", _requestId, _senderOwner, _clientUnit]] call FUNC(log);
+        [format ["handleGetRecordServer: Rejected get request '%1' from client %2 (unit: %3)", _requestId, _senderOwner, _clientUnit]] call FUNC(log);
     };
-    [QGVAR(getRecordResponse), [_requestId, false, createHashMap], _senderOwner] call CBA_fnc_targetEvent;
+    [_senderOwner, _requestId, false, createHashMap] call FUNC(replyServer);
 };
 
+if (_lookupField isNotEqualTo "") then {
+    _recordId = [_tableName, _lookupField, _recordId] call FUNC(findRecordIdServer);
+};
 private _record = [_tableName, _recordId] call FUNC(getRecordServer);
-private _found = (count _record > 0);
-
-if (GVAR(debug)) then {
-    [format ["handleGetRecordServer: Request '%1' for ID '%2' (found: %3)", _requestId, _recordId, _found]] call FUNC(log);
-};
-
-[QGVAR(getRecordResponse), [_requestId, _found, _record], _senderOwner] call CBA_fnc_targetEvent;
+[_senderOwner, _requestId, count _record > 0, _record] call FUNC(replyServer);

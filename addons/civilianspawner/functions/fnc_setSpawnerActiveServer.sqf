@@ -40,6 +40,7 @@ if (_active) exitWith {
 
     private _activeVehicles = (_spawner getOrDefault ["activeVehicles", []]) select {
         !(_x select 1) && {!isNull (_x select 2)} && {alive (_x select 2)}
+        && {!((_x select 2) getVariable [QEGVAR(towing,isTowed), false])}
     };
     _spawner set ["activeVehicles", _activeVehicles];
 

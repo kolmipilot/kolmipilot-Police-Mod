@@ -20,5 +20,4 @@ params [["_spike", objNull, [objNull]]];
 if (!isServer) exitWith {};
 if (isNull _spike) exitWith {};
 
-[_spike] call FUNC(unregisterSpikeStripServer);
 deleteVehicle _spike;

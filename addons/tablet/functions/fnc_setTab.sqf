@@ -75,18 +75,27 @@ _vehiclesGroup ctrlShow (_tabIndex == 2);
 (_display displayCtrl IDC_TABLET_DISPATCH_REQUEST_EMS) ctrlShow (_tabIndex == 3 && {_isDispatcher || _isPolice});
 (_display displayCtrl IDC_TABLET_DISPATCH_COMPLETE_EMS) ctrlShow (_tabIndex == 3 && _isEMS);
 
+{
+    _x ctrlSetTextColor ([[0.6, 0.68, 0.76, 1], [1, 1, 1, 1]] select (_tabIndex == _forEachIndex));
+} forEach [_tabPersons, _tabWanted, _tabVehicles, _tabDispatch];
+// A focused button changes its color, so the focus leaves the tabs. The list must not get it: it would cover the modals.
+ctrlSetFocus (_display displayCtrl ([IDC_TABLET_BTN_SEARCH, IDC_TABLET_DISPATCH_REFRESH] select (_tabIndex == 3)));
+
 if (_tabIndex == 3) then {
     (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
     (_display displayCtrl IDC_TABLET_RECORD_EMPTY_NOTICE) ctrlShow false;
     _vehiclesGroup ctrlShow false;
     call FUNC(refreshDispatchView);
 } else {
+    // Rows of the previous tab must not be opened with the wrong function.
+    lbClear (_display displayCtrl IDC_TABLET_LIST_PERSONS);
     if (_tabIndex == 2) then {
         (_display displayCtrl IDC_TABLET_RECORD_GROUP) ctrlShow false;
         (_display displayCtrl IDC_TABLET_RECORD_EMPTY_NOTICE) ctrlShow false;
         if (GVAR(currentVehicleId) isEqualTo "") then {
             (_display displayCtrl IDC_TABLET_VEHICLE_EMPTY_NOTICE) ctrlShow true;
         };
+        [] call FUNC(searchVehicles);
     } else {
         if (_tabIndex == 1) then {
             GVAR(filterWantedOnly) = true;
@@ -105,6 +114,6 @@ if (_tabIndex == 3) then {
             (_display displayCtrl IDC_TABLET_RECORD_EMPTY_NOTICE) ctrlShow true;
         };
 
-        call FUNC(searchPersons);
+        [] call FUNC(searchPersons);
     };
 };

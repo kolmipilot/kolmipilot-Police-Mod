@@ -10,5 +10,5 @@
  */
 
 if (GVAR(selectedDispatchIncident) isEqualTo "") exitWith {};
-[QGVAR(dispatchRequestServer), [clientOwner, player, "requestEMS", GVAR(selectedDispatchIncident)]] call CBA_fnc_serverEvent;
+[QGVAR(dispatchRequestServer), [player, "requestEMS", GVAR(selectedDispatchIncident)]] call EFUNC(common,sendServerRequest);
 [LLSTRING(Dispatch_EMSRequestSent), "info"] call FUNC(setStatus);

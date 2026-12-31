@@ -24,8 +24,8 @@ if ((vehicle _officer) isEqualTo _officer) then {
 
 [
     QGVAR(encounterRequest),
-    [clientOwner, _officer, _target, "stop"]
-] call CBA_fnc_serverEvent;
+    [_officer, _target, "stop"]
+] call EFUNC(common,sendServerRequest);
 
 if (_target isKindOf "CAManBase") then {
     [_target, "id", false] call FUNC(interactWithPerson);

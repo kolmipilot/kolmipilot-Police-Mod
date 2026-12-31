@@ -27,5 +27,5 @@ private _data = createHashMapFromArray [
     ["notes", ctrlText (_display displayCtrl IDC_ZEUS_VEHICLE_NOTES)]
 ];
 TRACE_2("Submitting Zeus vehicle registration: target=%1 data=%2",_target,_data);
-[QGVAR(zeusRegistrationRequest), [clientOwner, player, "vehicle", _data]] call CBA_fnc_serverEvent;
+[QGVAR(zeusRegistrationRequest), [player, "vehicle", _data]] call EFUNC(common,sendServerRequest);
 closeDialog 0;

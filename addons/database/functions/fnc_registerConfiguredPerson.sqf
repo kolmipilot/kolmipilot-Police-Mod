@@ -37,36 +37,36 @@ switch (_status) do {
     case 1: { // Innocent
         [_unit, false] call EFUNC(common,setPolice);
         [_unit, false] call EFUNC(common,setEMS);
-        _unit setVariable [QGVAR(personStatus), "innocent", true];
-        _unit setVariable [QGVAR(personRole), "civilian", true];
-        _unit setVariable [QGVAR(isWanted), false, true];
-        _unit setVariable [QGVAR(wantedReason), "", true];
+        _unit setVariable [QGVAR(personStatus), "innocent"];
+        _unit setVariable [QGVAR(personRole), "civilian"];
+        _unit setVariable [QGVAR(isWanted), false];
+        _unit setVariable [QGVAR(wantedReason), ""];
     };
     case 2: { // Wanted
         [_unit, false] call EFUNC(common,setPolice);
         [_unit, false] call EFUNC(common,setEMS);
-        _unit setVariable [QGVAR(personStatus), "wanted", true];
-        _unit setVariable [QGVAR(personRole), "wanted", true];
-        _unit setVariable [QGVAR(isWanted), true, true];
-        _unit setVariable [QGVAR(wantedReason), _wantedReason, true];
+        _unit setVariable [QGVAR(personStatus), "wanted"];
+        _unit setVariable [QGVAR(personRole), "wanted"];
+        _unit setVariable [QGVAR(isWanted), true];
+        _unit setVariable [QGVAR(wantedReason), _wantedReason];
     };
     case 3: { // Police
         [_unit, true] call EFUNC(common,setPolice);
         [_unit, false] call EFUNC(common,setEMS);
-        _unit setVariable [QGVAR(personStatus), "police", true];
-        _unit setVariable [QGVAR(personRole), "police", true];
-        _unit setVariable [QGVAR(isWanted), false, true];
-        _unit setVariable [QGVAR(wantedReason), "", true];
+        _unit setVariable [QGVAR(personStatus), "police"];
+        _unit setVariable [QGVAR(personRole), "police"];
+        _unit setVariable [QGVAR(isWanted), false];
+        _unit setVariable [QGVAR(wantedReason), ""];
         _unit setVariable [QGVAR(gunLicense), true, true];
         _unit setVariable [QGVAR(drivingLicense), true, true];
     };
     case 4: { // EMS
         [_unit, false] call EFUNC(common,setPolice);
         [_unit, true] call EFUNC(common,setEMS);
-        _unit setVariable [QGVAR(personStatus), "ems", true];
-        _unit setVariable [QGVAR(personRole), "ems", true];
-        _unit setVariable [QGVAR(isWanted), false, true];
-        _unit setVariable [QGVAR(wantedReason), "", true];
+        _unit setVariable [QGVAR(personStatus), "ems"];
+        _unit setVariable [QGVAR(personRole), "ems"];
+        _unit setVariable [QGVAR(isWanted), false];
+        _unit setVariable [QGVAR(wantedReason), ""];
         _unit setVariable [QGVAR(drivingLicense), true, true];
     };
 };
@@ -145,8 +145,8 @@ if (_isEMS) then {
 private _saveResult = ["persons", _person] call FUNC(setRecordServer);
 _saveResult params ["_success", "_recordId"];
 if (_success) then {
-    [QGVAR(recordChanged), ["persons", _recordId, "save"]] call CBA_fnc_globalEvent;
-    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_globalEvent;
+    ["persons", _recordId, "save"] call FUNC(notifyChangeServer);
+    [QGVAR(personRoleChanged), [_unit]] call CBA_fnc_localEvent;
 };
 
 // If registered as Police or EMS, automatically register any assigned or synchronized vehicle

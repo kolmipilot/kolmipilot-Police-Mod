@@ -12,16 +12,16 @@
 
 ### Person Search & Records
 
-<!-- TODO: Document searching by name/UID/identity, viewing record details, licenses, notes, and owned vehicles. -->
+Search by name, record ID or player UID. The list loads more results on demand. A record shows licenses, notes, registered vehicles and offenses. Notes that you are typing stay in place when another officer changes the record.
 
 ### Wanted Persons & Criminal History
 
-<!-- TODO: Document the Wanted tab, toggling wanted status/warrant reason, and adding criminal charges/notes. -->
+The filter shows wanted people only. In a record you can issue or clear a warrant with a reason, add a charge with a level from 1 to 5, and send a person to prison with a sentence.
 
 ### Vehicle Search & Registration
 
-<!-- TODO: Document searching by license plate or owner, viewing vehicle class/type, registration status, and wanted status. -->
+Search by plate, vehicle name or owner. The record shows the class, type, owner, wanted status and notes.
 
 ### Dispatch Tab
 
-<!-- TODO: Document the Dispatch interface; link to Dispatch & EMS guide. -->
+Incidents, assignments and EMS requests. See [Dispatch & EMS](dispatch-and-ems.md).

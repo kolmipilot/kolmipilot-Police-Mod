@@ -22,7 +22,8 @@ params [
     ["_previousId", "", [""]],
     ["_requestTab", 0, [0]],
     ["_searchVehicles", false, [false]],
-    ["_onResults", {}, [{}]]
+    ["_onResults", {}, [{}]],
+    ["_offset", 0, [0]]
 ];
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
@@ -33,23 +34,33 @@ GVAR(isSearching) = true;
 (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable false;
 
 private _callback = {
-    params ["_results", "_args", "_success"];
-    _args params ["_previousId", "_requestTab", "_onResults"];
+    params ["_data", "_args", "_success"];
+    _data params [["_results", [], [[]]], ["_hasMore", false, [false]]];
+    _args params ["_previousId", "_requestTab", "_onResults", "_offset"];
 
     GVAR(isSearching) = false;
     private _display = uiNamespace getVariable [QGVAR(display), displayNull];
     if (isNull _display) exitWith {};
 
     if (_requestTab != GVAR(currentTab)) exitWith {
-        call FUNC(searchPersons);
+        (_display displayCtrl IDC_TABLET_BTN_SEARCH) ctrlEnable true;
+        [] call FUNC(searchPersons);
     };
 
-    [_results, _previousId, _success] call _onResults;
+    [_results, _previousId, _success, _offset] call _onResults;
+
+    private _list = _display displayCtrl IDC_TABLET_LIST_PERSONS;
+    if (_success && _hasMore) then {
+        private _row = _list lbAdd LLSTRING(List_LoadMore);
+        _list lbSetData [_row, ROW_LOAD_MORE];
+        _list lbSetColor [_row, [0.45, 0.75, 1, 1]];
+    };
+
 };
-private _callbackArgs = [_previousId, _requestTab, _onResults];
+private _callbackArgs = [_previousId, _requestTab, _onResults, _offset];
 
 if (_searchVehicles) then {
-    [_criteria, _callback, _callbackArgs] call EFUNC(database,searchVehicles);
+    [_criteria, _callback, _callbackArgs, -1, _offset] call EFUNC(database,searchVehicles);
 } else {
-    [_criteria, _callback, _callbackArgs] call EFUNC(database,searchPersons);
+    [_criteria, _callback, _callbackArgs, -1, _offset] call EFUNC(database,searchPersons);
 };

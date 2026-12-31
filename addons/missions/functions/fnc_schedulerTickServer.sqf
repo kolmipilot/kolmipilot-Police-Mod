@@ -15,20 +15,22 @@
 
 if (!isServer) exitWith {};
 
-if !(missionNamespace getVariable [QGVAR(enabled), true]) exitWith {
-    call FUNC(stopSchedulerServer);
-};
+if !(["enabled", true] call FUNC(getSettingServer)) exitWith {};
+if (CBA_missionTime < GVAR(nextSpawnTime)) exitWith {};
 
 private _debug = missionNamespace getVariable [QGVAR(debug), false];
-private _maxActive = missionNamespace getVariable [QGVAR(maxActive), 2];
+private _maxActive = ["maxActive", 2] call FUNC(getSettingServer);
+private _interval = (["spawnInterval", 60] call FUNC(getSettingServer)) max MIN_SPAWN_INTERVAL;
+GVAR(nextSpawnTime) = CBA_missionTime + _interval + random 15;
 
-if ((count GVAR(activeMissions)) >= _maxActive) exitWith {
+// Finished missions that wait for cleanup do not block new ones.
+private _activeCount = { (_x get "state") isEqualTo "active" } count values GVAR(activeMissions);
+
+if (_activeCount >= _maxActive) exitWith {
     if (_debug) then {
-        [format ["Scheduler tick skipped: active limit reached (%1/%2)", count GVAR(activeMissions), _maxActive]] call FUNC(log);
+        [format ["Scheduler tick skipped: active limit reached (%1/%2)", _activeCount, _maxActive]] call FUNC(log);
     };
 };
-
-if (CBA_missionTime < GVAR(nextSpawnTime)) exitWith {};
 
 private _onlinePolice = call FUNC(getOnlinePoliceServer);
 if (_onlinePolice isEqualTo []) exitWith {
@@ -37,7 +39,7 @@ if (_onlinePolice isEqualTo []) exitWith {
     };
 };
 
-private _freeSpawnPoints = call FUNC(getFreeSpawnPointsServer);
+private _freeSpawnPoints = [] call FUNC(getFreeSpawnPointsServer);
 if (_freeSpawnPoints isEqualTo []) exitWith {
     if (_debug) then {
         ["Scheduler tick skipped: no free spawn points available"] call FUNC(log);
@@ -50,15 +52,12 @@ if ((count GVAR(defaultMissionDefs)) isEqualTo 0 && {(count GVAR(customTemplates
     };
 };
 
-private _interval = (missionNamespace getVariable [QGVAR(spawnInterval), 60]) max MIN_SPAWN_INTERVAL;
-GVAR(nextSpawnTime) = CBA_missionTime + _interval + random 15;
-
 if (_debug) then {
     [format [
         "Scheduler spawn attempt (onlinePolice=%1, freeSpawnPoints=%2, active=%3/%4, nextSpawnTime=%5)",
         count _onlinePolice,
         count _freeSpawnPoints,
-        count GVAR(activeMissions),
+        _activeCount,
         _maxActive,
         GVAR(nextSpawnTime)
     ]] call FUNC(log);

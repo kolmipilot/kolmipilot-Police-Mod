@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIP">
+    <Package name="Dialogue">
+        <Key ID="STR_KOLMIP_Dialogue_Action_Driver">
+            <English>Driver</English>
+            <Polish>Kierowca</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Action_Passenger">
+            <English>Passenger %1</English>
+            <Polish>Pasażer %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Action_Talk">
+            <English>Talk</English>
+            <Polish>Porozmawiaj</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtA_1">
+            <English>I lent this person money two months ago. I got nothing back.</English>
+            <Polish>Pożyczyłem tej osobie pieniądze dwa miesiące temu. Nic nie dostałem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtA_2">
+            <English>Because I hear a new excuse every week.</English>
+            <Polish>Bo co tydzień słyszę nową wymówkę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtA_3">
+            <English>I just want my money back.</English>
+            <Polish>Chcę tylko odzyskać pieniądze.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtB_1">
+            <English>I said I would pay it back. I need more time.</English>
+            <Polish>Mówiłem, że oddam. Potrzebuję więcej czasu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtB_2">
+            <English>I was grabbed by the jacket first!</English>
+            <Polish>Najpierw to mnie złapano za kurtkę!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceDebtB_3">
+            <English>No. I will pay it back next week.</English>
+            <Polish>Nie. Oddam w przyszłym tygodniu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyA_1">
+            <English>I found messages on my partner's phone. From this person.</English>
+            <Polish>Znalazłem wiadomości w telefonie mojej drugiej połówki. Od tej osoby.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyA_2">
+            <English>How would you feel in my place?</English>
+            <Polish>A jak pan by się czuł na moim miejscu?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyA_3">
+            <English>No. This is a private matter.</English>
+            <Polish>Nie. To prywatna sprawa.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyB_1">
+            <English>We only work together. There is nothing between us.</English>
+            <Polish>Tylko razem pracujemy. Nic między nami nie ma.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyB_2">
+            <English>I have been followed since this morning!</English>
+            <Polish>Ktoś za mną chodzi od samego rana!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceJealousyB_3">
+            <English>Not yet. But I want this to stop.</English>
+            <Polish>Jeszcze nie. Ale chcę, żeby to się skończyło.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseA_1">
+            <English>Loud music every night. I have not slept for a week.</English>
+            <Polish>Głośna muzyka co noc. Nie śpię od tygodnia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseA_2">
+            <English>I asked nicely three times already.</English>
+            <Polish>Trzy razy prosiłem grzecznie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseA_3">
+            <English>Yes. Somebody has to do something about it.</English>
+            <Polish>Tak. Ktoś musi coś z tym zrobić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseB_1">
+            <English>It was one birthday party. One!</English>
+            <Polish>To były jedne urodziny. Jedne!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseB_2">
+            <English>I was woken up by banging on my door.</English>
+            <Polish>Obudziło mnie walenie w drzwi.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceNoiseB_3">
+            <English>No. I will turn the music down.</English>
+            <Polish>Nie. Będę puszczać ciszej.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingA_1">
+            <English>Somebody scratched my car and will not admit it.</English>
+            <Polish>Ktoś porysował mi auto i nie chce się przyznać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingA_2">
+            <English>You should see that door! It is brand new.</English>
+            <Polish>Szkoda, że pan nie widzi tych drzwi! Auto jest nowe.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingA_3">
+            <English>Yes, if I do not get the insurance details.</English>
+            <Polish>Tak, jeśli nie dostanę danych ubezpieczenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingB_1">
+            <English>That scratch was already there. I did not touch the car.</English>
+            <Polish>Ta rysa już tam była. Nie dotknąłem auta.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingB_2">
+            <English>I am being accused of something I did not do.</English>
+            <Polish>Oskarża się mnie o coś, czego nie zrobiłem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DisturbanceParkingB_3">
+            <English>No. I just want to go home.</English>
+            <Polish>Nie. Chcę po prostu iść do domu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingBuyer_1_1">
+            <English>I did not buy anything.</English>
+            <Polish>Niczego nie kupiłem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingBuyer_1_2">
+            <English>I only asked for directions.</English>
+            <Polish>Pytałem tylko o drogę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingBuyer_2_1">
+            <English>Never seen before.</English>
+            <Polish>Pierwszy raz widzę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingBuyer_2_2">
+            <English>A bit. From the neighbourhood.</English>
+            <Polish>Trochę. Z okolicy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingSeller_1_1">
+            <English>Nothing. We only shook hands.</English>
+            <Polish>Nic. Tylko podaliśmy sobie ręce.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingSeller_1_2">
+            <English>Cigarettes. Is that a crime?</English>
+            <Polish>Papierosy. To przestępstwo?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingSeller_2_1">
+            <English>Just my lunch.</English>
+            <Polish>Tylko drugie śniadanie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_DrugDealingSeller_2_2">
+            <English>Old clothes. Nothing interesting.</English>
+            <Polish>Stare ubrania. Nic ciekawego.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_GangShooting_1_1">
+            <English>They did. We only defended ourselves.</English>
+            <Polish>Oni. My tylko się broniliśmy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_GangShooting_1_2">
+            <English>I did not see anything.</English>
+            <Polish>Nic nie widziałem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_GangShooting_2_1">
+            <English>They came to our street.</English>
+            <Polish>Weszli na naszą ulicę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_GangShooting_2_2">
+            <English>Ask them.</English>
+            <Polish>Ich pan zapyta.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_1_1">
+            <English>Maybe a little over the limit.</English>
+            <Polish>Może trochę powyżej limitu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_1_2">
+            <English>Everyone drives like that here.</English>
+            <Polish>Tu wszyscy tak jeżdżą.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_2_1">
+            <English>I wanted to see what this car can do.</English>
+            <Polish>Chciałem sprawdzić, co potrafi to auto.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_2_2">
+            <English>Somebody bet that I would not do it.</English>
+            <Polish>Ktoś się założył, że tego nie zrobię.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_3_1">
+            <English>No, nothing.</English>
+            <Polish>Nie, nic.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_RecklessDriving_3_2">
+            <English>One beer. A long time ago.</English>
+            <Polish>Jedno piwo. Dawno temu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_1_1">
+            <English>Mine. I am moving.</English>
+            <Polish>Moje. Przeprowadzam się.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_1_2">
+            <English>I found them next to a bin.</English>
+            <Polish>Znalazłem je obok śmietnika.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_2_1">
+            <English>Who keeps receipts?</English>
+            <Polish>A kto trzyma paragony?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_2_2">
+            <English>It was a gift.</English>
+            <Polish>To był prezent.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_3_1">
+            <English>They must have confused me with somebody.</English>
+            <Polish>Musieli mnie z kimś pomylić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_Theft_3_2">
+            <English>I was going to give them back.</English>
+            <Polish>Miałem je oddać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_WantedVehicle_1_1">
+            <English>Yes, it is mine.</English>
+            <Polish>Tak, mój.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_WantedVehicle_1_2">
+            <English>It is mine. The papers are at home.</English>
+            <Polish>Mój. Dokumenty są w domu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_WantedVehicle_2_1">
+            <English>I am not nervous. I just do not like being stopped.</English>
+            <Polish>Nie jestem nerwowy. Po prostu nie lubię kontroli.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Answer_WantedVehicle_2_2">
+            <English>I had a bad day.</English>
+            <Polish>Miałem zły dzień.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Apologise">
+            <English>I am sorry for the trouble.</English>
+            <Polish>Przepraszam za kłopot.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Arrest">
+            <English>You are under arrest.</English>
+            <Polish>Jest pan aresztowany.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Back">
+            <English>Back</English>
+            <Polish>Wróć</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Calm">
+            <English>Please calm down.</English>
+            <Polish>Proszę się uspokoić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Check">
+            <English>Check the data from the ID...</English>
+            <Polish>Sprawdź dane z dokumentu...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_End">
+            <English>Leave, you can come back later (Esc)</English>
+            <Polish>Odejdź, możesz wrócić później (Esc)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Explain">
+            <English>Explain the reason for the stop</English>
+            <Polish>Wyjaśnij powód zatrzymania</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Id">
+            <English>Please show me your ID.</English>
+            <Polish>Proszę okazać dokument tożsamości.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_InsistId">
+            <English>This is an order. Show me your ID.</English>
+            <Polish>To polecenie. Proszę okazać dokument.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_InsistSearch">
+            <English>I have to search you.</English>
+            <Polish>Muszę pana przeszukać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Penalty">
+            <English>Ticket or warning...</English>
+            <Polish>Mandat lub pouczenie...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Purpose">
+            <English>What are you doing here?</English>
+            <Polish>Co pan tutaj robi?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_RadioId">
+            <English>Radio check: identity</English>
+            <Polish>Sprawdź przez radio: tożsamość</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_RadioLicense">
+            <English>Radio check: driving license</English>
+            <Polish>Sprawdź przez radio: prawo jazdy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Release">
+            <English>You are free to go.</English>
+            <Polish>Jest pan wolny.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Search">
+            <English>May I check your things?</English>
+            <Polish>Czy mogę sprawdzić pana rzeczy?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Tablet">
+            <English>Check on the tablet</English>
+            <Polish>Sprawdź na tablecie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_TicketDisorder">
+            <English>Ticket: disturbing the peace</English>
+            <Polish>Mandat: zakłócanie porządku</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_TicketDocuments">
+            <English>Ticket: missing documents</English>
+            <Polish>Mandat: brak dokumentów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_TicketParking">
+            <English>Ticket: illegal parking</English>
+            <Polish>Mandat: nieprawidłowe parkowanie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_TicketSpeeding">
+            <English>Ticket: speeding</English>
+            <Polish>Mandat: przekroczenie prędkości</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Wanted">
+            <English>You are wanted by the police.</English>
+            <Polish>Jest pan osobą poszukiwaną.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Warning">
+            <English>I am giving you a warning this time.</English>
+            <Polish>Tym razem kończy się na pouczeniu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Choice_Witness">
+            <English>Did you see anything suspicious?</English>
+            <Polish>Czy widział pan coś podejrzanego?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_E">
+            <English>east</English>
+            <Polish>wschodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_N">
+            <English>north</English>
+            <Polish>północy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_NE">
+            <English>northeast</English>
+            <Polish>północnym wschodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_NW">
+            <English>northwest</English>
+            <Polish>północnym zachodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_S">
+            <English>south</English>
+            <Polish>południu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_SE">
+            <English>southeast</English>
+            <Polish>południowym wschodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_SW">
+            <English>southwest</English>
+            <Polish>południowym zachodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Direction_W">
+            <English>west</English>
+            <Polish>zachodzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Apology_1">
+            <English>It is all right. You are just doing your job.</English>
+            <Polish>W porządku. Robi pan tylko swoją pracę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Apology_2">
+            <English>Thank you. I appreciate that.</English>
+            <Polish>Dziękuję. Doceniam to.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_CalmOk_1">
+            <English>You are right. I am calm now.</English>
+            <Polish>Ma pan rację. Już jestem spokojny.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_CalmOk_2">
+            <English>All right. Sorry about that.</English>
+            <Polish>Dobrze. Przepraszam za to.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_CalmPartly_1">
+            <English>Easy for you to say!</English>
+            <Polish>Łatwo panu mówić!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_CalmPartly_2">
+            <English>Give me a moment.</English>
+            <Polish>Proszę dać mi chwilę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_ExplainOk_1">
+            <English>I understand. Go ahead.</English>
+            <Polish>Rozumiem. Proszę bardzo.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_ExplainOk_2">
+            <English>All right, thank you for telling me.</English>
+            <Polish>Dobrze, dziękuję za informację.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_ExplainRude_1">
+            <English>Sure. You always have some reason.</English>
+            <Polish>Jasne. Wy zawsze macie jakiś powód.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_ExplainRude_2">
+            <English>That is ridiculous, but fine.</English>
+            <Polish>To śmieszne, ale niech będzie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingCalm_1">
+            <English>Good day, officer. Can I help you?</English>
+            <Polish>Dzień dobry. W czym mogę pomóc?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingCalm_2">
+            <English>Hello. Is something wrong?</English>
+            <Polish>Dzień dobry. Czy coś się stało?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingCalm_3">
+            <English>Hi, officer. What is it about?</English>
+            <Polish>Dzień dobry. O co chodzi?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingNervous_1">
+            <English>Oh... hello. I did not do anything.</English>
+            <Polish>O... dzień dobry. Ja nic nie zrobiłem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingNervous_2">
+            <English>Is this going to take long? I am in a hurry.</English>
+            <Polish>Długo to potrwa? Śpieszę się.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingNervous_3">
+            <English>What? Why me?</English>
+            <Polish>Co? Dlaczego ja?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingRude_1">
+            <English>What do you want?</English>
+            <Polish>Czego pan chce?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingRude_2">
+            <English>Great, the police. As if my day was not bad enough.</English>
+            <Polish>Świetnie, policja. Jakby ten dzień był za mało zły.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_GreetingRude_3">
+            <English>I have nothing to say to you.</English>
+            <Polish>Nie mam wam nic do powiedzenia.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_IdGive_1">
+            <English>Here is my ID.</English>
+            <Polish>Proszę, oto mój dowód.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_IdGive_2">
+            <English>Sure, one moment. Here you are.</English>
+            <Polish>Jasne, chwileczkę. Proszę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_IdRefuse_1">
+            <English>I do not have to show you anything.</English>
+            <Polish>Nie muszę niczego pokazywać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_IdRefuse_2">
+            <English>I left my ID at home.</English>
+            <Polish>Zostawiłem dowód w domu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_IdRefuse_3">
+            <English>First tell me what I did.</English>
+            <Polish>Najpierw proszę powiedzieć, co zrobiłem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeHome_1">
+            <English>I am on my way home.</English>
+            <Polish>Wracam do domu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeHome_2">
+            <English>I live nearby. I am just going home.</English>
+            <Polish>Mieszkam niedaleko. Idę do siebie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeUnclear_1">
+            <English>I am just... walking around.</English>
+            <Polish>Ja tylko... tak sobie chodzę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeUnclear_2">
+            <English>Why do you need to know?</English>
+            <Polish>A po co to panu wiedzieć?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeUnclear_3">
+            <English>I am waiting for someone. That is all.</English>
+            <Polish>Czekam na kogoś. To wszystko.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeWork_1">
+            <English>I am going to work.</English>
+            <Polish>Jadę do pracy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_PurposeWork_2">
+            <English>I have a shift soon. I must not be late.</English>
+            <Polish>Zaraz zaczynam zmianę. Nie mogę się spóźnić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchAgree_1">
+            <English>Fine, go ahead.</English>
+            <Polish>Dobrze, proszę sprawdzić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchAgree_2">
+            <English>Look if you must.</English>
+            <Polish>Skoro pan musi, proszę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchExcuse_1">
+            <English>That is not mine. I am holding it for a friend.</English>
+            <Polish>To nie moje. Trzymam to dla znajomego.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchExcuse_2">
+            <English>I have no idea how that got there.</English>
+            <Polish>Nie mam pojęcia, skąd to się tam wzięło.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchRefuse_1">
+            <English>No. That is private.</English>
+            <Polish>Nie. To prywatne rzeczy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_SearchRefuse_2">
+            <English>Do you have a warrant?</English>
+            <Polish>Ma pan nakaz?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Ticket_1">
+            <English>Really? Fine, I will pay it.</English>
+            <Polish>Naprawdę? Dobrze, zapłacę.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Ticket_2">
+            <English>That is a lot of money...</English>
+            <Polish>To dużo pieniędzy...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedAware_1">
+            <English>Listen, we can work this out.</English>
+            <Polish>Proszę posłuchać, dogadajmy się.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedAware_2">
+            <English>I knew this day would come.</English>
+            <Polish>Wiedziałem, że to się kiedyś stanie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedAware_3">
+            <English>It is old business. Please, let me go.</English>
+            <Polish>To stara sprawa. Proszę mnie puścić.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedDeny_1">
+            <English>Me? You have the wrong person.</English>
+            <Polish>Ja? To nie o mnie chodzi.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedDeny_2">
+            <English>That is not true. Please check it again.</English>
+            <Polish>To nieprawda. Proszę sprawdzić jeszcze raz.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedUnaware_1">
+            <English>Wanted? There must be a mistake.</English>
+            <Polish>Poszukiwany? To musi być pomyłka.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WantedUnaware_2">
+            <English>What? Nobody told me about this!</English>
+            <Polish>Co? Nikt mi o tym nie mówił!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Warning_1">
+            <English>Thank you. It will not happen again.</English>
+            <Polish>Dziękuję. To się nie powtórzy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_Warning_2">
+            <English>Understood. I will be careful.</English>
+            <Polish>Rozumiem. Będę uważać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessNothing_1">
+            <English>No, it is quiet here today.</English>
+            <Polish>Nie, dzisiaj jest tu spokojnie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessNothing_2">
+            <English>I did not see anything unusual.</English>
+            <Polish>Nie widziałem nic niezwykłego.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessRefuse_1">
+            <English>I do not want to get involved.</English>
+            <Polish>Nie chcę się w to mieszać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessRefuse_2">
+            <English>Why should I help you?</English>
+            <Polish>Dlaczego mam wam pomagać?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessSaw_1">
+            <English>Yes. Something was going on to the %1, about %2 meters from here.</English>
+            <Polish>Tak. Coś się działo na %1, jakieś %2 metrów stąd.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Line_WitnessSaw_2">
+            <English>I heard shouting to the %1. Maybe %2 meters away.</English>
+            <Polish>Słyszałem krzyki na %1. Może %2 metrów stąd.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_Attacks">
+            <English>The person is attacking!</English>
+            <Polish>Osoba atakuje!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_Busy">
+            <English>Another officer is talking to this person.</English>
+            <Polish>Z tą osobą rozmawia inny policjant.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_Interrupted">
+            <English>The conversation was interrupted.</English>
+            <Polish>Rozmowa została przerwana.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_RanAway">
+            <English>The person is running away!</English>
+            <Polish>Osoba ucieka!</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_Released">
+            <English>The person is free to go.</English>
+            <Polish>Osoba została zwolniona.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Msg_Surrendered">
+            <English>The person surrenders.</English>
+            <Polish>Osoba się poddaje.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Officer_Greeting">
+            <English>Good day, police. I would like to talk to you for a moment.</English>
+            <Polish>Dzień dobry, policja. Chcę z panem chwilę porozmawiać.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Disturbance_1">
+            <English>What happened here?</English>
+            <Polish>Co się tutaj stało?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Disturbance_2">
+            <English>Why were you shouting?</English>
+            <Polish>Dlaczego pan krzyczał?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Disturbance_3">
+            <English>Do you want to file a complaint?</English>
+            <Polish>Czy chce pan złożyć zawiadomienie?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_DrugDealingBuyer_1">
+            <English>What did you buy?</English>
+            <Polish>Co pan kupił?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_DrugDealingBuyer_2">
+            <English>Do you know this person?</English>
+            <Polish>Czy zna pan tę osobę?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_DrugDealingSeller_1">
+            <English>What did you just hand over?</English>
+            <Polish>Co pan przed chwilą przekazał?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_DrugDealingSeller_2">
+            <English>What do you have in the bag?</English>
+            <Polish>Co ma pan w torbie?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_GangShooting_1">
+            <English>Who started the shooting?</English>
+            <Polish>Kto zaczął strzelać?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_GangShooting_2">
+            <English>What was it about?</English>
+            <Polish>O co poszło?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_RecklessDriving_1">
+            <English>Do you know how fast you were driving?</English>
+            <Polish>Czy wie pan, z jaką prędkością pan jechał?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_RecklessDriving_2">
+            <English>Why were you in such a hurry?</English>
+            <Polish>Dlaczego pan się tak śpieszył?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_RecklessDriving_3">
+            <English>Did you drink anything today?</English>
+            <Polish>Czy pił pan dzisiaj coś?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Theft_1">
+            <English>Whose things are these?</English>
+            <Polish>Czyje to rzeczy?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Theft_2">
+            <English>Do you have proof that you bought them?</English>
+            <Polish>Czy ma pan dowód zakupu?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_Theft_3">
+            <English>Someone saw you take them.</English>
+            <Polish>Ktoś widział, jak je pan zabiera.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_WantedVehicle_1">
+            <English>Is this your car?</English>
+            <Polish>Czy to pana samochód?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Question_WantedVehicle_2">
+            <English>Why are you so nervous?</English>
+            <Polish>Dlaczego jest pan taki nerwowy?</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_EnableTrust">
+            <English>Public trust</English>
+            <Polish>Zaufanie mieszkańców</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_EnableTrust_Tooltip">
+            <English>The behaviour of the police changes how people cooperate. Kind officers get more help, wrong arrests and empty searches make people refuse.</English>
+            <Polish>Zachowanie policji wpływa na współpracę mieszkańców. Uprzejmi policjanci dostają więcej pomocy, a błędne aresztowania i bezpodstawne przeszukania zniechęcają ludzi.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_EscapeChance">
+            <English>Escape chance in a conversation</English>
+            <Polish>Szansa ucieczki w rozmowie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_EscapeChance_Tooltip">
+            <English>Multiplier for the chance that a guilty person runs away or attacks. 0 disables it.</English>
+            <Polish>Mnożnik szansy, że winna osoba ucieknie albo zaatakuje. 0 wyłącza tę możliwość.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_ShowOverheadText">
+            <English>Show speech above people</English>
+            <Polish>Pokazuj wypowiedzi nad osobami</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Setting_ShowOverheadText_Tooltip">
+            <English>Show what nearby people say above their heads.</English>
+            <Polish>Pokazuj nad głowami, co mówią osoby w pobliżu.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Speaker_Person">
+            <English>Person</English>
+            <Polish>Osoba</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Speaker_Unknown">
+            <English>Unknown person</English>
+            <Polish>Nieznana osoba</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Speaker_You">
+            <English>You</English>
+            <Polish>Ty</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Status_Cooperative">
+            <English>Cooperative</English>
+            <Polish>Współpracuje</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Status_Identified">
+            <English>Identity known</English>
+            <Polish>Tożsamość znana</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Status_Talking">
+            <English>Conversation</English>
+            <Polish>Rozmowa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Status_Uncooperative">
+            <English>Uncooperative</English>
+            <Polish>Nie współpracuje</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_Identity">
+            <English>ID shown. Name: %1, number: %2</English>
+            <Polish>Okazano dokument. Dane: %1, numer: %2</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_NoNumber">
+            <English>none</English>
+            <Polish>brak</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_SearchEmpty">
+            <English>Nothing was found.</English>
+            <Polish>Niczego nie znaleziono.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_SearchFound">
+            <English>Found: %1</English>
+            <Polish>Znaleziono: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_TicketNotSaved">
+            <English>The person has no record, so the ticket was not saved.</English>
+            <Polish>Osoba nie ma kartoteki, więc mandat nie został zapisany.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_TicketSaved">
+            <English>Saved in the record: %1</English>
+            <Polish>Zapisano w kartotece: %1</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_System_WeaponFear">
+            <English>The person is staring at your weapon.</English>
+            <Polish>Osoba wpatruje się w twoją broń.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Ticket_Disorder">
+            <English>Ticket: disturbing the peace</English>
+            <Polish>Mandat: zakłócanie porządku</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Ticket_Documents">
+            <English>Ticket: missing documents</English>
+            <Polish>Mandat: brak dokumentów</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Ticket_Parking">
+            <English>Ticket: illegal parking</English>
+            <Polish>Mandat: nieprawidłowe parkowanie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Ticket_Speeding">
+            <English>Ticket: speeding</English>
+            <Polish>Mandat: przekroczenie prędkości</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Dialogue_Trust">
+            <English>Public trust</English>
+            <Polish>Zaufanie mieszkańców</Polish>
+        </Key>
+    </Package>
+</Project>

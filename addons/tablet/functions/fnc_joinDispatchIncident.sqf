@@ -23,5 +23,5 @@ private _canRespondAsEMS = [player] call EFUNC(common,isEMS)
         || {_personId in (_incident getOrDefault ["assignedEMSUnits", []])}
     };
 private _action = ["join", "joinEMS"] select _canRespondAsEMS;
-[QGVAR(dispatchRequestServer), [clientOwner, player, _action, GVAR(selectedDispatchIncident)]] call CBA_fnc_serverEvent;
+[QGVAR(dispatchRequestServer), [player, _action, GVAR(selectedDispatchIncident)]] call EFUNC(common,sendServerRequest);
 [LLSTRING(Dispatch_JoinSent), "info"] call FUNC(setStatus);

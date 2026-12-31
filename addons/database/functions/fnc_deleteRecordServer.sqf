@@ -30,47 +30,32 @@ if (_tableName isEqualTo "vehicles") exitWith {
 private _table = [_tableName] call FUNC(getTableServer);
 if (isNil "_table") exitWith { false };
 
+if (_recordId isEqualType 0) then { _recordId = str _recordId };
 private _records = _table get "records";
-private _idStr = if (_recordId isEqualType 0) then { str _recordId } else { _recordId };
+if !(_recordId in _records) exitWith { false };
+private _record = _records get _recordId;
 
-if (_idStr in _records) then {
-    if (_tableName isEqualTo "persons") then {
-        private _vehiclesTable = ["vehicles"] call FUNC(getTableServer);
-        if (!isNil "_vehiclesTable") then {
-            {
-                if ((_y getOrDefault ["ownerId", ""]) isEqualTo _idStr) then {
-                    _y set ["ownerId", ""];
-                    _y set ["ownerName", ""];
-                    [QGVAR(recordChanged), ["vehicles", _x, "save"]] call CBA_fnc_globalEvent;
-                };
-            } forEach (_vehiclesTable get "records");
+if (_tableName isEqualTo "persons") then {
+    private _vehiclesTable = ["vehicles"] call FUNC(getTableServer);
+    if (isNil "_vehiclesTable") exitWith {};
+    private _vehicleRecords = _vehiclesTable get "records";
+    {
+        private _vehicleId = ["vehicles", "plate", _x] call FUNC(findRecordIdServer);
+        private _vehicle = _vehicleRecords getOrDefault [_vehicleId, createHashMap];
+        if ((_vehicle getOrDefault ["ownerId", ""]) isEqualTo _recordId) then {
+            private _previous = +_vehicle;
+            _vehicle set ["ownerId", ""];
+            _vehicle set ["ownerName", ""];
+            [_vehiclesTable, _vehicleId, _previous, _vehicle] call FUNC(updateIndexServer);
+            ["vehicles", _vehicleId, "save"] call FUNC(notifyChangeServer);
         };
-    };
-    _records deleteAt _idStr;
-    if (GVAR(debug)) then {
-        [format ["deleteRecordServer: Record '%1' deleted from '%2'", _idStr, _tableName]] call FUNC(log);
-    };
-    true
-} else {
-    if (_recordId in _records) then {
-        if (_tableName isEqualTo "persons") then {
-            private _vehiclesTable = ["vehicles"] call FUNC(getTableServer);
-            if (!isNil "_vehiclesTable") then {
-                {
-                    if ((_y getOrDefault ["ownerId", ""]) isEqualTo _recordId) then {
-                        _y set ["ownerId", ""];
-                        _y set ["ownerName", ""];
-                        [QGVAR(recordChanged), ["vehicles", _x, "save"]] call CBA_fnc_globalEvent;
-                    };
-                } forEach (_vehiclesTable get "records");
-            };
-        };
-        _records deleteAt _recordId;
-        if (GVAR(debug)) then {
-            [format ["deleteRecordServer: Record '%1' deleted from '%2'", _recordId, _tableName]] call FUNC(log);
-        };
-        true
-    } else {
-        false
-    };
+    } forEach (_record getOrDefault ["vehicles", []]);
 };
+
+_records deleteAt _recordId;
+[_table, _recordId, _record, createHashMap] call FUNC(updateIndexServer);
+
+if (GVAR(debug)) then {
+    [format ["deleteRecordServer: Record '%1' deleted from '%2'", _recordId, _tableName]] call FUNC(log);
+};
+true

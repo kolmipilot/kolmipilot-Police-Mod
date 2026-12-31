@@ -83,6 +83,12 @@ private _weight = (_rawDef getOrDefault ["weight", 1]) max 0;
 private _title = _rawDef getOrDefault ["title", _id];
 private _description = _rawDef getOrDefault ["description", ""];
 
+private _onArrivalFn = _rawDef getOrDefault ["onArrivalFn", {}];
+if !(_onArrivalFn isEqualType {}) then { _onArrivalFn = {}; };
+
+private _tickFn = _rawDef getOrDefault ["tickFn", {}];
+if !(_tickFn isEqualType {}) then { _tickFn = {}; };
+
 private _missionDef = createHashMapFromArray [
     ["id", _id],
     ["categories", _categories],
@@ -92,6 +98,8 @@ private _missionDef = createHashMapFromArray [
     ["description", _description],
     ["spawnFn", _spawnFn],
     ["cleanupFn", _cleanupFn],
+    ["onArrivalFn", _onArrivalFn],
+    ["tickFn", _tickFn],
     ["autoDispatch", _autoDispatch],
     ["enabled", _enabled],
     ["enabledSetting", _enabledSetting]

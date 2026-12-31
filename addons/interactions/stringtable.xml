@@ -96,10 +96,6 @@
             <English>Stop the nearest person or vehicle in front. Default: Ctrl+Shift+S.</English>
             <Polish>Zatrzymaj najbliższą osobę lub pojazd przed sobą. Domyślnie: Ctrl+Shift+S.</Polish>
         </Key>
-        <Key ID="STR_KOLMIP_Interactions_Msg_DriverRegistrationFailed">
-            <English>Could not register the vehicle's driver.</English>
-            <Polish>Nie udało się zarejestrować kierowcy pojazdu.</Polish>
-        </Key>
         <Key ID="STR_KOLMIP_Interactions_Msg_NoPersonRecord">
             <English>No person record is available for this unit.</English>
             <Polish>Brak wpisu tej osoby w bazie.</Polish>
@@ -168,10 +164,6 @@
             <English>Radio: check vehicle</English>
             <Polish>Radio: sprawdź pojazd</Polish>
         </Key>
-        <Key ID="STR_KOLMIP_Interactions_Radio_LookupFailed">
-            <English>Vehicle lookup failed.</English>
-            <Polish>Nie udało się sprawdzić pojazdu.</Polish>
-        </Key>
         <Key ID="STR_KOLMIP_Interactions_Radio_No">
             <English>No</English>
             <Polish>Nie</Polish>
@@ -210,9 +202,11 @@
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Setting_HideWeaponOnDismount">
             <English>Hide Weapon on Dismount</English>
+            <Polish>Chowaj broń po wyjściu z pojazdu</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Setting_HideWeaponOnDismount_Tooltip">
             <English>When enabled, the weapon will be hidden when dismounting a vehicle.</English>
+            <Polish>Po włączeniu broń zostaje schowana przy wysiadaniu z pojazdu.</Polish>
         </Key>
         <Key ID="STR_KOLMIP_Interactions_Setting_MaxStopDistanceInVehicle">
             <English>Maximum takedown distance from a patrol vehicle</English>
@@ -237,10 +231,6 @@
         <Key ID="STR_KOLMIP_Interactions_Setting_RadioCheck_Tooltip">
             <English>Show radio checks for civilian documents and vehicles to police players.</English>
             <Polish>Wyświetla graczom-policjantom sprawdzanie dokumentów cywilów AI i pojazdów przez radio.</Polish>
-        </Key>
-        <Key ID="STR_KOLMIP_Interactions_Vehicle_Status">
-            <English>Status</English>
-            <Polish>Status</Polish>
         </Key>
     </Package>
 </Project>

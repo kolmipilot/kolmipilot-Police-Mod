@@ -55,7 +55,7 @@ if (count _spawner > 0 && {!(_spawner getOrDefault ["isActive", false])} && {_en
                     deleteVehicle _unit;
                 };
             };
-            if (!isNull _veh) then {
+            if (!isNull _veh && {!(_veh getVariable [QEGVAR(towing,isTowed), false])}) then {
                 deleteVehicle _veh;
             };
         };

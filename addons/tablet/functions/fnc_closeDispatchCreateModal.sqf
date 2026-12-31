@@ -17,3 +17,5 @@ private _display = uiNamespace getVariable [QGVAR(display), displayNull];
 if (isNull _display) exitWith {};
 (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_BG) ctrlShow false;
 (_display displayCtrl IDC_TABLET_MODAL_DISPATCH_GROUP) ctrlShow false;
+(_display displayCtrl IDC_TABLET_DISPATCH_GROUP) ctrlShow (GVAR(currentTab) == 3);
+ctrlSetFocus (_display displayCtrl IDC_TABLET_DISPATCH_REFRESH);
