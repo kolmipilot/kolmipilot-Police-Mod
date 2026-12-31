@@ -45,6 +45,6 @@ if (_entities isEqualTo []) exitWith {
     !isNil QEGVAR(database,tables) && {CBA_missionTime > 0}
 }, {
     [{
-        _this call FUNC(captureTemplateServer);
+      call FUNC(captureTemplateServer);
     }, _this, 1] call CBA_fnc_waitAndExecute;
 }, [_logic, _entities]] call CBA_fnc_waitUntilAndExecute;
