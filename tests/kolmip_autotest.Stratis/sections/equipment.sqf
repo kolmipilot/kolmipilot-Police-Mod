@@ -30,6 +30,8 @@ uiSleep 0.5;
 ["clicked weapon is taken out", [{ handgunWeapon player isEqualTo "hgun_Pistol_heavy_02_F" && {isNull findDisplay 78500} }, 5] call T_wait, handgunWeapon player] call T_check;
 closeDialog 0;
 uiSleep 0.5;
+["police bat has the baton icon", "icon_baton" in (["Police_Bat"] call kolmip_equipment_fnc_getRadialIcon)] call T_check;
+["combat weapon has no baton icon", !("icon_baton" in (["arifle_MX_F"] call kolmip_equipment_fnc_getRadialIcon))] call T_check;
 
 [{ [player, "id", name player, "TEST", true] call kolmip_interactions_fnc_displayPlayerDocument }] call T_do;
 ["dokument_gracza"] call T_shot;

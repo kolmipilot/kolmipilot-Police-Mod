@@ -3,6 +3,7 @@
 #define IDC_RADIAL_HIGHLIGHT 78501
 #define IDC_RADIAL_PICTURE 78502
 #define IDC_RADIAL_TEXT 78503
+#define IDC_RADIAL_GLOW 78504
 
 // One segment for each carried weapon. The highlight is drawn for 1 to 8 segments.
 #define RADIAL_MAX_SEGMENTS 8

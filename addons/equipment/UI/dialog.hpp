@@ -67,6 +67,14 @@ class GVAR(radialMenu) {
     };
 
     class controls {
+        // Light behind the picture, because many weapons are black
+        class Glow: GVAR(RadialPicture) {
+            idc = IDC_RADIAL_GLOW;
+            x = QUOTE(safeZoneX + safeZoneW / 2 - 0.20 * RADIAL_SIZE_W);
+            y = QUOTE(safeZoneY + safeZoneH / 2 - 0.19 * RADIAL_SIZE_H);
+            w = QUOTE(0.40 * RADIAL_SIZE_W);
+            h = QUOTE(0.22 * RADIAL_SIZE_H);
+        };
         class WeaponPicture: GVAR(RadialPicture) {
             idc = IDC_RADIAL_PICTURE;
             // Picture that keeps its proportions

@@ -34,16 +34,19 @@ _display setVariable [QGVAR(selectedSegment), _segment];
 
 private _highlight = _display displayCtrl IDC_RADIAL_HIGHLIGHT;
 private _picture = _display displayCtrl IDC_RADIAL_PICTURE;
+private _glow = _display displayCtrl IDC_RADIAL_GLOW;
 private _title = LLSTRING(Radial_Title);
 private _hint = [LLSTRING(Radial_Point), LLSTRING(Radial_Empty)] select (_weapons isEqualTo []);
 private _textY = -0.035;
 if (_segment == -1) then {
     _highlight ctrlSetText "";
     _picture ctrlSetText "";
+    _glow ctrlSetText "";
 } else {
     private _weaponClass = _weapons select _segment;
     _highlight ctrlSetText format [QPATHTOF(data\highlight_%1_ca.paa), _segmentCount];
     _highlight ctrlSetAngle [_segment * 360 / _segmentCount, 0.5, 0.5];
+    _glow ctrlSetText QPATHTOF(data\glow_ca.paa);
     _picture ctrlSetText getText (configFile >> "CfgWeapons" >> _weaponClass >> "picture");
     _title = [_weaponClass] call FUNC(getRadialName);
     _hint = [LLSTRING(Radial_ClickToEquip), LLSTRING(Radial_InHand)] select (_weaponClass isEqualTo currentWeapon player);

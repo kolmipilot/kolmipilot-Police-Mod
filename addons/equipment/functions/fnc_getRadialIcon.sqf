@@ -23,7 +23,7 @@ private _icon = "";
     if (_words findIf { _x in _name } != -1) exitWith { _icon = _wordIcon };
 } forEach [
     [["taser", "x26", "stungun"], "taser"],
-    [["baton", "tonfa", "nightstick"], "baton"],
+    [["baton", "tonfa", "nightstick", "police_bat", "police bat"], "baton"],
     [["knife", "bayonet", "machete"], "knife"],
     [["revolver", "zubr", "pistol_heavy_02"], "revolver"]
 ];
