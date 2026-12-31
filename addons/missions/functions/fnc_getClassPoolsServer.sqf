@@ -20,6 +20,10 @@ if (isNil QGVAR(classPools)) then {
     GVAR(classPools) = createHashMapFromArray [
         ["civilians", [
             "C_man_1",
+            "C_man_p_beggar_F",
+            "C_Man_casual_9_F",
+            "C_Man_casual_5_v2_F",
+            "C_man_p_fugitive_F",
             "C_man_polo_1_F",
             "C_man_polo_2_F",
             "C_man_polo_3_F",
@@ -33,7 +37,7 @@ if (isNil QGVAR(classPools)) then {
             "C_Hatchback_01_sport_F",
             "C_SUV_01_F",
             "C_Offroad_01_F",
-            "C_Van_01_transport_F"
+            "C_Van_02_transport_F"
         ]],
         ["armedUnits", [
             "O_G_Soldier_F",

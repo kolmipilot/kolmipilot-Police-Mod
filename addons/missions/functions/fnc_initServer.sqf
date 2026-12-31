@@ -35,7 +35,8 @@ if (isNil QGVAR(missionCounter)) then {
     GVAR(missionCounter) = 0;
 };
 
-call FUNC(getClassPoolsServer);
+[] call FUNC(getClassPoolsServer);
+call FUNC(registerWantedVehicleServer);
 
 if (isNil QGVAR(spawnAttemptEH)) then {
     GVAR(spawnAttemptEH) = [QGVAR(spawnAttempt), {

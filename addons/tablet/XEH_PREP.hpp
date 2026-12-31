@@ -57,6 +57,7 @@ PREP(updateDispatchMarkers);
 PREP(refreshDispatchView);
 PREP(selectDispatchIncident);
 PREP(createDispatchIncident);
+PREP(createSystemDispatchIncidentServer);
 PREP(assignDispatchUnits);
 PREP(joinDispatchIncident);
 PREP(completeDispatchIncident);

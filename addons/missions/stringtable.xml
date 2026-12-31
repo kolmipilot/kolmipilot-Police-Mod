@@ -129,5 +129,41 @@
             <English>Minimum interval in seconds between dynamic mission spawn attempts</English>
             <Polish>Minimalny odstęp w sekundach pomiędzy próbami wygenerowania dynamicznej misji</Polish>
         </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Description">
+            <English>A vehicle and its driver are wanted. Check the registration and identify the driver.</English>
+            <Polish>Pojazd i jego kierowca są poszukiwani. Sprawdź rejestrację i ustal tożsamość kierowcy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Court">
+            <English>Failure to appear in court</English>
+            <Polish>Niestawienie się w sądzie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Disorder">
+            <English>Disturbing the peace</English>
+            <Polish>Zakłócanie porządku publicznego</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Fines">
+            <English>Unpaid traffic fines</English>
+            <Polish>Nieopłacone mandaty drogowe</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Linked">
+            <English>Vehicle linked to a wanted person</English>
+            <Polish>Pojazd powiązany z osobą poszukiwaną</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Probation">
+            <English>Violation of probation conditions</English>
+            <Polish>Naruszenie warunków dozoru</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Theft">
+            <English>Petty theft</English>
+            <Polish>Drobna kradzież</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Reason_Trespass">
+            <English>Trespassing</English>
+            <Polish>Wdarcie się na cudzy teren</Polish>
+        </Key>
+        <Key ID="STR_KOLMIP_Missions_WantedVehicle_Title">
+            <English>Wanted vehicle</English>
+            <Polish>Poszukiwany pojazd</Polish>
+        </Key>
     </Package>
 </Project>

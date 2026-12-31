@@ -41,7 +41,7 @@ private _incidents = [];
     private _assignedEMS = _incident getOrDefault ["assignedEMSUnits", []];
     private _respondingEMS = _incident getOrDefault ["respondingEMSUnits", []];
     private _visibleToPolice = _isPolice && {
-        _source in ["dispatcher", "zeus"]
+        _source in ["dispatcher", "zeus", "system"]
         || GVAR(sharePoliceIncidents)
         || {_personId in _assigned}
         || {_personId in _responders}

@@ -64,6 +64,11 @@ private _record = createHashMapFromArray [
 
 private _result = [_record] call FUNC(saveVehicleRecordServer);
 if (_result select 0) then {
+    // The supplied object is available even when objectFromNetId cannot resolve it.
+    private _saved = ["vehicles", _result select 1] call FUNC(getRecordServer);
+    _vehicle setVariable [QGVAR(vehicleId), _result select 1, true];
+    _vehicle setVariable [QGVAR(plate), _saved getOrDefault ["plate", toUpper _plate], true];
+    _vehicle setVariable [QGVAR(isWanted), _isWanted, true];
     [QGVAR(recordChanged), ["vehicles", _result select 1, "save"]] call CBA_fnc_globalEvent;
 };
 _result

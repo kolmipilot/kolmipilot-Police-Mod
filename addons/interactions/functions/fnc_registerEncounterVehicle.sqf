@@ -19,6 +19,14 @@ params [
 ];
 if (isNull _vehicle || {!alive _vehicle}) exitWith {};
 if (EGVAR(database,requirePoliceAuth) && {!([player] call EFUNC(common,isPolice))}) exitWith {};
+
+// Encounter registration must never replace an existing vehicle record.
+private _existingId = _vehicle getVariable [QEGVAR(database,vehicleId), ""];
+if (_existingId isNotEqualTo "") exitWith {
+    if (_showResult) then {
+        [QGVAR(showEncounterVehicleRecord), [_existingId]] call CBA_fnc_localEvent;
+    };
+};
 if (!EGVAR(database,enableEncounterRegistration)) exitWith {
     if (_showResult) then {
         [format ["<t color='#ffcc66'>%1</t>", LLSTRING(Msg_VehicleNotRegistered)], 3.3, player, 12] call ace_common_fnc_displayTextStructured;
@@ -27,6 +35,7 @@ if (!EGVAR(database,enableEncounterRegistration)) exitWith {
 
 private _saveVehicle = {
     params ["_vehicle", "_ownerId", "_showResult"];
+    if (isNull _vehicle || {(_vehicle getVariable [QEGVAR(database,vehicleId), ""]) isNotEqualTo ""}) exitWith {};
     private _record = createHashMapFromArray [
         ["vehicleId", _vehicle getVariable [QEGVAR(database,vehicleId), ""]],
         ["netId", netId _vehicle],

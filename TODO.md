@@ -289,7 +289,8 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 - [x] Define a shared data structure for default missions: `id`, `categories`, `requiresRoad`, `weight`, `title` (stringtable), `description` (stringtable), `spawnFn`, `cleanupFn`, `autoDispatch` (whether to emit a Dispatch report immediately).
 - [x] Provide default class pools (vanilla Arma 3 fallback) with the option to override or extend for modded setups (e.g., custom civilian/vehicle classes via module/CBA or optional template reuse from `civilianspawner`).
 - [ ] Implement the initial set of simple interventions:
-  - [ ] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+  - [x] **Wanted vehicle (`wanted_vehicle`)** — categories: any / `road` (`requiresRoad = true`); 1 vehicle + 1 driver; automatically register the vehicle in `vehicles` as `isWanted = true` with a wanted reason (and register the driver in `persons` so tablet and ACE plate checks work); road patrol route.
+    - [ ] Verify road driving and both database entries in-game.
     - Loadouts / Unit classes: `C_man_1, C_man_p_beggar_F, C_Man_casual_9_F, C_Man_casual_5_v2_F, C_man_polo_4_F, C_man_p_fugitive_F` default loadout, based on charges register dangerous level from 2-6, maybay add some other wanted reasons than those type below, like rape, murder, shooting, assault battery, then register them i think 6-8 mayabye 10 for some.
     - Vehicle classes: `"C_Hatchback_01_F", "C_Hatchback_01_sport_F", "C_Offroad_01_F", "C_SUV_01_F", "C_Van_02_transport_F"`
     - Prompt / what it should look like: `just one random car, with one driver, registered as wanted to database, both wanted river and car, lets say Failure to appear in court, unpaid traffic tickets, skipping jury duty, minor probation violations, unpaid child support, contempt of court, petty theft, disturbing the peace, public intoxication, trespassing. if possile use stringtables so english and polish translations. car should stay still on road shoulder or drive cycle.`
@@ -336,7 +337,7 @@ Add a tablet **Dispatch** tab for dispatcher-created reports and police incident
 
 ### 6. Auto Dispatch and Director Module (`moduleMissionDirector` / `moduleAutoDispatch`)
 
-- [ ] Add a dedicated server-only function in `addons/tablet` (e.g., `fnc_createSystemDispatchIncidentServer`) that saves an incident to the `incidents` table with `source = "system"` (plus link fields such as `missionId`, `missionType`) and triggers the existing `fnc_updateDispatchIncidentServer` sync flow.
+- [x] Add a dedicated server-only function in `addons/tablet` that saves an incident to the `incidents` table with `source = "system"`, `missionId` and `missionType`, and triggers the existing dispatch sync flow.
 - [ ] Extend the police visibility filter `_source in ["dispatcher", "zeus"]` to include `"system"` in:
   - `addons/tablet/functions/fnc_handleDispatchRequestServer.sqf` (`join`),
   - `addons/tablet/functions/fnc_updateDispatchIncidentServer.sqf`,

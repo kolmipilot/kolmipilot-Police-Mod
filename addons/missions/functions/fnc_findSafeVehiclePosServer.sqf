@@ -37,7 +37,7 @@ private _result = [];
         if (_connected isNotEqualTo []) then {
             _dir = _x getDir (_connected select 0);
         };
-        _result = [[_roadPos select 0, _roadPos select 1, 0], _dir, _x];
+        _result = [_roadPos, _dir, _x];
         break;
     };
 } forEach _roads;

@@ -27,7 +27,7 @@ private _spawnFn = _missionDef getOrDefault ["spawnFn", {}];
 if (_id isEqualTo "" || {!(_spawnFn isEqualType {})} || {_spawnFn isEqualTo {}}) exitWith { "" };
 
 private _spawnPointId = _spawnPoint getOrDefault ["id", ""];
-private _classPools = call FUNC(getClassPoolsServer);
+private _classPools = [] call FUNC(getClassPoolsServer);
 private _result = [_spawnPoint, _missionDef, _classPools] call _spawnFn;
 
 if (isNil "_result" || {!(_result isEqualType createHashMap)} || {(count _result) isEqualTo 0}) exitWith {
@@ -61,6 +61,10 @@ private _missionId = [_id, "default", _spawnPointId, _objects, _groups, _cleanup
 if (_missionId isEqualTo "") exitWith { "" };
 
 private _mission = GVAR(activeMissions) get _missionId;
+if (_missionData getOrDefault ["autoDispatch", true]) then {
+    private _incidentId = [_missionId, _mission] call EFUNC(tablet,createSystemDispatchIncidentServer);
+    _mission set ["incidentId", _incidentId];
+};
 [QGVAR(missionReady), [_missionId, _mission, _missionDef, _spawnPoint]] call CBA_fnc_localEvent;
 
 _missionId

@@ -37,7 +37,7 @@ if (_onlinePolice isEqualTo []) exitWith {
     };
 };
 
-private _freeSpawnPoints = call FUNC(getFreeSpawnPointsServer);
+private _freeSpawnPoints = [] call FUNC(getFreeSpawnPointsServer);
 if (_freeSpawnPoints isEqualTo []) exitWith {
     if (_debug) then {
         ["Scheduler tick skipped: no free spawn points available"] call FUNC(log);

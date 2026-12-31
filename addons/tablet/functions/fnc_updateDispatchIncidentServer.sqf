@@ -22,6 +22,10 @@ private _assignedEMS = _incident getOrDefault ["assignedEMSUnits", []];
 private _respondingEMS = _incident getOrDefault ["respondingEMSUnits", []];
 private _emsRequested = _incident getOrDefault ["emsRequested", false];
 private _creatorId = _incident getOrDefault ["createdBy", ""];
+private _recipients = allPlayers;
+if (!isMultiplayer && {hasInterface} && {!isNull player}) then {
+    _recipients pushBackUnique player;
+};
 {
     private _unit = _x;
     if (alive _unit) then {
@@ -30,7 +34,7 @@ private _creatorId = _incident getOrDefault ["createdBy", ""];
         private _isPolice = [_unit] call EFUNC(common,isPolice);
         private _isEMS = [_unit] call EFUNC(common,isEMS);
         private _visibleToPolice = _isPolice && {
-            _source in ["dispatcher", "zeus"]
+            _source in ["dispatcher", "zeus", "system"]
             || GVAR(sharePoliceIncidents)
             || {_personId in _assigned}
             || {_personId in _responders}
@@ -53,4 +57,4 @@ private _creatorId = _incident getOrDefault ["createdBy", ""];
             ] call CBA_fnc_targetEvent;
         };
     };
-} forEach allPlayers;
+} forEach _recipients;
