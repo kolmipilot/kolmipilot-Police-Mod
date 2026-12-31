@@ -1,3 +1,4 @@
+PREP(arrestPersonServer);
 PREP(canTalk);
 PREP(changeStressServer);
 PREP(changeTrustServer);

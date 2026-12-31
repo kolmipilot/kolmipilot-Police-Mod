@@ -24,7 +24,7 @@ private _isMember = {
 
 (([_unit] call EFUNC(common,isPolice)) && {
     (_incident getOrDefault ["source", ""]) in ["dispatcher", "zeus", "system"]
-    || {GVAR(sharePoliceIncidents)}
+    || GVAR(sharePoliceIncidents)
     || {"assignedUnits" call _isMember}
     || {"respondingUnits" call _isMember}
     || {_personId isNotEqualTo "" && {(_incident getOrDefault ["createdBy", ""]) isEqualTo _personId}}

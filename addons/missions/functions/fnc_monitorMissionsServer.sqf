@@ -59,7 +59,7 @@ private _arrivalDistance = ["arrivalDistance", 50] call FUNC(getSettingServer);
         };
 
         private _timeout = ["unclaimedTimeout", 1800] call FUNC(getSettingServer);
-        private _expired = !_claimed && {_timeout > 0} && {_now - (_mission get "createdAt") > _timeout};
+        private _expired = !_claimed && _timeout > 0 && {_now - (_mission get "createdAt") > _timeout};
         // Suspects sent to prison are deleted, which ends the mission too.
         private _peopleGone = _mission get "hasPeople" && {_people isEqualTo []};
         if (_status isEqualTo "Completed" || _expired || _peopleGone) then {

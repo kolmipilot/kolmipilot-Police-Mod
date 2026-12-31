@@ -12,7 +12,6 @@ PREP(checkRadioVehicle);
 PREP(decideArrestServer);
 PREP(decideStopServer);
 PREP(displayPlayerDocument);
-PREP(empty);
 PREP(findStopTarget);
 PREP(getCivilianProfileServer);
 PREP(getEncounterPerson);

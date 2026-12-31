@@ -32,7 +32,7 @@ if (!isServer || _requestId isEqualTo "") exitWith {};
 private _result = [false, createHashMap];
 if (
     [_senderOwner, _clientUnit] call FUNC(isAuthorizedServer)
-    && {_title isNotEqualTo ""}
+    && _title isNotEqualTo ""
     && {count _title <= 200}
     && {count _notes <= 1000}
 ) then {

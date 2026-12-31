@@ -21,7 +21,7 @@ params ["_table", "_recordId", "_oldRecord", "_newRecord"];
     // _x = field name, _y = map of value to record ID
     private _oldValue = _oldRecord getOrDefault [_x, ""];
     private _newValue = _newRecord getOrDefault [_x, ""];
-    if (_oldValue isNotEqualTo "" && {_oldValue isNotEqualTo _newValue} && {(_y getOrDefault [_oldValue, ""]) isEqualTo _recordId}) then {
+    if (_oldValue isNotEqualTo "" && _oldValue isNotEqualTo _newValue && {(_y getOrDefault [_oldValue, ""]) isEqualTo _recordId}) then {
         _y deleteAt _oldValue;
     };
     if (_newValue isNotEqualTo "") then {

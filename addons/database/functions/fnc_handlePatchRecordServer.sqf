@@ -57,7 +57,7 @@ private _valid = [_senderOwner, _clientUnit] call FUNC(isAuthorizedServer) && {c
 } forEach _changes;
 
 // Imprisoned records are closed for editing.
-if (_valid && {_tableName isEqualTo "persons"}) then {
+if (_valid && _tableName isEqualTo "persons") then {
     _valid = !(([_tableName, _recordId] call FUNC(getRecordServer)) getOrDefault ["isImprisoned", false]);
 };
 

@@ -30,7 +30,7 @@ if (isNull _display) exitWith {};
     params ["_record", "_args", "_found"];
     _args params ["_expectedId"];
     private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-    if (isNull _display || {GVAR(currentTab) != 2}) exitWith {};
+    if (isNull _display || GVAR(currentTab) != 2) exitWith {};
     if (!_found || {count _record == 0}) exitWith {
         [format [LLSTRING(Status_NotFound), _expectedId], "error"] call FUNC(setStatus);
         GVAR(currentVehicleId) = "";

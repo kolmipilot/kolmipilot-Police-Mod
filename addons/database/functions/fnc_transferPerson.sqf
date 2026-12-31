@@ -17,7 +17,7 @@ params [
     ["_newUnit", objNull, [objNull]],
     ["_oldUnit", objNull, [objNull]]
 ];
-if (!isServer || {isNull _newUnit} || {_newUnit isEqualTo _oldUnit}) exitWith {};
+if (!isServer || {isNull _newUnit} || _newUnit isEqualTo _oldUnit) exitWith {};
 
 private _personId = _oldUnit getVariable [QGVAR(personId), _newUnit getVariable [QGVAR(personId), ""]];
 {

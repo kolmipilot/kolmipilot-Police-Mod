@@ -64,7 +64,7 @@ private _roster = [];
     _x params ["_units", "_role"];
     {
         private _personId = _x getVariable [QEGVAR(database,personId), ""];
-        if (alive _x && {isPlayer _x} && {_personId isNotEqualTo ""}) then {
+        if (alive _x && {isPlayer _x} && _personId isNotEqualTo "") then {
             _roster pushBack createHashMapFromArray [
                 ["id", _personId],
                 ["name", name _x],

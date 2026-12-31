@@ -17,7 +17,7 @@ params ["", "_mission"];
 if (_mission get "arrived") exitWith {};
 {
     private _magazine = _x getVariable [QGVAR(magazine), ""];
-    if (alive _x && {_magazine isNotEqualTo ""} && {!(_magazine in magazines _x)}) then {
+    if (alive _x && _magazine isNotEqualTo "" && {!(_magazine in magazines _x)}) then {
         _x addMagazineGlobal _magazine;
     };
 } forEach (_mission get "objects");

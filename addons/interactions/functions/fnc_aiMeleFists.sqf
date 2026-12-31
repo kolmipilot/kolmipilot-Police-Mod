@@ -76,7 +76,7 @@ if (
 private _deathPos = "Land_HelipadEmpty_F" createVehicle [0,0,0];
 _deathPos attachTo [_unit, [0, 0, 0], "head"];
 sleep 4;
-waitUntil {(isTouchingGround _unit)};
+waitUntil {sleep 0.1; isTouchingGround _unit};
 private _rndBlood = selectRandom ["BloodPool_01_Medium_New_F","BloodSplatter_01_Medium_New_F","BloodSplatter_01_Small_New_F","BloodSpray_01_New_F"];
 private _deathBlood = _rndBlood createVehicle getPosATL _unit;
 _deathBlood setPosATL [(getPosATL _deathPos select 0), (getPosATL _deathPos select 1),0];
@@ -341,13 +341,9 @@ private _loopPathfindDoMove = [{
 
 [{! alive (_this select 0)}, {
 
-    params["_unitWithSword", "_actFr", "_loopPathfind", "_loopPathfindDoMove"];
+    params ["", "_actFr", "_loopPathfind", "_loopPathfindDoMove"];
 
     [_actFr] call CBA_fnc_removePerFrameHandler;
     [_loopPathfind] call CBA_fnc_removePerFrameHandler;
     [_loopPathfindDoMove] call CBA_fnc_removePerFrameHandler;
-    [_unitWithSword, {
-        _this removeAllEventHandlers "HitPart";
-    }] remoteExec ["spawn", [0,-2] select isDedicated,true];
-
 }, [_unitWithSword, _actFr, _loopPathfind, _loopPathfindDoMove]] call CBA_fnc_waitUntilAndExecute;

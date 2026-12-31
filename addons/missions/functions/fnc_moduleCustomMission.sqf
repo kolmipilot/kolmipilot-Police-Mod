@@ -42,9 +42,9 @@ if (_entities isEqualTo []) exitWith {
 
 // Eden attributes and database registration must finish before the scene is saved.
 [{
-    !isNil QEGVAR(database,tables) && {CBA_missionTime > 0}
+    !isNil QEGVAR(database,tables) && CBA_missionTime > 0
 }, {
     [{
-      call FUNC(captureTemplateServer);
+        call FUNC(captureTemplateServer);
     }, _this, 1] call CBA_fnc_waitAndExecute;
 }, [_logic, _entities]] call CBA_fnc_waitUntilAndExecute;

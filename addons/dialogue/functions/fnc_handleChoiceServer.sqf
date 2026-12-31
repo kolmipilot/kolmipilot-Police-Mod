@@ -197,19 +197,7 @@ switch (_choice) do {
         };
     };
     case "arrest": {
-        // People notice when somebody is arrested without a reason.
-        if ((_profile get "category") isEqualTo "clean" && {!("suspicious" in _facts)}) then {
-            [TRUST_WRONG_ARREST] call FUNC(changeTrustServer);
-        };
-        private _cooperates = (_profile get "stress") < 30 && {(_profile get "compliance") >= 60};
-        private _action = if (_cooperates) then { "surrender" } else { [_person] call EFUNC(interactions,decideArrestServer) };
-        if (_action isEqualTo "surrender") then {
-            [_session, "compliant"] call FUNC(setStateServer);
-            ["surrender", _person, _officer] call EFUNC(interactions,performActionServer);
-            [_session, LSTRING(Msg_Surrendered)] call FUNC(endSessionServer);
-        } else {
-            [_session, _action, [LSTRING(Msg_RanAway), LSTRING(Msg_Attacks)] select (_action isEqualTo "attack")] call FUNC(escalateServer);
-        };
+        [_session] call FUNC(arrestPersonServer);
     };
     case "release": {
         if ("explain" in _asked && {!("released" in _facts)} && {!("suspicious" in _facts)} && {!("wanted" in _facts)}) then {

@@ -1,5 +1,4 @@
 PREP(addRequestHandler);
-PREP(empty);
 PREP(findNearestPatrol);
 PREP(getOwner);
 PREP(isEMS);

@@ -20,7 +20,7 @@ if (
     !(_killed isKindOf "CAManBase")
     || {isPlayer _killed}
     || {!isPlayer _instigator}
-    || {_killed isEqualTo _instigator}
+    || _killed isEqualTo _instigator
     || {!([_instigator] call EFUNC(common,isPolice))}
     || {getNumber (configOf _killed >> "side") != 3}
     || {weapons _killed isNotEqualTo []}

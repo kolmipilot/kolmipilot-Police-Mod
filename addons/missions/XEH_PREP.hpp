@@ -27,7 +27,6 @@ PREP(resolveMissionServer);
 PREP(runSpawnCodeServer);
 PREP(schedulerTickServer);
 PREP(selectMissionDefServer);
-PREP(selectSpawnPointServer);
 PREP(setLoopRouteServer);
 PREP(setVehicleCargoServer);
 PREP(spawnCustomMissionServer);

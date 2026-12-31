@@ -25,7 +25,7 @@ private _crossed = [];
 {
     _x params ["_x1", "_y1", "_z1"];
     (_lastPositions select _forEachIndex) params ["_x0", "_y0"];
-    if (_y0 * _y1 <= 0 && {_y0 != _y1} && {abs _z1 < HIT_HEIGHT}) then {
+    if (_y0 * _y1 <= 0 && _y0 != _y1 && {abs _z1 < HIT_HEIGHT}) then {
         // Fast vehicles move more than a metre between two checks.
         private _crossing = _x0 + (_x1 - _x0) * (_y0 / (_y0 - _y1));
         if (abs _crossing < STRIP_REACH) then {

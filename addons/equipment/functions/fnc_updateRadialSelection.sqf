@@ -24,7 +24,7 @@ private _distance = sqrt (_x * _x + _y * _y);
 private _weapons = uiNamespace getVariable [QGVAR(displayWeapons), []];
 
 private _segment = -1;
-if (_distance > RADIAL_INNER_RADIUS && {_distance < RADIAL_OUTER_RADIUS}) then {
+if (_distance > RADIAL_INNER_RADIUS && _distance < RADIAL_OUTER_RADIUS) then {
     private _step = 360 / _segmentCount;
     _segment = floor (((_x atan2 -_y) + 360 + _step / 2) mod 360 / _step);
     if (_segment >= count _weapons) then { _segment = -1 };

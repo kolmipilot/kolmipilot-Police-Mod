@@ -14,7 +14,7 @@
  */
 
 private _display = uiNamespace getVariable [QGVAR(display), displayNull];
-if (isNull _display || {GVAR(currentTab) != 3}) exitWith {};
+if (isNull _display || GVAR(currentTab) != 3) exitWith {};
 
 private _list = _display displayCtrl IDC_TABLET_LIST_PERSONS;
 private _selectedId = GVAR(selectedDispatchIncident);

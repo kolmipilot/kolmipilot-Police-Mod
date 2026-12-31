@@ -37,7 +37,7 @@ private _attributes = [
     _x params ["_attribute", "_setting", "_isBool"];
     private _value = _logic getVariable [_attribute, -1];
     if (_value isEqualType "") then { _value = parseNumber _value };
-    if (_activated && {_value isEqualType 0} && {_value >= 0}) then {
+    if (_activated && _value isEqualType 0 && {_value >= 0}) then {
         GVAR(directorSettings) set [_setting, if (_isBool) then { _value > 0 } else { _value }];
     } else {
         GVAR(directorSettings) deleteAt _setting;

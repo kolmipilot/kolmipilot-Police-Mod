@@ -17,7 +17,7 @@ params [
     ["_newUnit", objNull, [objNull]],
     ["_oldUnit", objNull, [objNull]]
 ];
-if (!isServer || {isNull _newUnit} || {_newUnit isEqualTo _oldUnit}) exitWith {};
+if (!isServer || {isNull _newUnit} || _newUnit isEqualTo _oldUnit) exitWith {};
 
 if ([_oldUnit] call FUNC(isPolice)) then {
     [_oldUnit, false] call FUNC(setPolice);

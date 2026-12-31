@@ -96,7 +96,7 @@ if (_isAimed) then {
 private _greeting = if (_isNew) then {
     private _mood = switch (true) do {
         case (((_session get "profile") get "stress") >= 50): { "greeting_nervous" };
-        case (((_session get "profile") get "compliance") < 35 || {GVAR(enableTrust) && {GVAR(trust) < 25}}): { "greeting_rude" };
+        case (((_session get "profile") get "compliance") < 35 || {GVAR(enableTrust) && GVAR(trust) < 25}): { "greeting_rude" };
         default { "greeting_calm" };
     };
     [[SPEAKER_OFFICER, LSTRING(Officer_Greeting)], [SPEAKER_PERSON, [_mood] call FUNC(selectLineServer)]]

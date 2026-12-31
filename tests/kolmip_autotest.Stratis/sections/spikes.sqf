@@ -12,6 +12,9 @@ uiSleep 1;
 ["strip lies on the ground", abs ((getPosATL _strip) select 2) < 0.3 && {vectorUp _strip select 2 > 0.95}, str getPosATL _strip] call T_check;
 [_strip, [1.6, 1.6, 1.1]] call T_view;
 ["kolczatka_model"] call T_shot;
+["handle faces the officer", (_strip modelToWorld [-2.4, 0, 0]) distance2D player < ((_strip modelToWorld [2.4, 0, 0]) distance2D player)] call T_check;
+[_strip, [-3.4, 0.9, 1]] call T_view;
+["kolczatka_uchwyt"] call T_shot;
 [_strip, [0.5, 0.6, 0.35]] call T_view;
 ["kolczatka_zblizenie"] call T_shot;
 
@@ -94,6 +97,7 @@ for "_i" from 1 to 1500 do {
 _counts = _counts vectorMultiply (100 / 6000);
 ["about 10% of the tyres resist", abs ((_counts select 0) - 90) < 2 && {(_counts select 1) > 3} && {(_counts select 2) > 3}, format ["punctured %1%4, partly damaged %2%4, intact %3%4", (_counts select 0) toFixed 1, (_counts select 1) toFixed 1, (_counts select 2) toFixed 1, "%"]] call T_check;
 
+["cars do not move the strip", (getPosATL _strip) distance _stripPosition < 0.3, str ((getPosATL _strip) distance _stripPosition)] call T_check;
 call T_viewEnd;
 ["kolmip_spikes_tyreResistChance", 0] call T_setGlobal;
 _car = [_strip, 0, 12, true] call _drive;

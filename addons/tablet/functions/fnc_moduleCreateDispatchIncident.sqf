@@ -34,6 +34,7 @@ if (isNull _logic) exitWith {};
 private _triggers = synchronizedObjects _logic select {_x isKindOf "EmptyDetector"};
 if (_triggers isNotEqualTo []) then {
     waitUntil {
+        sleep 0.5;
         isNull _logic
         || {_triggers findIf {isNull _x || {!triggerActivated _x}} == -1}
     };

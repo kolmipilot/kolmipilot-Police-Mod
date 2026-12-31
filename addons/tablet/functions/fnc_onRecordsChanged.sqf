@@ -26,12 +26,12 @@ private _refreshVehicles = false;
     _x params ["_tableName", "_recordId", "_action"];
     if (_tableName isEqualTo "vehicles") then {
         _refreshVehicles = true;
-        if (_action isEqualTo "delete" && {_recordId isEqualTo GVAR(currentVehicleId)}) then {
+        if (_action isEqualTo "delete" && _recordId isEqualTo GVAR(currentVehicleId)) then {
             GVAR(currentVehicleId) = "";
             (_display displayCtrl IDC_TABLET_VEHICLE_EMPTY_NOTICE) ctrlShow (GVAR(currentTab) == 2);
         };
     };
-    if (_tableName isEqualTo "persons" && {_recordId isEqualTo GVAR(currentRecordId)}) then {
+    if (_tableName isEqualTo "persons" && _recordId isEqualTo GVAR(currentRecordId)) then {
         if (_action isEqualTo "delete") then {
             GVAR(currentRecord) = createHashMap;
             GVAR(currentRecordId) = "";
@@ -47,7 +47,7 @@ private _refreshVehicles = false;
 } forEach _changes;
 
 // Traffic registration can change many vehicles at once, so the list refreshes at most every few seconds.
-if (_refreshVehicles && {GVAR(currentTab) == 2} && {!(missionNamespace getVariable [QGVAR(vehicleRefreshQueued), false])}) then {
+if (_refreshVehicles && GVAR(currentTab) == 2 && {!(missionNamespace getVariable [QGVAR(vehicleRefreshQueued), false])}) then {
     GVAR(vehicleRefreshQueued) = true;
     [{
         GVAR(vehicleRefreshQueued) = false;

@@ -25,7 +25,7 @@ call FUNC(closePrisonModal);
 // Unlock the button if the server never answers.
 [{
     params ["_token"];
-    if (GVAR(isSendingPrison) && {_token == GVAR(prisonRequestToken)}) then {
+    if (GVAR(isSendingPrison) && _token == GVAR(prisonRequestToken)) then {
         [false, "", ""] call FUNC(handlePrisonResponse);
     };
 }, [GVAR(prisonRequestToken)], PRISON_REQUEST_TIMEOUT] call CBA_fnc_waitAndExecute;
